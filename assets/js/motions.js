@@ -8,16 +8,16 @@
   const M = {
     "dossier-dump": () => {
       const chips = [
-        ["Leo tried mango", 172, "a", "0s"], ["lips a bit swollen", 216, "a", "0.55s"], ["said hi to a new kid", 260, "a", "1.1s"],
-        ["Mia is 112 cm", 370, "b", "1.65s"], ["wants to be an astronaut", 412, "b", "2.2s"]
+        ["Luca tried mango", 172, "a", "0s"], ["lips a bit swollen", 216, "a", "0.55s"], ["said hi to a new kid", 260, "a", "1.1s"],
+        ["Lucy is 112 cm", 370, "b", "1.65s"], ["wants to be an astronaut", 412, "b", "2.2s"]
       ];
       const lane = (y, h, c, name) => `<rect x="470" y="${y}" width="290" height="${h}" fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".45"/>` + T(486, y + 24, 12, name, "mt-mono");
       return svg(
         `<circle class="m-pulse" cx="110" cy="250" r="34" fill="var(--tf)"/><rect x="102" y="232" width="16" height="26" rx="8" fill="var(--wash)"/>` +
         [0, 1, 2, 3].map(i => `<rect class="m-eq" style="animation-delay:${i * .15}s" x="${74 + i * 20}" y="292" width="6" height="22" fill="var(--ink)"/>`).join("") +
         T(110, 352, 12, "Voice memo · 45 s", "mt-mono", "middle") +
-        lane(110, 175, "#81D8D0", "Leo · memory cards + profile") + lane(305, 130, "#6b6b6b", "Mia · timeline + profile") +
-        chips.map(([t, y1, k, d]) => `<g class="m-fly" style="--dx:${330}px;--dy:${y1 - 250}px;animation-delay:${d}"><rect x="170" y="234" width="${t.length * 7.6 + 24}" height="32" fill="${k === "a" ? "#81D8D0" : "#6b6b6b"}"/>${T(182, 255, 14, t, k === "a" ? "mt-strong" : "mt-chip")}</g>`).join(""), "m-dossier");
+        lane(110, 175, "#4F9DF7", "Luca · memory cards + profile") + lane(305, 130, "#E0A2CF", "Lucy · timeline + profile") +
+        chips.map(([t, y1, k, d]) => `<g class="m-fly" style="--dx:${330}px;--dy:${y1 - 250}px;animation-delay:${d}"><rect x="170" y="234" width="${t.length * 7.6 + 24}" height="32" fill="${k === "a" ? "#4F9DF7" : "#E0A2CF"}"/>${T(182, 255, 14, t, "mt-strong")}</g>`).join(""), "m-dossier");
     },
     "dossier-theme": () => {
       const ui = (c, name, cls, tc) => `<g class="${cls}"><rect x="220" y="60" width="360" height="380" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="220" y="60" width="360" height="56" fill="${c}"/><circle cx="252" cy="88" r="14" fill="#fff"/>` + T(280, 94, 17, name, tc) + [0, 1, 2, 3].map(i => `<rect x="244" y="${146 + i * 66}" width="312" height="48" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".5"/><rect x="258" y="${162 + i * 66}" width="${150 - i * 14}" height="8" fill="${c}"/><rect x="258" y="${176 + i * 66}" width="${210 - i * 20}" height="6" fill="${c}" fill-opacity=".45"/>`).join("") + `</g>`;

@@ -1,4 +1,6 @@
 (function () {
+  // Light swatches (and any non-hex value) take ink text; dark ones take white.
+  const lightHex = (c) => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return true; const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return 0.299 * r + 0.587 * g + 0.114 * b > 150; };
   const D = window.PORTFOLIO;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -77,7 +79,7 @@
       }
       case "motion": return `<div class="mo-wrap">${window.motion(m.id)}${badge("ill")}</div>`;
       case "stats": return `<div class="stats">${m.items.map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t(l))}</span></div>`).join("")}</div>`;
-      case "steps": return `<div class="stepl">${m.items.map(([k, l, c]) => `<div><span class="k"${c ? ` style="background:${esc(c)};color:${/^#(F0AB3C|8DB44B)$/i.test(c) ? "var(--ink)" : "#fff"}"` : ""}>${esc(t(k))}</span><p>${esc(t(l))}</p></div>`).join("")}</div>`;
+      case "steps": return `<div class="stepl">${m.items.map(([k, l, c]) => `<div><span class="k"${c ? ` style="background:${esc(c)};color:${lightHex(c) ? "var(--ink)" : "#fff"}"` : ""}>${esc(t(k))}</span><p>${esc(t(l))}</p></div>`).join("")}</div>`;
     }
     return "";
   }
