@@ -67,7 +67,7 @@
       stack: ["Claude Code"],
       links: [],
       shape: "tall",
-      tile: { text: L("1st place", "一等奖"), sub: L("Uniplay hackathon · details private", "Uniplay 黑客松 · 细节暂不公开") },
+      tile: { img: "assets/shots/teamdex-cover.jpg", fill: true },
       sections: [
         { h: L("Why this page is short", "为什么这一页很短"),
           p: L(["Teamdex won first place at Uniplay's one-day hackathon in September 2026. I am taking the idea further, so the recording, screens and design documents are offline for now.", "Happy to walk through the full case in an interview."], ["Teamdex 在 2026 年 9 月 Uniplay 的一天黑客松上拿了一等奖。这个想法我还在继续做，所以录屏、截图和设计文档暂时下线。", "面试时可以当面完整讲。"]) }
@@ -125,37 +125,51 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 04 */
+    /* ------------------------------------------------------------ fraktis */
     {
-      id: "disco-fever", orgs: ["bitmagic"], num: "04", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
-      title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
-      cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
-      h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
-      lead: L("Hit the right arrows and the dancers spread out from the centre of the floor. Built at a game hackathon with the BitMagic GDK; it took 2nd place and is live.", "按对箭头，跳舞的人就从舞池中心向外扩散。在游戏黑客松上用 BitMagic GDK 做出来，获二等奖，已上线。"),
-      role: L("Idea and visual direction; built with Claude Code", "想法与视觉方向；用 Claude Code 开发"),
-      status: L("2nd place · live", "二等奖 · 已上线"),
-      stack: ["BitMagic GDK", "Claude Code"],
-      links: [{ label: L("Play it", "在线试玩"), url: "https://bitmagic.ai/play/disco-fever/" }],
-      verify: L("Official hackathon name; teammates.", "黑客松正式名称；队友。"),
-      shape: "tall",
-      tile: { video: "disco-fever", poster: "disco-fever-poster" },
-      hero: V("disco-desktop", { frame: "browser", tag: "rec", cap: L("The desktop version I built at the hackathon. One round, cut down to a 21-second loop: the floor fills from 1 to 61 dancers, then the mirror ball goes KA-BLING. Recorded from the live game; the arrows were hit by a script, not by hand.", "黑客松上做的桌面版。一局游戏剪成 21 秒的循环：舞池从 1 个舞者填满到 61 个，然后灯球「叮」地亮起。录自正在运行的游戏；箭头是脚本按的，不是手按的。") }),
+      id: "fraktis", orgs: [], num: "04", year: "2026", when: "5 Dec 2026 · one day", zones: ["ai", "build", "service"], tags: ["hackathon", "award", "automation", "built-with-ai"],
+      title: "Fraktis", meta: "Fraktis · Hack4good Stockholm · Dec 2026",
+      cap: L("An invoice checker that refuses to guess: Best Use Case of AI", "一个拒绝瞎猜的发票核对工具：Best Use Case of AI"),
+      h1: L("An invoice checker that refuses to guess, for a food charity's freight bills", "一个拒绝瞎猜的发票核对工具，帮一家食物公益机构核对运费账单"),
+      lead: L("AI reads. Rules decide. People confirm. One n8n workflow turns Matmissionen's messy freight invoices into statistics people can trust, built in one day at Hack4good Stockholm.", "AI 负责读，规则负责判断，人来确认。一条 n8n 工作流，把 Matmissionen 杂乱的运费发票变成可信的统计数据；在 Hack4good Stockholm 上用一天做完。"),
+      role: L("Product and service design, the n8n workflow (directed with Claude), the review and statistics pages, the pitch deck and the 84-second film. Teammate Patrik Omari presented the pitch.", "产品与服务设计、n8n 工作流（指挥 Claude 搭建）、复核页和统计页、路演演示稿和 84 秒短片。队友 Patrik Omari 负责上台路演。"),
+      status: L("Best Use Case of AI, Hack4good Stockholm 2026 (hosted by n8n and Stockholm AI). A prototype on sample data, not an official Matmissionen service.", "Hack4good Stockholm 2026（n8n 与 Stockholm AI 主办）Best Use Case of AI。基于样例数据的原型，不是 Matmissionen 的正式服务。"),
+      links: [],
+      verify: L("Role split inferred from the handoff (the n8n account, deck and film are yours; Patrik presented): confirm. The live pages run on an n8n trial that ends around 19 Dec, so no link is shown. The film and screenshots show Matmissionen's logo: ask them before wide sharing.", "分工是根据交接文档推断的（n8n 账号、演示稿和短片都是你的，Patrik 上台）：请确认。线上页面跑在 n8n 试用账号上，约 12 月 19 日到期，所以没放链接。短片和截图里有 Matmissionen 的 logo：大范围分享前最好问一下他们。"),
+      shape: "wide",
+      tile: { video: "fraktis", poster: "fraktis-poster" },
+      hero: V("fraktis-film", { controls: true, cap: L("The 84-second pitch film, with voice-over. The numbers and node timings come from a real run on the sample invoices; the drag-and-drop upload is a rebuilt illustration.", "84 秒路演短片，带配音。数字和节点耗时来自样例发票的一次真实运行；拖拽上传那一段是重新画的示意。") }),
+      stack: ["n8n (forms, Data Table, webhooks)", "Claude (via n8n AI credits)", "JavaScript rules", "ElevenLabs voice", "Claude"],
       sections: [
-        { h: L("Overview — The floor fills up as you play", "概述 — 越玩，舞池越满"),
-          p: L(["One dancer, five lanes of arrows, and a dance floor. Hit the arrows on the beat and the groove spreads out from the centre until the whole 70s disco hall is dancing, then the mirror ball goes KA-BLING.", "The visual direction was mine: neon figures, a disco ball, and a floor that gets brighter as the combo grows."], ["一个舞者、五条箭头轨道、一个舞池。踩着节拍按对箭头，律动就从中心向外扩散，直到整个 70 年代的迪斯科舞厅都在跳舞，然后灯球「叮」地一声亮起来。", "视觉方向由我定：霓虹小人、灯球，以及随 combo 逐渐变亮的舞池。"]),
-          media: { type: "stats", items: [["61", L("dancers to wake up", "个舞者等你唤醒")], ["5", L("arrow lanes", "条箭头轨道")], ["1 min", L("per round", "每局")], ["11", L("prompts to build", "条提示词做成")]] } },
-        { h: L("How it plays — From a dark floor to a full one", "玩法 — 从黑暗的舞池到满场"),
-          p: L(["The round starts with one dancer and a floor full of dark silhouettes, 1 of 61 on the floor. Each correct arrow wakes more of them up.", "A minute later the silhouettes are lit in neon colours, the combo counter is at 44, and \u201cPerfect\u201d floats over the lanes."], ["一局开始时，舞池里只有一个舞者，其余都是暗色剪影，「61 个里的第 1 个」。每按对一个箭头，就有更多剪影被唤醒。", "一分钟后，剪影都变成了霓虹色，连击数到了 44，轨道上方飘着「Perfect」。"]),
-          media: IMG("assets/shots/disco-start.jpg", "Disco Fever at the start: one dancer, 1 of 61, on a dark floor", { narrow: true }), cap: L("The start of a round: one dancer lit, 1 of 61.", "一局的开始：只有一个舞者亮着，61 个里的第 1 个。") },
-        { h: L("A minute later — Neon and a 44 combo", "一分钟后 — 霓虹和 44 连击"),
-          p: L(["This is my own round on a phone: 54 of 61 dancers are up, the combo counter reads 44, and the floor has switched from dark to neon."], ["这是我自己在手机上玩的一局：61 个舞者里已经有 54 个在跳舞，连击数 44，舞池从暗色变成了霓虹。"]),
-          media: IMG("assets/shots/disco-play.jpg", "Disco Fever mid-game: 54 of 61 dancers on the floor, a 44 combo", { narrow: true }), cap: L("Mid-game on a phone. Screenshot.", "手机上的游戏中途。截图。") },
-        { h: L("On Bitmagic — Built with 11 prompts", "在 Bitmagic 上 — 用 11 条提示词做成"),
-          p: L(["The game lives on Bitmagic's site, tagged Arcade and Music Game and marked \u201cMade with Bitmagic GDK\u201d. The page credits the build to 11 prompts."], ["游戏发布在 Bitmagic 的网站上，标签是 Arcade 和 Music Game，并标明「Made with Bitmagic GDK」。页面上写着它由 11 条提示词做成。"]),
-          media: IMG("assets/shots/disco-page.jpg", "Disco Fever on the Bitmagic game page", { narrow: true }), cap: L("The game page on Bitmagic, with the Play button.", "Bitmagic 上的游戏页面，右下角是 Play 按钮。") },
-        { h: L("After the event — Desktop first, then a phone version at home", "赛后 — 先做桌面版，回家再做手机版"),
-          p: L(["At the hackathon I built the desktop version. Back home I adapted it for mobile as a separate piece of work. I treat that as part of the design, not a resize: get the core loop right on the big screen first, then rethink it for a portrait screen and thumbs.", "The agent had one rule for the phone work: the web version must not change. Below is the phone version, played and recorded the same way."], ["黑客松上我做的是桌面版。回家后，我把它单独适配成了手机版。我把这件事当作设计的一部分，而不是缩放：先在大屏上把核心玩法做对，再为竖屏和拇指重新思考。", "手机版的工作里，给 AI 的规则只有一条：网页版不能受影响。下面是手机版，用同样的方式玩并录下来。"]),
-          media: V("disco-fever", { frame: "phone", tag: "rec", cap: L("The phone version: the same round, in portrait.", "手机版：同一局，竖屏。") }) }
+        { h: L("Overview — Typed by hand, and nobody sees the mistakes", "概述 — 手工录入，错了也没人发现"),
+          p: L(["Matmissionen, part of Stockholms Stadsmission, runs social supermarkets and moves donated food between cities on pallets. Every carrier's invoice looks different: PDFs, phone photos, multi-page bills. Staff retype them into one Excel sheet by hand, so a missing weight, a VAT mix-up or a shipment counted twice slips into the statistics and nobody notices.", "The challenge asked for one thing above all: know when to trust the numbers. So Fraktis is built around where the AI stops."], ["Matmissionen 隶属 Stockholms Stadsmission，经营社会超市，把捐赠的食物按托盘在城市之间运输。每家货运公司的发票都长得不一样：PDF、手机照片、好几页的账单。员工手工把它们抄进一张 Excel 表，于是缺一个重量、增值税算混、一票货算了两次，都会悄悄进入统计，没人发现。", "这道赛题最看重的是：知道什么时候可以相信这些数字。所以 Fraktis 的设计围绕一件事展开：AI 在哪里停下。"]),
+          media: { type: "stats", items: [["3", L("sample invoices", "张样例发票")], ["10", L("shipments read", "票货运被读出")], ["5", L("flagged for a person", "票交给人复核")], ["2 of 38", L("steps use AI", "个步骤用了 AI")]] } },
+        { h: L("Upload — One link, in Swedish or English", "上传 — 一个链接，瑞典语或英语"),
+          p: L(["Staff open one web link on a phone or laptop and drop in last week's invoices: photos, PDFs, Excel or CSV, several at once. A name is optional and only goes into the log. Nothing to install, and a line under the button promises what the rest of the product keeps: no guessing."], ["员工在手机或电脑上打开一个网页链接，把上周的发票拖进去：照片、PDF、Excel 或 CSV，可以一次多张。名字选填，只写进日志。什么都不用安装；按钮下面的一行字，承诺了整个产品都会遵守的一件事：不瞎猜。"]),
+          media: IMG("assets/shots/fraktis-upload.jpg", "Fraktis upload page on a phone: Upload invoices, drop or choose files, use 3 sample invoices, Check invoices", { frame: "phone" }), cap: L("The upload page on a phone, generated by n8n's form node and styled to Matmissionen's orange.", "手机上的上传页：由 n8n 的表单节点生成，按 Matmissionen 的橙色做了样式。") },
+        { h: L("AI reads — It copies what is printed, nothing else", "AI 负责读 — 只照抄印出来的内容"),
+          p: L(["A switch sends each file down its own branch. Only photos and PDFs go through AI, and the prompt allows one job: copy the printed values word for word. No arithmetic, no inference. If the weight is not on the paper, the field stays empty. Excel and CSV skip AI entirely and are read by column name, in Swedish or English."], ["一个分流节点把每个文件送进各自的分支。只有照片和 PDF 经过 AI，提示词只允许它做一件事：逐字照抄印出来的数值。不计算，不推断。纸上没有重量，这一栏就空着。Excel 和 CSV 完全不经过 AI，按列名直接读，瑞典语和英语都认。"]),
+          media: IMG("assets/shots/fraktis-ai.jpg", "Film frame: the upload page beside the n8n canvas, with the AI node and a note that it copies only what is printed, weight null"), cap: L("From the film: the user's page on the left, the workflow running on the right. The AI node returns weight: null when the paper has none.", "短片画面：左边是用户看到的页面，右边是正在运行的工作流。纸上没有重量时，AI 节点返回 weight: null。") },
+        { h: L("Rules decide — Fixed code, with every limit in one place", "规则负责判断 — 固定代码，所有阈值放在一处"),
+          p: L(["Everything after reading is plain code, not AI. It calculates VAT, price per pallet and per kilo, and checks each shipment for missing fields, totals that do not add up, unusual prices, overweight pallets, a date far from the batch, penalty fees, missing pages and an invoice that prints 25% VAT but totals without it.", "Duplicates are caught by waybill number, or by invoice number, date, destination and amount, against everything already saved. Every threshold sits in one config block, so a coordinator can change a limit without a developer."], ["读完之后的一切都是普通代码，不是 AI。它计算增值税、每托盘和每公斤的价格，并检查每一票货：缺项、总价对不上、价格异常、托盘超重、日期离这批太远、罚款费用、多页发票缺页，以及印着 25% 增值税、合计却没算进去的发票。", "重复的货运按运单号识别，没有运单号就按发票号、日期、目的地和金额，和已经存下的所有记录比对。所有阈值都写在一个配置块里，协调员不用找开发者就能改。"]),
+          media: { type: "steps", items: [[L("Missing", "缺项"), L("Date, destination, pallets, weight or price not on the invoice", "发票上没有日期、目的地、托盘数、重量或价格")], [L("Totals", "合计"), L("Price plus VAT does not match the total, within 2 kr", "价格加增值税和合计对不上（容差 2 克朗）")], [L("Outliers", "异常值"), L("250–1,700 kr per pallet, 0.30–5.10 kr per kilo, at most 1,100 kg a pallet", "每托盘 250–1700 克朗，每公斤 0.30–5.10 克朗，每托盘最多 1100 公斤")], [L("Pages", "缺页"), L("“Page 2 of 3. Page 1 and 3 not uploaded.”", "「第 2 页，共 3 页。第 1、3 页没有上传。」")], [L("Duplicates", "重复"), L("“Already uploaded 5 Dec 11:49”, against saved rows and the same upload", "「已于 12 月 5 日 11:49 上传过」，同时比对已存记录和本次上传")]] } },
+        { h: L("People confirm — Problems in plain words, every fix logged", "人来确认 — 用大白话说问题，每次修改都留记录"),
+          p: L(["Anything flagged stops on a review page instead of slipping into the numbers. Each shipment says what is wrong in plain words, “Missing: hauling weight”, and asks only for what is missing. The person holding the paper invoice adds 520 kg and presses Count it, or leaves it for later, or marks a duplicate.", "Who changed what, and what it was before, goes into the row's notes: “Checked by Anna, added weight 520 kg.”"], ["有问题的货运会停在复核页，而不是悄悄进入统计。每一票都用大白话说明哪里不对，比如「Missing: hauling weight」，并且只问缺的那一项。手里拿着纸质发票的人补上 520 公斤，点「Count it」；也可以留到以后，或者标成重复。", "谁改了什么、原来是什么，都写进那一行的备注：「Checked by Anna, added weight 520 kg.」"]),
+          media: IMG("assets/shots/fraktis-review.jpg", "Film frame: the review page with a missing price, beside the n8n review nodes waiting for a person"), cap: L("The review page while the workflow waits for a person. Sample data; Anna is a made-up name.", "工作流等待人工时的复核页。样例数据，Anna 是虚构的名字。") },
+        { h: L("Only confirmed rows count — Live statistics in their own Excel columns", "只统计确认过的数据 — 实时统计，导出成他们原来的 Excel 列"),
+          p: L(["The statistics page reads the table fresh every time: pallets, weight, cost per pallet and per kilo, each destination, what is still waiting for review, and how clean each supplier's invoices are. Only confirmed shipments are counted. One click exports an Excel file with the same columns Matmissionen already uses, totals taken from confirmed rows only."], ["统计页每次打开都重新读表：托盘数、重量、每托盘和每公斤的成本、各个目的地、还在等复核的货运，以及每家供应商发票的干净程度。只有确认过的货运才计入。一键导出的 Excel 和 Matmissionen 现在用的列完全一样，合计也只算确认过的行。"]),
+          media: IMG("assets/shots/fraktis-stats.jpg", "Fraktis statistics page: 5 transports counted, cost per pallet and per kilo, by destination, waiting for review and data quality by supplier", { frame: "browser" }), cap: L("The live statistics page, built from the sample invoices.", "线上统计页，数据来自样例发票。") },
+        { h: L("Before and after — Same three invoices, same Excel columns", "前后对比 — 同样三张发票，同样的 Excel 列"),
+          p: L(["By hand, the sheet had blanks and gaps and flagged nothing. Through Fraktis, ten shipments were flagged, nine confirmed and one left for a person, and every change says who made it and why."], ["手工录入时，表里有空白和缺漏，却一个问题都没标出来。经过 Fraktis，十票货被标出问题，九票确认，一票留给人处理，每一处修改都写明是谁改的、为什么改。"]),
+          media: IMG("assets/shots/fraktis-before-after.jpg", "Film frame: the same Excel columns after Fraktis, with added weights, Ready and Needs review statuses and notes"), cap: L("From the film: the same columns, now with a status and a note on every row.", "短片画面：同样的列，现在每一行都有状态和备注。") },
+        { h: L("Where the AI stops — Two of thirty-eight steps", "AI 停在哪里 — 38 个步骤里只有 2 个"),
+          p: L(["The award went to a workflow that uses AI in only two of its thirty-eight steps, and that was the point. For a charity, a wrong number is worse than a missing one, and trust comes from knowing exactly where the AI stops.", "It also makes the next document cheap: energy bills are one more branch after the file switch, a new reading prompt and new rules, while upload, review and the log stay the same."], ["拿奖的这条工作流，38 个步骤里只有 2 个用了 AI，而这正是重点。对公益机构来说，错的数字比缺的数字更糟；信任来自清楚地知道 AI 在哪里停下。", "这也让加新单据变得很便宜：电费单只是在文件分流之后多一条分支，换一个读取提示词和一组新规则，上传、复核和日志都不用动。"]),
+          media: IMG("assets/shots/fraktis-trust.jpg", "Film frame: the n8n canvas with tags AI in 2 of 38 nodes, fixed rules no AI, a person confirms, only confirmed rows count"), cap: L("From the film: the real workflow, with the four places trust comes from.", "短片画面：真实的工作流，标出了信任来自的四个地方。") },
+        { h: L("The pitch — Start the run before saying a word", "路演 — 开口之前先让它跑起来"), split: true,
+          p: L(["Four minutes, with a live demo. Reading three invoices takes the AI about 35 seconds, so the pitch opened by pressing Run, then filled the wait with the 90-second film, and came back to a finished review page.", "I made the film in code: one HTML page where every frame is a function of time, captured in headless Chrome, with music and sound effects synthesised in Python and an ElevenLabs voice. Patrik presented; I wrote him a one-page briefing with the timings, what to point at in n8n, and what to do if the live run failed."], ["路演只有 4 分钟，还要现场演示。AI 读三张发票要 35 秒左右，所以路演一开场就先点「运行」，用 90 秒的短片填满等待时间，回来时复核页已经出来了。", "短片是我用代码做的：一个 HTML 页面，每一帧都是时间的函数，用无头 Chrome 逐帧截图，音乐和音效用 Python 合成，配音用 ElevenLabs。Patrik 上台讲；我给他写了一页简报：时间点、在 n8n 里指哪里、现场运行失败时怎么办。"]),
+          media: IMG("assets/shots/fraktis-team.jpg", "Yunfei, centre, at Hack4good Stockholm"), cap: L("On the day, at Klustret in Stockholm.", "活动当天，斯德哥尔摩 Klustret。") },
+        { h: L("Next — What would make it real", "下一步 — 要变成真的还差什么"),
+          p: L(["Test it on real invoices. Ask Matmissionen whether invoice 3's prices already include VAT, and whether “hauling weight” means the chargeable weight. Then build the stretch goal we skipped: a plain-language summary of cost trends."], ["用真实发票测试。向 Matmissionen 确认第 3 张发票的价格是否已经含增值税，以及「hauling weight」是不是计费重量。然后做我们跳过的那个进阶目标：用大白话总结成本趋势。"]) }
       ]
     },
 
@@ -300,9 +314,43 @@
       ]
     },
 
+    /* ------------------------------------------------------------ 04 */
+    {
+      id: "disco-fever", orgs: ["bitmagic"], num: "08", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
+      cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
+      h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
+      lead: L("Hit the right arrows and the dancers spread out from the centre of the floor. Built at a game hackathon with the BitMagic GDK; it took 2nd place and is live.", "按对箭头，跳舞的人就从舞池中心向外扩散。在游戏黑客松上用 BitMagic GDK 做出来，获二等奖，已上线。"),
+      role: L("Idea and visual direction; built with Claude Code", "想法与视觉方向；用 Claude Code 开发"),
+      status: L("2nd place · live", "二等奖 · 已上线"),
+      stack: ["BitMagic GDK", "Claude Code"],
+      links: [{ label: L("Play it", "在线试玩"), url: "https://bitmagic.ai/play/disco-fever/" }],
+      verify: L("Official hackathon name; teammates.", "黑客松正式名称；队友。"),
+      shape: "tall",
+      tile: { video: "disco-fever", poster: "disco-fever-poster" },
+      hero: V("disco-desktop", { frame: "browser", tag: "rec", cap: L("The desktop version I built at the hackathon. One round, cut down to a 21-second loop: the floor fills from 1 to 61 dancers, then the mirror ball goes KA-BLING. Recorded from the live game; the arrows were hit by a script, not by hand.", "黑客松上做的桌面版。一局游戏剪成 21 秒的循环：舞池从 1 个舞者填满到 61 个，然后灯球「叮」地亮起。录自正在运行的游戏；箭头是脚本按的，不是手按的。") }),
+      sections: [
+        { h: L("Overview — The floor fills up as you play", "概述 — 越玩，舞池越满"),
+          p: L(["One dancer, five lanes of arrows, and a dance floor. Hit the arrows on the beat and the groove spreads out from the centre until the whole 70s disco hall is dancing, then the mirror ball goes KA-BLING.", "The visual direction was mine: neon figures, a disco ball, and a floor that gets brighter as the combo grows."], ["一个舞者、五条箭头轨道、一个舞池。踩着节拍按对箭头，律动就从中心向外扩散，直到整个 70 年代的迪斯科舞厅都在跳舞，然后灯球「叮」地一声亮起来。", "视觉方向由我定：霓虹小人、灯球，以及随 combo 逐渐变亮的舞池。"]),
+          media: { type: "stats", items: [["61", L("dancers to wake up", "个舞者等你唤醒")], ["5", L("arrow lanes", "条箭头轨道")], ["1 min", L("per round", "每局")], ["11", L("prompts to build", "条提示词做成")]] } },
+        { h: L("How it plays — From a dark floor to a full one", "玩法 — 从黑暗的舞池到满场"),
+          p: L(["The round starts with one dancer and a floor full of dark silhouettes, 1 of 61 on the floor. Each correct arrow wakes more of them up.", "A minute later the silhouettes are lit in neon colours, the combo counter is at 44, and \u201cPerfect\u201d floats over the lanes."], ["一局开始时，舞池里只有一个舞者，其余都是暗色剪影，「61 个里的第 1 个」。每按对一个箭头，就有更多剪影被唤醒。", "一分钟后，剪影都变成了霓虹色，连击数到了 44，轨道上方飘着「Perfect」。"]),
+          media: IMG("assets/shots/disco-start.jpg", "Disco Fever at the start: one dancer, 1 of 61, on a dark floor", { narrow: true }), cap: L("The start of a round: one dancer lit, 1 of 61.", "一局的开始：只有一个舞者亮着，61 个里的第 1 个。") },
+        { h: L("A minute later — Neon and a 44 combo", "一分钟后 — 霓虹和 44 连击"),
+          p: L(["This is my own round on a phone: 54 of 61 dancers are up, the combo counter reads 44, and the floor has switched from dark to neon."], ["这是我自己在手机上玩的一局：61 个舞者里已经有 54 个在跳舞，连击数 44，舞池从暗色变成了霓虹。"]),
+          media: IMG("assets/shots/disco-play.jpg", "Disco Fever mid-game: 54 of 61 dancers on the floor, a 44 combo", { narrow: true }), cap: L("Mid-game on a phone. Screenshot.", "手机上的游戏中途。截图。") },
+        { h: L("On Bitmagic — Built with 11 prompts", "在 Bitmagic 上 — 用 11 条提示词做成"),
+          p: L(["The game lives on Bitmagic's site, tagged Arcade and Music Game and marked \u201cMade with Bitmagic GDK\u201d. The page credits the build to 11 prompts."], ["游戏发布在 Bitmagic 的网站上，标签是 Arcade 和 Music Game，并标明「Made with Bitmagic GDK」。页面上写着它由 11 条提示词做成。"]),
+          media: IMG("assets/shots/disco-page.jpg", "Disco Fever on the Bitmagic game page", { narrow: true }), cap: L("The game page on Bitmagic, with the Play button.", "Bitmagic 上的游戏页面，右下角是 Play 按钮。") },
+        { h: L("After the event — Desktop first, then a phone version at home", "赛后 — 先做桌面版，回家再做手机版"),
+          p: L(["At the hackathon I built the desktop version. Back home I adapted it for mobile as a separate piece of work. I treat that as part of the design, not a resize: get the core loop right on the big screen first, then rethink it for a portrait screen and thumbs.", "The agent had one rule for the phone work: the web version must not change. Below is the phone version, played and recorded the same way."], ["黑客松上我做的是桌面版。回家后，我把它单独适配成了手机版。我把这件事当作设计的一部分，而不是缩放：先在大屏上把核心玩法做对，再为竖屏和拇指重新思考。", "手机版的工作里，给 AI 的规则只有一条：网页版不能受影响。下面是手机版，用同样的方式玩并录下来。"]),
+          media: V("disco-fever", { frame: "phone", tag: "rec", cap: L("The phone version: the same round, in portrait.", "手机版：同一局，竖屏。") }) }
+      ]
+    },
+
     /* ------------------------------------------------------------ 08 */
     {
-      id: "revive-automation", orgs: ["revive"], num: "08", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
+      id: "revive-automation", orgs: ["revive"], num: "09", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
       title: "Revive", sub: L("UX audit, checkout redesign and report automation", "UX 审计、结账流程重设计与报表自动化"), meta: "Revive · UX internship · 2026",
       cap: L("A UX internship: auditing a live secondhand platform, redesigning its checkout, and automating a payout reconciliation", "UX 实习：审计一个在线二手平台、重设计它的结账流程，并把对账自动化"),
       h1: L("Auditing a live secondhand platform, fixing its multi-seller checkout, and automating a monthly payout reconciliation", "审计一个在线二手平台、修它的多卖家结账流程，并把每月的佣金对账自动化"),
@@ -352,7 +400,7 @@
 
     /* ------------------------------------------------------------ 09 */
     {
-      id: "voi", orgs: ["voi"], num: "09", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
+      id: "voi", orgs: ["voi"], num: "10", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
       title: "Voi Inclusive Design", meta: "KTH × Voi Technology · 2025",
       cap: L("Why women ride less, and a helmet flow designed around it", "女性为什么骑得少，以及围绕它设计的头盔流程"),
       h1: L("Asking why women ride shared e-bikes less, and designing a helmet into the bike and the app", "追问女性为什么少骑共享电单车，再把头盔设计进车和 App"),
@@ -407,7 +455,7 @@
 
     /* ------------------------------------------------------------ 10 */
     {
-      id: "community-viewfinder", num: "10", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
+      id: "community-viewfinder", num: "11", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
       title: "Community Viewfinder", meta: "Huayang Road, Shanghai · 2022–23",
       cap: L("A viewfinder for a Shanghai neighbourhood, tested as a full-scale prototype", "为上海一个社区设计的取景框，用 1:1 原型实测"),
       h1: L("Framing a Shanghai neighbourhood: from walking every street to a full-scale prototype", "给上海一个社区装一个取景框：从走遍每条街到 1:1 原型"),
@@ -457,7 +505,7 @@
 
     /* ------------------------------------------------------------ 11 */
     {
-      id: "legacychain", orgs: ["nebius"], num: "11", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
+      id: "legacychain", orgs: ["nebius"], num: "12", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
       title: "LegacyChain", meta: "LegacyChain · from MEMO · Sep 2026",
       cap: L("From a memoir app for older people to a family archive where AI reads but never rewrites the record", "从老年人回忆录 App，到 AI 只能阅读、不能改写记录的家族档案"),
       h1: L("A family archive where AI can read the letters but never rewrite the record", "一个家族档案：AI 可以读信，但永远改写不了记录"),
@@ -497,7 +545,7 @@
 
     /* ------------------------------------------------------------ 12 */
     {
-      id: "let-me-die", orgs: ["stoneleap"], num: "12", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "let-me-die", orgs: ["stoneleap"], num: "13", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Let Me Die", sub: L("1st place · Stone Leap Build-a-Game", "第一名 · Stone Leap Build-a-Game"),
       meta: "Let Me Die · Stone Leap Build-a-Game · Sep 2026",
       cap: L("A first-person game where every death opens a new world: 1st place at Stone Leap", "每死一次就进入一个新世界的第一人称游戏：Stone Leap 第一名"),
@@ -538,7 +586,7 @@
 
     /* ------------------------------------------------------------ 13 */
     {
-      id: "kikaren", hidden: true, orgs: ["pwc"], num: "13", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
+      id: "kikaren", hidden: true, orgs: ["pwc"], num: "14", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
       title: "Kikaren", meta: "Kikaren · 2026",
       cap: L("A telescope for seeing each party's vision for Järva", "用望远镜看每个政党对 Järva 的愿景"),
       h1: L("Letting first-time voters in Järva look through a telescope at the future each party imagines", "让 Järva 的首投族透过望远镜，看每个政党想象中的未来"),
@@ -565,7 +613,7 @@
 
     /* ------------------------------------------------------------ 14 */
     {
-      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "14", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
+      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "15", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
       title: "SAP Career Ignite", meta: "SAP × Capgemini × Google · Apr 2026",
       cap: L("Winning a consulting case with a clickable prototype", "用可点击的原型赢下咨询案例赛"),
       h1: L("Winning a consulting case by letting the judges click the future instead of reading about it", "让评委亲手点一点未来，而不是读一份 PPT，赢下咨询案例赛"),
@@ -601,7 +649,7 @@
 
     /* ------------------------------------------------------------ 15 */
     {
-      id: "beside", num: "15", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "beside", num: "16", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Beside", meta: "Beside · Sep 2026",
       cap: L("Two squares for two friends, now with a line of verse and no obligation to reply", "两个朋友的两个方格，现在多了一句诗，依然没有回复的义务"),
       h1: L("Two friends, two squares, and a question instead of a demand", "两个朋友，两个方格，用一个问题，而不是一个要求"),
@@ -629,7 +677,7 @@
 
     /* ------------------------------------------------------------ 16 */
     {
-      id: "chroma-reader", num: "16", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
+      id: "chroma-reader", num: "17", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
       title: "Chroma Reader", meta: "Chroma Reader · Sep 2026",
       cap: L("A study reader that colours sentences by mastery", "按掌握程度给句子上色的学习阅读器"),
       h1: L("A study reader that colours every sentence by how well you know it, at the speed of a keypress", "一个按掌握程度给每个句子上色的阅读器，快到只需一次按键"),
@@ -657,7 +705,7 @@
 
     /* ------------------------------------------------------------ 17 */
     {
-      id: "notchbreak", num: "17", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "notchbreak", num: "18", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "NotchBreak", meta: "NotchBreak · macOS · Sep 2026",
       cap: L("A break reminder that grows out of the MacBook notch", "从 MacBook 刘海里长出来的休息提醒"),
       h1: L("A macOS break reminder that grows out of the notch, built in one day", "一个从刘海里长出来的 macOS 休息提醒，一天做完"),
@@ -699,7 +747,7 @@
 
     /* ------------------------------------------------------------ 18 */
     {
-      id: "microhack", orgs: ["microsoft"], num: "18", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
+      id: "microhack", orgs: ["microsoft"], num: "19", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
       title: "MicroHack", meta: "Microsoft MicroHack · Sep 2026",
       cap: L("Learning Microsoft Foundry, Fabric and Azure by wiring three agents into one workflow", "把三个 agent 串成一个工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
       h1: L("Learning Microsoft Foundry, Fabric and Azure by building a multi-agent workflow", "通过搭一个多 agent 工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
@@ -733,7 +781,7 @@
 
     /* ------------------------------------------------------------ 19 */
     {
-      id: "planet-maps", orgs: ["deloitte"], num: "19", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "planet-maps", orgs: ["deloitte"], num: "20", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Planet Intelligence Maps", meta: "Deloitte Spark Hackathon · 2026",
       cap: L("A maps app that shows which forests your route crosses: 3rd place at Deloitte Spark", "告诉你路线穿过哪些森林的地图应用：Deloitte Spark 第三名"),
       h1: L("A navigation app that makes the planet-friendlier route the easy choice", "一个让「对地球更友好的路线」成为轻松选择的导航应用"),
@@ -770,7 +818,7 @@
 
     /* ------------------------------------------------------------ 20 */
     {
-      id: "longevity-3d", num: "20", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
+      id: "longevity-3d", num: "21", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
       title: "Longevity: Hibernal", meta: "Stockholm Longevity × AI Hackathon · Sep 2026",
       cap: L("The pitch deck and a 3D body that cools, rests and rewarms, for a team exploring reversible biostasis", "可逆生物休眠团队的路演 deck，和一个会降温、储存、复温的 3D 人体"),
       h1: L("A pitch deck and a 3D body for a question nobody has simulated yet: can a whole body be cooled and brought back?", "一份路演 deck 和一个 3D 人体，回答一个还没人模拟过的问题：整个人体能否被冷冻再复苏？"),
@@ -818,7 +866,7 @@
 
     /* ------------------------------------------------------------ 21 */
     {
-      id: "dove-bottle", orgs: ["unilever"], num: "21", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
+      id: "dove-bottle", orgs: ["unilever"], num: "22", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
       title: "Dove serum bottle", meta: "Unilever Global R&D Center, Shanghai · 2023–24",
       cap: L("A bottle I helped take from sketches to a shelf in China", "我参与的一个瓶子：从草图到中国货架"),
       h1: L("Taking a hair-serum bottle from sketches to a shelf in China, in about five months", "用大约五个月，把一支护发精华瓶从草图做到中国货架"),
@@ -862,7 +910,7 @@
 
     /* ------------------------------------------------------------ 22 */
     {
-      id: "hardware-prototyping", num: "22", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
+      id: "hardware-prototyping", num: "23", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
       title: "Hardware & 3D prototyping", meta: "Industrial design projects · 2022–23",
       cap: L("Before AI coding: physical prototypes, electronics and 3D-modelled devices", "在 AI 编程之前：实物原型、电子电路和 3D 建模的设备"),
       h1: L("Before I directed AI to write software, I built things you could hold", "在指挥 AI 写软件之前，我做的是能拿在手里的东西"),

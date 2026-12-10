@@ -95,6 +95,7 @@ window.PORTFOLIO = {
   },
 
   awards: [
+    { year: "2026", title: { en: "Hack4good Stockholm: Best Use Case of AI (Fraktis)", zh: "Hack4good Stockholm：Best Use Case of AI（Fraktis）" }, note: { en: "A one-day n8n workflow for Matmissionen's freight invoices; hosted by n8n and Stockholm AI", zh: "一天做完的 n8n 工作流，核对 Matmissionen 的运费发票；n8n 与 Stockholm AI 主办" } },
     { logo: "sap", year: "2026", title: { en: "SAP Career Ignite: 1st place", zh: "SAP Career Ignite：第一名" }, note: { en: "Case competition, round two, with Capgemini and Google", zh: "案例竞赛第二轮，合作方 Capgemini 与 Google" } },
     { logo: "aris", year: "2026", title: { en: "Aris & Friends Hackathon: 'Thinking outside of the box' prize", zh: "Aris & Friends 黑客松：「跳出框框思考」奖" }, note: { en: "4-hour build with Protos and Redpine, Stockholm", zh: "4 小时现场搭建，使用 Protos 与 Redpine，斯德哥尔摩" } },
     { logo: "deloitte", year: "2026", title: { en: "Deloitte Spark Hackathon: 3rd place", zh: "Deloitte Spark 黑客松：第三名" }, note: { en: "Planet-friendlier routing from open deforestation, biodiversity, soil and CO₂ data", zh: "基于森林砍伐、生物多样性、土壤污染与碳排放开放数据的更环保路线建议" } },
