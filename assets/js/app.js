@@ -57,6 +57,8 @@
 
   /* ---------- media ---------- */
   function videoTag(m, extra = "") {
+    // a film with sound: the visitor presses play; never autoplayed or looped
+    if (m.controls) return `<video src="${esc(m.src)}" poster="${esc(m.poster || "")}" controls playsinline preload="metadata" data-film ${extra}></video>`;
     return `<video src="${esc(m.src)}" poster="${esc(m.poster || "")}" autoplay muted loop playsinline preload="metadata" ${extra}></video>`;
   }
   /* phones: a drawn iPhone (bezel, Dynamic Island, status bar) around the screen; sb = status-bar colour */
@@ -464,7 +466,7 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     vio && vio.disconnect();
     vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.25 });
-    $$("video").forEach((v) => { if (reduce) { v.pause(); v.controls = true; } else vio.observe(v); });
+    $$("video:not([data-film])").forEach((v) => { if (reduce) { v.pause(); v.controls = true; } else vio.observe(v); });
   }
   function wire() {
     CARDS = $$(".proj");
