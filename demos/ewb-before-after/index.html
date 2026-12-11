@@ -19,13 +19,14 @@
   .tag.b{left:16px;background:#fff;color:#111}
   input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
   input:focus-visible ~ .knob{outline:3px solid #0064f0;outline-offset:3px}
+  body.m .tag{font-size:12px;padding:5px 10px;bottom:12px}body.m .tag.a{right:12px}body.m .tag.b{left:12px}body.m .knob{width:40px;height:40px;margin:-20px 0 0 -20px}
   @media (prefers-reduced-motion:reduce){.nudge{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="cmp" id="cmp" style="--p:50%">
-  <img src="before.jpg" alt="Before: the current Entrepreneurs Without Borders home page" width="1440" height="1085">
-  <img class="after" src="after.jpg" alt="After: the redesign concept with a map of the chapter network" width="1440" height="1085">
+  <img id="ib" src="before-home.jpg" alt="Before: the current Entrepreneurs Without Borders site">
+  <img class="after" id="ia" src="after-home.jpg" alt="After: the redesign concept">
   <span class="tag a" id="ta">After</span><span class="tag b" id="tb">Before</span>
   <input type="range" id="r" min="0" max="100" step="0.1" value="50" aria-label="Drag to compare before and after">
   <div class="line"></div>
@@ -33,6 +34,11 @@
 </div>
 <script>
 {
+  /* ?s=home|how|events|chapters|start|award|footer|mobile picks the pair */
+  const S=['home','how','events','chapters','start','award','footer','mobile'];
+  const q=new URLSearchParams(location.search).get('s');const k=S.includes(q)?q:'home';
+  document.getElementById('ib').src='before-'+k+'.jpg';document.getElementById('ia').src='after-'+k+'.jpg';
+  if(k==='mobile')document.body.classList.add('m');
   const c=document.getElementById('cmp'),r=document.getElementById('r'),ta=document.getElementById('ta'),tb=document.getElementById('tb');
   let touched=false;
   const set=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty('--p',v+'%');r.value=v;ta.style.opacity=v>88?0:1;tb.style.opacity=v<12?0:1};
