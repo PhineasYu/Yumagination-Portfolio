@@ -899,7 +899,7 @@
       id: "ewb-redesign", num: "23", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
       cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
-      h1: L("Redesigning the Entrepreneurs Without Borders website around what EWB actually does: connect local chapters across borders", "围绕 EWB 真正在做的事重做官网：把各地的本地 Chapter 跨国连起来"),
+      h1: L("Redesigning the EWB website", "重做 EWB 官网"),
       lead: L("EWB is a nonprofit that builds locally led Impact Chapters: one running in Stockholm and eleven being built. The brief was that the whole site needed a UI/UX overhaul. This is a working redesign concept with a new structure, a real map of the network as the first screen, and a calmer visual system.", "EWB 是一家非营利组织，在各个城市建立本地的 Impact Chapter：斯德哥尔摩一个在运行，另外十一个在筹建。需求是整个网站的 UI/UX 都要重做。这是一个可运行的改版概念：新的信息架构、用真实的网络地图做首屏、更安静的视觉系统。"),
       role: L("UX, information architecture, visual design, front-end build with Claude Code", "UX、信息架构、视觉设计、用 Claude Code 完成前端实现"),
       status: L("Redesign concept, Dec 2026. Not live.", "改版概念，2026 年 12 月。未上线。"),
