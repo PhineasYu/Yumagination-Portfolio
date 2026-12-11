@@ -18,9 +18,47 @@
   const GH = (u) => ({ label: L("Source on GitHub", "GitHub 源码"), url: u });
 
   window.PORTFOLIO.projects = [
+    /* ------------------------------------------------------------ uniplay */
+    {
+      id: "uniplay", orgs: ["uniplay"], num: "01", year: "2026", when: "Oct 2026 – now", zones: ["ux", "games", "build", "ai"], tags: ["internship", "real-users", "built-with-ai"],
+      title: "Uniplay", meta: "Uniplay · AI Design Engineer internship · Oct 2026 – now",
+      cap: L("AI Design Engineer intern: 66 pull requests into a live learning product", "AI 设计工程师实习：66 个 PR 合进一个正在运营的学习产品"),
+      h1: L("From reviewing the product to shipping it: my internship as Uniplay's AI design engineer", "从审视产品到亲手上线：我在 Uniplay 做 AI 设计工程师的实习"),
+      lead: L("Uniplay turns a company's training material into AI-generated courses that people play as games on their phones. I joined in October as the UX and game designer, and I build most of what I design myself with coding agents: 66 pull requests merged so far, through the same review as every engineer's.", "Uniplay 把公司的培训材料变成 AI 生成的课程，员工在手机上像玩游戏一样学。我十月以 UX 和游戏设计师的身份加入，设计的东西大多由我自己指挥编程 agent 做出来：到目前已经合并了 66 个 PR，和工程师走同样的代码评审。"),
+      role: L("UX and game design, the mobile design system, front-end and some backend through coding agents, product films; working with the product designer, the backend lead and the AI engineer", "UX 与游戏设计、手机端设计系统、通过编程 agent 完成的前端和部分后端、产品影片；和产品设计师、后端负责人、AI 工程师一起工作"),
+      status: L("Ongoing since October 2026. Screens stay private until the features are public, so this page lists the work instead of showing it.", "2026 年 10 月开始，仍在进行。功能公开之前界面需要保密，所以这一页列出做了什么，而不展示画面。"),
+      links: [],
+      shape: "wide",
+      tile: { img: "assets/shots/uniplay-cover.jpg", fill: true },
+      hero: IMG("assets/shots/uniplay-cover.jpg", "66 pull requests merged between 19 October and 10 December 2026, drawn as dots by day and coloured by work stream: course creation, Quizmaster, learner app, rewards and contests, Merge, Live Quiz"),
+      stack: ["React", "React Native (Expo)", "Next.js", "TypeScript", "Effect-TS backend", "Postgres", "Claude Code", "Langfuse", "Remotion"],
+      sections: [
+        { h: L("Overview — One step further down the stack each month", "概述 — 每个月往技术栈深处走一步"),
+          p: L(["October was reviews and fixes in the admin, where companies create courses. Early November was learner-app features. Late November was large admin features. In December I built a game front to back, backend included, with the backend lead's go-ahead to ship it myself.", "Each dot on the cover is one merged pull request, on the day it merged. The colour is the stream of work it belongs to."], ["十月做的是审视和修复 admin，也就是公司创建课程的后台。十一月上旬做学员端 app 的功能，下旬做 admin 的大功能。十二月，我在后端负责人同意后，自己从前端到后端完整做了一个游戏。", "封面上每个点是一个合并的 PR，放在它合并的那一天；颜色代表它属于哪条工作线。"]),
+          media: { type: "stats", items: [["66", L("pull requests merged, 19 Oct – 10 Dec", "个 PR 合并（10 月 19 日至 12 月 10 日）")], ["2", L("games designed and built end to end", "个游戏从设计做到上线代码")], ["61 / 68", L("design-system decisions agreed and merged", "项设计系统决定达成一致并合入")], ["373", L("issues logged in one course-creation review", "个问题记录在一次课程创建走查里")]] } },
+        { h: L("Games — One redesign live, two new builds, eight prototypes", "游戏 — 一个改版上线，两个新做，八个原型"),
+          p: L(["The thread through all of it is one shared set of game screens, so every game follows the company's theme."], ["贯穿始终的是一套共用的游戏界面，让每个游戏都符合公司的视觉主题。"]),
+          media: { type: "steps", items: [[L("Quizmaster", "Quizmaster"), L("Redesigned with a host per question, combo progress and a Boss round; live since 29 October, then fixed on real phones", "改版：每题一个主持人、连击进度、Boss 回合；10 月 29 日上线，之后按真机问题修复")], [L("Merge, a new game", "Merge（新游戏）"), L("Designed, then built front to back: board and round, intro, shared pause panel, sessions with a server-side answer check, a database migration, XP, generation from a level's concepts, an admin editor, eight app languages", "先设计，再从前端做到后端：棋盘和回合、开场、共用暂停面板、带服务端判题的对局、数据库迁移、XP、根据关卡概念生成、admin 编辑器、八种语言")], [L("Live Quiz", "Live Quiz"), L("A new phone flow from join to results, the host's big screen with leaderboard, podium, music and confetti, and a question generator that fits the new screens", "从加入到结果的新手机流程，主持人大屏的排行榜、领奖台、音乐和彩纸，以及适配新界面的出题器")], [L("Shared screens", "共用界面"), L("Reviewed 7 games at 4 moments each (86 screens) and defined 9 shared components, from loading to results", "按 4 个时刻审视了 7 个游戏（86 个界面），定义了从加载到结算的 9 个共用组件")], [L("Prototypes", "原型"), L("Escape-room Rooms (15 cases, cleared by an automated playthrough), Spectrum, Scenarios, Speedy 3, Karaoke, Rainbow Bricks, Capture Quest, an onboarding adventure", "密室版 Rooms（15 个案例，自动通关测试全部通过）、Spectrum、Scenarios、Speedy 3、Karaoke、Rainbow Bricks、Capture Quest、一个入职冒险游戏")]] } },
+        { h: L("Admin, rewards and course creation — Each started from a review", "后台、奖励与课程创建 — 每一项都从一次走查开始"),
+          p: L(["I rebuilt the reward system for admins and learners in 12 pull requests, and made AI course creation clearer in 6. Each one started from a review or a prototype of mine, and I made the naming calls along the way: Competitions became Contests, and the admin switch for learner rewards became Shop."], ["我用 12 个 PR 重做了 admin 和学员两端的奖励系统，用 6 个 PR 让 AI 课程创建更清楚。每一项都从我的一次走查或原型开始；过程中的命名也是我定的：Competitions 改成 Contests，学员奖励的后台开关改叫 Shop。"]),
+          media: { type: "steps", items: [[L("Course creation", "课程创建"), L("A review across 10 paths (373 issues, 22 common), then each level names its next step, the main button follows a logic tree of 20 cases, and Generate buttons show their price", "走查 10 条路径（373 个问题，其中 22 个共性问题）；之后每个关卡都写明下一步，主按钮按 20 种情况的逻辑树决定，生成按钮直接标出价格")], [L("Rewards and contests", "奖励与比赛"), L("A 40-issue review and a service blueprint became the epic: reward management, vouchers, purchases and refunds, contests with several winners, in 9 languages, and contests with prizes in the learner app for a customer pilot", "一次 40 个问题的走查加一张服务蓝图，变成了整个 epic：奖励管理、兑换码、购买与退款、多名赢家的比赛、9 种语言，以及为一个客户试点做的学员端带奖品比赛")], [L("Manage Users", "用户管理"), L("26 issues checked against the code, button rules, and a prototype that shows which courses each person sees and why", "26 个问题逐一对照代码核实，写了按钮规则，并做了一个原型：显示每个人能看到哪些课程、为什么")], [L("Analytics", "数据分析"), L("A 36-issue review, data patterns, a prototype and a build plan split across three people", "36 个问题的走查、数据模式、原型和三人分工的开发计划")]] } },
+        { h: L("Design system and research — Decisions a designer can make in one pass", "设计系统与研究 — 让设计师一遍就能拍板的决策"),
+          p: L(["The mobile app now has one agreed design system: I framed 68 decisions on a board the product designer could answer in one pass, 61 were decided, and I merged them as version 15 with 16 new components.", "Around the work: two moderated usability test rounds (27 problems), a playtest of 9 games on one level, and a Learning Science Base of 34 principles, 37 game mechanics and 93 sources. Two raters scored games against it; agreement went from 0.86 to 1.00 after I revised the scoring manual."], ["手机端现在有了一套大家认可的设计系统：我把 68 个待定问题整理成一块决策板，让产品设计师一遍就能回答；其中 61 个定了下来，我把它们合入设计系统第 15 版，新增 16 个组件。", "围绕这些工作：主持了两轮可用性测试（27 个问题）、在同一关卡上试玩了 9 个游戏，并整理了一份学习科学知识库，包含 34 条原则、37 种游戏机制和 93 个来源。两位评分者用它给游戏打分，我修订评分手册后，一致性从 0.86 提高到 1.00。"]) },
+        { h: L("Films — Made as code, so they can be re-cut", "影片 — 用代码做，产品变了就能重剪"),
+          p: L(["I made the company's product films as code, so they can be re-cut when the product changes: a 78-second investor demo that set the style for every film after it, an 86-second product demo, the App Store preview, launch and pitch films, an explainer, and the weekly demo-day decks. The team's video workbench went from version 6 to 42."], ["公司的产品影片我都用代码来做，产品一改就能重新剪：一支 78 秒的投资人演示片，定下了之后所有影片的风格；还有 86 秒的产品演示、App Store 预览视频、发布片和路演片、一支讲解短片，以及每周 demo day 的演示稿。团队的视频工作台从第 6 版做到了第 42 版。"]) },
+        { h: L("AI and ways of working — I write the rules the agents follow", "AI 与工作方式 — agent 遵守的规则由我来写"),
+          p: L(["I ship with coding agents, and I write the rules they follow, so a designer's change reaches production through the same review as an engineer's: agent skills for the team's process, from a ticket to a merged pull request, plus design rules, journey reports and video making.", "Before the app and the backend shared one set of XP rules, I compared old and new results on 146,529 backend cases and 6,628 mock cases: zero differences, against the bar the backend lead set. For the AI engineer I wrote an AI casebook and 50 issues from course generation. I measured how code reaches production (46 releases in 22 days, a median of 5.8 hours from staging), and moved 232 notes out of chat into a working-memory repo that new starters can reuse."], ["我用编程 agent 交付，也由我来写它们要遵守的规则，这样设计师的改动和工程师的改动走同一套评审进入生产环境：我为团队流程写了 agent 技能，覆盖从工单到合并 PR，以及设计规则、旅程走查报告和视频制作。", "在 app 和后端共用一套 XP 规则之前，我在 146,529 个后端用例和 6,628 个模拟用例上对比了新旧结果：零差异，达到了后端负责人定的标准。我给 AI 工程师写了一份 AI 案例集，以及课程生成中的 50 个问题。我还测算了代码怎样进入生产环境（22 天发布 46 次，从 staging 到上线的中位数是 5.8 小时），并把 232 条笔记从聊天里搬进一个工作记忆仓库，新同事也能用。"]) },
+        { h: L("What I learned — The habits I will keep", "收获 — 我会一直保留的习惯"),
+          p: L(["Moving from mock-ups to a shared codebase changed how I design more than any tool did."], ["从画稿走进一个多人共用的代码库，对我设计方式的改变，比任何工具都大。"]),
+          media: { type: "steps", items: [[L("Ship small", "小步交付"), L("Cut a design into pull requests a reviewer can read in one sitting. One ticket per pull request; report unrelated problems instead of fixing them in passing.", "把一个设计切成评审者一次能读完的 PR。一个 PR 只做一个工单；发现不相关的问题就报告，不顺手改。")], [L("Evidence first", "先有证据"), L("Look at the real code and staging before concluding, and write down what the claim rests on: a commit, a page, a number.", "下结论前先看真实的代码和 staging，并写下依据：一个 commit、一个页面、一个数字。")], [L("Decisions, not files", "要的是决定，不是文件"), L("A design system is an agreement. Framing each choice so it can be answered in one pass got 61 of 68 decided.", "设计系统是一份共识。把每个选择整理成能一遍回答的问题，68 个里定下了 61 个。")], [L("Game feel is the floor", "游戏感是底线"), L("Sound, flow and animation come before features; a game without them gets rebuilt, as Rooms was.", "声音、流畅度和动画先于功能；缺了这些的游戏就得推倒重来，Rooms 就是这样。")], [L("AI output is design material", "AI 输出也是设计材料"), L("Prompts, card names and question generators are designed like screens, and checked on real content.", "提示词、卡片名称和出题器要像界面一样设计，并用真实内容检验。")], [L("Measure before trusting", "先测量，再信任"), L("Compare old and new on real cases before switching; agree on how to score before scoring.", "切换之前先在真实用例上对比新旧结果；打分之前先对评分标准达成一致。")]] } },
+        { h: L("Next — From designer who ships to AI engineer who measures", "下一步 — 从会交付的设计师，到会测量的 AI 工程师"),
+          p: L(["Finish and launch the two games, roll the shared game screens out to every game, and close the open design-system questions. Then my first AI engineering result: turn the course-creation casebook into an evaluation set, and measure one prompt change against it."], ["把两个游戏做完并上线，把共用的游戏界面推广到所有游戏，并把设计系统里剩下的问题定下来。然后是我第一个 AI 工程方面的成果：把课程创建的案例集变成一个评测集，并用它来衡量一次提示词修改的效果。"]) }
+      ]
+    },
+
     /* ------------------------------------------------------------ 23 */
     {
-      id: "ewb-redesign", num: "01", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "ewb-redesign", num: "02", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
       cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
       h1: L("Redesigning the EWB website", "重做 EWB 官网"),
@@ -69,7 +107,7 @@
 
     /* ------------------------------------------------------------ fraktis */
     {
-      id: "fraktis", orgs: [], num: "02", year: "2026", when: "5 Dec 2026 · one day", zones: ["ai", "build", "service"], tags: ["hackathon", "award", "automation", "built-with-ai"],
+      id: "fraktis", orgs: [], num: "03", year: "2026", when: "5 Dec 2026 · one day", zones: ["ai", "build", "service"], tags: ["hackathon", "award", "automation", "built-with-ai"],
       title: "Fraktis", meta: "Fraktis · Hack4good Stockholm · Dec 2026",
       cap: L("An invoice checker that refuses to guess: Best Use Case of AI", "一个拒绝瞎猜的发票核对工具：Best Use Case of AI"),
       h1: L("An invoice checker that refuses to guess, for a food charity's freight bills", "一个拒绝瞎猜的发票核对工具，帮一家食物公益机构核对运费账单"),
@@ -117,7 +155,7 @@
 
     /* ------------------------------------------------------------ parallax */
     {
-      id: "parallax", orgs: [], num: "03", year: "2026", when: "3 Oct 2026 · one day", zones: ["ai", "ux", "build"], tags: ["hackathon", "award", "automation", "built-with-ai"],
+      id: "parallax", orgs: [], num: "04", year: "2026", when: "3 Oct 2026 · one day", zones: ["ai", "ux", "build"], tags: ["hackathon", "award", "automation", "built-with-ai"],
       title: "Parallax", meta: "Parallax · Tech: Europe × Google DeepMind · Oct 2026",
       cap: L("A Review screen for the person responsible for coding agents: 3rd place", "给要为 coding agent 负责的人一块 Review 屏：第三名"),
       h1: L("Your agents work. Your lead decides: a second screen for reviewing coding agents", "agent 干活，负责人做决定：一块用来审阅 coding agent 的第二屏幕"),
@@ -151,7 +189,7 @@
 
     /* ------------------------------------------------------------ 03 */
     {
-      id: "dossier", orgs: ["accel"], num: "04", year: "2026", zones: ["ai", "ux"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "dossier", orgs: ["accel"], num: "05", year: "2026", zones: ["ai", "ux"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Dossier", meta: "Dossier · Sep–Dec 2026",
       cap: L("The AI that knows your family", "懂你家的 AI"),
       h1: L("From a one-day hackathon voice memo to the AI that knows your family", "从黑客松上一天做出的语音记录，到懂你家的 AI"),
@@ -203,7 +241,7 @@
     /* ------------------------------------------------------------ 02 */
     {
       // Short version while the idea is developed into a startup (2026-10-27). Full case: commit 57bb988, see README.
-      id: "teamdex", orgs: ["uniplay"], num: "05", year: "2026", when: "Sep 2026", zones: ["service", "ux"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "teamdex", orgs: ["uniplay"], num: "06", year: "2026", when: "Sep 2026", zones: ["service", "ux"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Teamdex", meta: "Teamdex · Sep 2026",
       cap: L("1st place at the Uniplay hackathon", "Uniplay 黑客松一等奖"),
       h1: L("Teamdex: 1st place at the Uniplay hackathon", "Teamdex：Uniplay 黑客松一等奖"),
@@ -222,7 +260,7 @@
 
     /* ------------------------------------------------------------ 14 */
     {
-      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "06", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
+      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "07", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
       title: "SAP Career Ignite", meta: "SAP × Capgemini × Google · Apr 2026",
       cap: L("Winning a consulting case with a clickable prototype", "用可点击的原型赢下咨询案例赛"),
       h1: L("Winning a consulting case by letting the judges click the future instead of reading about it", "让评委亲手点一点未来，而不是读一份 PPT，赢下咨询案例赛"),
@@ -258,7 +296,7 @@
 
     /* ------------------------------------------------------------ 19 */
     {
-      id: "planet-maps", orgs: ["deloitte"], num: "07", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "planet-maps", orgs: ["deloitte"], num: "08", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Planet Intelligence Maps", meta: "Deloitte Spark Hackathon · 2026",
       cap: L("A maps app that shows which forests your route crosses: 3rd place at Deloitte Spark", "告诉你路线穿过哪些森林的地图应用：Deloitte Spark 第三名"),
       h1: L("A navigation app that makes the planet-friendlier route the easy choice", "一个让「对地球更友好的路线」成为轻松选择的导航应用"),
@@ -295,7 +333,7 @@
 
     /* ------------------------------------------------------------ 12 */
     {
-      id: "let-me-die", orgs: ["stoneleap"], num: "08", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "let-me-die", orgs: ["stoneleap"], num: "09", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Let Me Die", sub: L("1st place · Stone Leap Build-a-Game", "第一名 · Stone Leap Build-a-Game"),
       meta: "Let Me Die · Stone Leap Build-a-Game · Sep 2026",
       cap: L("A first-person game where every death opens a new world: 1st place at Stone Leap", "每死一次就进入一个新世界的第一人称游戏：Stone Leap 第一名"),
@@ -336,7 +374,7 @@
 
     /* ------------------------------------------------------------ 04 */
     {
-      id: "disco-fever", orgs: ["bitmagic"], num: "09", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "disco-fever", orgs: ["bitmagic"], num: "10", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
       cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
       h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
@@ -370,7 +408,7 @@
 
     /* ------------------------------------------------------------ 10 */
     {
-      id: "community-viewfinder", num: "10", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
+      id: "community-viewfinder", num: "11", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
       title: "Community Viewfinder", meta: "Huayang Road, Shanghai · 2022–23",
       cap: L("A viewfinder for a Shanghai neighbourhood, tested as a full-scale prototype", "为上海一个社区设计的取景框，用 1:1 原型实测"),
       h1: L("Framing a Shanghai neighbourhood: from walking every street to a full-scale prototype", "给上海一个社区装一个取景框：从走遍每条街到 1:1 原型"),
@@ -420,7 +458,7 @@
 
     /* ------------------------------------------------------------ logoer */
     {
-      id: "logoer", orgs: [], num: "11", year: "2026", when: "Nov 2026", zones: ["ux", "build"], tags: ["real-users", "built-with-ai"],
+      id: "logoer", orgs: [], num: "12", year: "2026", when: "Nov 2026", zones: ["ux", "build"], tags: ["real-users", "built-with-ai"],
       title: "Logoer", meta: "Logoer · open source · Nov 2026",
       cap: L("An open-source logo playground for independent makers", "给独立创作者的开源 logo 设计游乐场"),
       h1: L("A logo playground for makers who want more room than an AI-generated logo gives them", "一个 logo 游乐场：给想要比 AI 生成的 logo 更多发挥空间的人"),
@@ -449,7 +487,7 @@
 
     /* ------------------------------------------------------------ sauti-ya-noor */
     {
-      id: "sauti-ya-noor", orgs: [], num: "12", year: "2026", when: "4 Oct 2026", zones: ["ux", "ai"], tags: ["hackathon", "built-with-ai"],
+      id: "sauti-ya-noor", orgs: [], num: "13", year: "2026", when: "4 Oct 2026", zones: ["ux", "ai"], tags: ["hackathon", "built-with-ai"],
       title: "Sauti ya Noor", meta: "Sauti ya Noor · Hack-Nation · Oct 2026",
       cap: L("Ask a coffee farmer anything, hear her own answer", "向咖啡农提任何问题，听她亲口回答"),
       h1: L("Ask Noor anything about her coffee farm, and hear her answer in her own voice", "问 Noor 任何关于她咖啡园的问题，听她用自己的声音回答"),
@@ -479,7 +517,7 @@
 
     /* ------------------------------------------------------------ love-fran */
     {
-      id: "love-fran", orgs: [], num: "13", year: "2026", when: "Oct 2026", zones: ["ux", "ai"], tags: ["built-with-ai"],
+      id: "love-fran", orgs: [], num: "14", year: "2026", when: "Oct 2026", zones: ["ux", "ai"], tags: ["built-with-ai"],
       title: "Love, Fran", meta: "Love, Fran · brand and website · Oct 2026",
       cap: L("A brand and two websites for an AI friend who calls older people", "给一个会给老人打电话的 AI 朋友做的品牌和两版网站"),
       h1: L("No beige. No bingo. A brand for an AI companion that phones and writes letters to people in their seventies", "不要米色，不要宾果。为一个给七十多岁的人打电话、写信的 AI 陪伴服务做的品牌"),
@@ -522,7 +560,7 @@
 
     /* ------------------------------------------------------------ board-brief */
     {
-      id: "board-brief", hidden: true, orgs: [], num: "14", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
+      id: "board-brief", hidden: true, orgs: [], num: "15", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
       title: "The Board Brief", meta: "The Board Brief · Oct 2026",
       cap: L("Calm business briefs for board members, on the web and iPhone", "给董事会成员的冷静商业简报，网页和 iPhone 都有"),
       h1: L("Editorial-grade business intelligence for board members, built for a classmate", "给董事会成员的编辑级商业情报，帮同学做的"),
@@ -542,7 +580,7 @@
 
     /* ------------------------------------------------------------ 05 */
     {
-      id: "collaboration-canvas", orgs: ["kth"], num: "15", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
+      id: "collaboration-canvas", orgs: ["kth"], num: "16", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
       title: "Collaboration Canvas", meta: "KTH thesis · 2026",
       cap: L("Why student–industry collaborations break, and a canvas to hold them", "学生—企业合作为什么会散架，以及一张让它们不散的画布"),
       h1: L("Why student–industry–university collaborations break, and a shared canvas that holds them together", "学生—企业—学校的合作为什么会散架，以及一张让它们不散的共享画布"),
@@ -604,7 +642,7 @@
 
     /* ------------------------------------------------------------ 06 */
     {
-      id: "sushi-jerash", num: "16", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
+      id: "sushi-jerash", num: "17", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
       title: "Sushi Jerash", meta: "Sushi Jerash · May 2026",
       cap: L("An Arabic ordering site for a real sushi shop", "为真实寿司店做的阿拉伯语点餐网站"),
       h1: L("Putting a real sushi restaurant online in about two days, in Arabic, with orders arriving on Telegram", "两天左右把一家真实的寿司店搬上线：阿拉伯语、订单直接到 Telegram"),
@@ -636,7 +674,7 @@
 
     /* ------------------------------------------------------------ 07 */
     {
-      id: "kodiak-hub", orgs: ["kodiak"], num: "17", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
+      id: "kodiak-hub", orgs: ["kodiak"], num: "18", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
       title: "Kodiak Hub", meta: "Kodiak Hub · 2025",
       cap: L("Design work inside a live B2B SaaS design system, and a first AI workflow for the team", "在真实 B2B SaaS 设计系统里做设计，以及给团队的第一套 AI 工作流"),
       h1: L("Designing inside a live B2B design system, and leaving behind a usability-testing process and an AI prompting guide", "在真实的 B2B 设计系统里设计，并留下一套可用性测试流程和一份 AI 提示指南"),
@@ -683,7 +721,7 @@
 
     /* ------------------------------------------------------------ 08 */
     {
-      id: "revive-automation", orgs: ["revive"], num: "18", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
+      id: "revive-automation", orgs: ["revive"], num: "19", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
       title: "Revive", sub: L("UX audit, checkout redesign and report automation", "UX 审计、结账流程重设计与报表自动化"), meta: "Revive · UX internship · 2026",
       cap: L("A UX internship: auditing a live secondhand platform, redesigning its checkout, and automating a payout reconciliation", "UX 实习：审计一个在线二手平台、重设计它的结账流程，并把对账自动化"),
       h1: L("Auditing a live secondhand platform, fixing its multi-seller checkout, and automating a monthly payout reconciliation", "审计一个在线二手平台、修它的多卖家结账流程，并把每月的佣金对账自动化"),
@@ -733,7 +771,7 @@
 
     /* ------------------------------------------------------------ 09 */
     {
-      id: "voi", orgs: ["voi"], num: "19", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
+      id: "voi", orgs: ["voi"], num: "20", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
       title: "Voi Inclusive Design", meta: "KTH × Voi Technology · 2025",
       cap: L("Why women ride less, and a helmet flow designed around it", "女性为什么骑得少，以及围绕它设计的头盔流程"),
       h1: L("Asking why women ride shared e-bikes less, and designing a helmet into the bike and the app", "追问女性为什么少骑共享电单车，再把头盔设计进车和 App"),
@@ -788,7 +826,7 @@
 
     /* ------------------------------------------------------------ 01 */
     {
-      id: "full-context-canvas", num: "20", year: "2026", when: "Sep 2026", zones: ["ai", "ux"], tags: ["built-with-ai"],
+      id: "full-context-canvas", num: "21", year: "2026", when: "Sep 2026", zones: ["ai", "ux"], tags: ["built-with-ai"],
       title: "Full Context Canvas", meta: "Full Context Canvas · Sep 2026",
       cap: L("A whiteboard for every AI chat and every save", "把每个 AI 聊天和每条收藏放上同一张白板"),
       h1: L("A whiteboard that shows every AI conversation and every save in one place, and explains where each one went", "一张白板，把所有 AI 对话和收藏放在一起，并解释每一条被放到了哪里"),
@@ -824,7 +862,7 @@
 
     /* ------------------------------------------------------------ 11 */
     {
-      id: "legacychain", orgs: ["nebius"], num: "21", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
+      id: "legacychain", orgs: ["nebius"], num: "22", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
       title: "LegacyChain", meta: "LegacyChain · from MEMO · Sep 2026",
       cap: L("From a memoir app for older people to a family archive where AI reads but never rewrites the record", "从老年人回忆录 App，到 AI 只能阅读、不能改写记录的家族档案"),
       h1: L("A family archive where AI can read the letters but never rewrite the record", "一个家族档案：AI 可以读信，但永远改写不了记录"),
@@ -864,7 +902,7 @@
 
     /* ------------------------------------------------------------ 13 */
     {
-      id: "kikaren", hidden: true, orgs: ["pwc"], num: "22", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
+      id: "kikaren", hidden: true, orgs: ["pwc"], num: "23", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
       title: "Kikaren", meta: "Kikaren · 2026",
       cap: L("A telescope for seeing each party's vision for Järva", "用望远镜看每个政党对 Järva 的愿景"),
       h1: L("Letting first-time voters in Järva look through a telescope at the future each party imagines", "让 Järva 的首投族透过望远镜，看每个政党想象中的未来"),
@@ -891,7 +929,7 @@
 
     /* ------------------------------------------------------------ 15 */
     {
-      id: "beside", num: "23", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "beside", num: "24", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Beside", meta: "Beside · Sep 2026",
       cap: L("Two squares for two friends, now with a line of verse and no obligation to reply", "两个朋友的两个方格，现在多了一句诗，依然没有回复的义务"),
       h1: L("Two friends, two squares, and a question instead of a demand", "两个朋友，两个方格，用一个问题，而不是一个要求"),
@@ -919,7 +957,7 @@
 
     /* ------------------------------------------------------------ 16 */
     {
-      id: "chroma-reader", num: "24", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
+      id: "chroma-reader", num: "25", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
       title: "Chroma Reader", meta: "Chroma Reader · Sep 2026",
       cap: L("A study reader that colours sentences by mastery", "按掌握程度给句子上色的学习阅读器"),
       h1: L("A study reader that colours every sentence by how well you know it, at the speed of a keypress", "一个按掌握程度给每个句子上色的阅读器，快到只需一次按键"),
@@ -947,7 +985,7 @@
 
     /* ------------------------------------------------------------ 17 */
     {
-      id: "notchbreak", num: "25", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "notchbreak", num: "26", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "NotchBreak", meta: "NotchBreak · macOS · Sep 2026",
       cap: L("A break reminder that grows out of the MacBook notch", "从 MacBook 刘海里长出来的休息提醒"),
       h1: L("A macOS break reminder that grows out of the notch, built in one day", "一个从刘海里长出来的 macOS 休息提醒，一天做完"),
@@ -989,7 +1027,7 @@
 
     /* ------------------------------------------------------------ quickshot */
     {
-      id: "quickshot", orgs: [], num: "26", year: "2026", when: "21 Oct 2026", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "quickshot", orgs: [], num: "27", year: "2026", when: "21 Oct 2026", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "QuickShot", meta: "QuickShot · a small Mac tool · Oct 2026",
       cap: L("A screenshot that hangs on your cursor until you click where it goes", "截图挂在光标上，点哪里就放进哪里"),
       h1: L("Press one button, drag a box, and the screenshot rides on your cursor until you click the box it belongs in", "按一个键、拖一个框，截图就挂在光标上，直到你点中它该去的输入框"),
@@ -1023,7 +1061,7 @@
 
     /* ------------------------------------------------------------ 18 */
     {
-      id: "microhack", orgs: ["microsoft"], num: "27", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
+      id: "microhack", orgs: ["microsoft"], num: "28", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
       title: "MicroHack", meta: "Microsoft MicroHack · Sep 2026",
       cap: L("Learning Microsoft Foundry, Fabric and Azure by wiring three agents into one workflow", "把三个 agent 串成一个工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
       h1: L("Learning Microsoft Foundry, Fabric and Azure by building a multi-agent workflow", "通过搭一个多 agent 工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
@@ -1057,7 +1095,7 @@
 
     /* ------------------------------------------------------------ 20 */
     {
-      id: "longevity-3d", num: "28", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
+      id: "longevity-3d", num: "29", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
       title: "Longevity: Hibernal", meta: "Stockholm Longevity × AI Hackathon · Sep 2026",
       cap: L("The pitch deck and a 3D body that cools, rests and rewarms, for a team exploring reversible biostasis", "可逆生物休眠团队的路演 deck，和一个会降温、储存、复温的 3D 人体"),
       h1: L("A pitch deck and a 3D body for a question nobody has simulated yet: can a whole body be cooled and brought back?", "一份路演 deck 和一个 3D 人体，回答一个还没人模拟过的问题：整个人体能否被冷冻再复苏？"),
@@ -1105,7 +1143,7 @@
 
     /* ------------------------------------------------------------ 21 */
     {
-      id: "dove-bottle", orgs: ["unilever"], num: "29", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
+      id: "dove-bottle", orgs: ["unilever"], num: "30", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
       title: "Dove serum bottle", meta: "Unilever Global R&D Center, Shanghai · 2023–24",
       cap: L("A bottle I helped take from sketches to a shelf in China", "我参与的一个瓶子：从草图到中国货架"),
       h1: L("Taking a hair-serum bottle from sketches to a shelf in China, in about five months", "用大约五个月，把一支护发精华瓶从草图做到中国货架"),
@@ -1149,7 +1187,7 @@
 
     /* ------------------------------------------------------------ 22 */
     {
-      id: "hardware-prototyping", num: "30", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
+      id: "hardware-prototyping", num: "31", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
       title: "Hardware & 3D prototyping", meta: "Industrial design projects · 2022–23",
       cap: L("Before AI coding: physical prototypes, electronics and 3D-modelled devices", "在 AI 编程之前：实物原型、电子电路和 3D 建模的设备"),
       h1: L("Before I directed AI to write software, I built things you could hold", "在指挥 AI 写软件之前，我做的是能拿在手里的东西"),

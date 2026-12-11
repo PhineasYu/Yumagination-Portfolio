@@ -159,3 +159,4 @@ Claude：这些每项只问一个问题，答完立刻改 `data.js` 并删掉对
 - [x] 12-11 已完成（board-brief 等截图）·· 把 GitHub 上 4 个项目加进作品集：Parallax（Tech: Europe × Google DeepMind 黑客松第三名）、logoer（MIT 开源，领英帖 4000+ 曝光）、board-brief（同学的项目，我帮了忙）、sauti-ya-noor（Hack-Nation 参赛作品，展示视觉和体验）
 - 2026-12-11 · 第二十九批 · 紧跟 Fraktis 新增 Parallax（{Tech: Europe} × Google DeepMind 第三名，用你的 2 分钟影片 + 本地回放的 3 张 Review 屏截图）、Logoer（MIT 开源，线上录屏）、Sauti ya Noor（Hack-Nation，手机录屏）；board-brief 先隐藏，等截图；获奖列表加 Parallax
 - 2026-12-11 · 第三十批 · Parallax 卡片改用影片里产品界面那段（不用实拍）；新增 Love, Fran（品牌手册 + 两版落地页 + Veo 影像试验，放在 Sauti ya Noor 后面）；新增 QuickShot（Mac 截图小工具，放在 NotchBreak 后面，封面是示意动画，光晕图由应用自带预览截取）
+- 2026-12-11 · 第三十一批 · 作品墙第一格新增 Uniplay 实习（AI Design Engineer）：封面是 66 个 PR 按日期和工作线画成的点阵（不放产品画面）；正文按述职报告整理：游戏、后台与奖励、设计系统与研究、影片、AI 与工作方式、收获、下一步；同事只写角色，不写客户名
