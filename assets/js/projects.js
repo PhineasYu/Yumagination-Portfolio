@@ -892,6 +892,40 @@
           p: L(["The viewfinder went from a render to a full-size object: cut, polished, assembled, tested on a riverside walkway, and fixed. The full story is in its own case study."], ["取景框从效果图变成了一个真实尺寸的物体：切割、打磨、组装，在河边步道上测试，再修改。完整的故事在它自己的案例里。"]),
           media: IMG("assets/shots/hw-viewfinder-build.jpg", "Building and testing the Community Viewfinder prototype") }
       ]
+    },
+
+    /* ------------------------------------------------------------ 23 */
+    {
+      id: "ewb-redesign", num: "23", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
+      title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
+      cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
+      h1: L("Redesigning the Entrepreneurs Without Borders website around what EWB actually does: connect local chapters across borders", "围绕 EWB 真正在做的事重做官网：把各地的本地 Chapter 跨国连起来"),
+      lead: L("EWB is a nonprofit that builds locally led Impact Chapters: one running in Stockholm and eleven being built. The brief was that the whole site needed a UI/UX overhaul. This is a working redesign concept with a new structure, a real map of the network as the first screen, and a calmer visual system.", "EWB 是一家非营利组织，在各个城市建立本地的 Impact Chapter：斯德哥尔摩一个在运行，另外十一个在筹建。需求是整个网站的 UI/UX 都要重做。这是一个可运行的改版概念：新的信息架构、用真实的网络地图做首屏、更安静的视觉系统。"),
+      role: L("UX, information architecture, visual design, front-end build with Claude Code", "UX、信息架构、视觉设计、用 Claude Code 完成前端实现"),
+      status: L("Redesign concept, Dec 2026. Not live.", "改版概念，2026 年 12 月。未上线。"),
+      stack: ["Information architecture", "Visual design", "HTML / CSS / JS", "SVG maps", "Claude Code"],
+      links: [{ label: L("Open the live concept", "打开可运行的概念稿"), url: "demos/ewb-redesign/index.html" }],
+      verify: L("Confirm who asked for the redesign and that EWB is happy for it to be shown publicly. The photos are Unsplash placeholders, and the logo is EWB's own mark with the outer circle removed.", "确认这次改版是谁提出的，以及 EWB 是否同意公开展示。照片是 Unsplash 占位图，logo 是 EWB 自己的标志，只去掉了外圈。"),
+      shape: "wide",
+      tile: { img: "assets/shots/ewb-tile.jpg" },
+      hero: { type: "embed", src: "demos/ewb-before-after/index.html", frame: "browser", ratio: "1440/1085", open: "demos/ewb-before-after/index.html", cap: L("Drag the line to compare. Left: the current home page. Right: the redesign.", "左右拖动中间的线来对比。左边是现在的首页，右边是改版后的首页。") },
+      sections: [
+        { h: L("Structure — Four tabs instead of eight items and a More menu", "结构 — 四个 tab，代替八个菜单项加一个 More"),
+          p: L(["The old home page repeated Start an Impact Chapter three times and hid the Award, Partner and Contact pages in the footer. The new top bar has Chapters, Events, Award and About, and each page does one job."], ["旧首页把「Start an Impact Chapter」重复了三次，Award、Partner、Contact 藏在页脚里。新顶栏只有 Chapters、Events、Award、About，每一页只做一件事。"]),
+          media: IMG("assets/shots/ewb-sitemap.jpg", "Site map page of the concept: the old structure on the left, the new four-tab structure on the right", { frame: "browser" }) },
+        { h: L("Map — The network is the first screen", "地图 — 网络本身就是第一屏"),
+          p: L(["Twelve real chapter cities, placed by latitude and longitude, with thin lines branching from Stockholm like the tree in EWB's logo. Tap a city to jump to it in the chapter list."], ["十二个真实的 Chapter 城市按经纬度画在地图上，细线从斯德哥尔摩分出去，像 EWB logo 里那棵树。点一个城市，会跳到 Chapter 列表里的那一行。"]),
+          media: { type: "embed", src: "demos/ewb-redesign/index.html", frame: "browser", ratio: "16/10", open: "demos/ewb-redesign/index.html" }, cap: L("The concept, live. Try the tabs and the map.", "可运行的概念稿。试试顶部的 tab 和地图。") },
+        { h: L("Pages — Less text, more to act on", "内页 — 少读多做"),
+          p: L(["A boxed block of four paragraphs became a one-line lead, a photo and a city list filtered by region."], ["框在卡片里的四段文字，变成一句导语、一张照片和一个按地区筛选的城市列表。"]),
+          media: IMG("assets/shots/ewb-chapters.jpg", "Before and after of the Impact Chapters page") },
+        { h: L("Mobile — The map stays on the first screen", "手机 — 地图留在第一屏"),
+          p: L(["The long opening paragraph became one sentence."], ["开头的长段落删成了一句话。"]),
+          media: IMG("assets/shots/ewb-mobile.jpg", "Before and after of the home page on a phone") },
+        { h: L("Visual system — Editorial calm, colour blocks, the original mark", "视觉系统 — 报刊式版式、大色块、原来的标志"),
+          p: L(["Editorial layout after obama.org, full-width colour blocks after WaterAid, and token names from Meta's Astryx design system. Plus Jakarta Sans, Phosphor icons, and EWB's own hexagon tree without its outer circle."], ["版式参考 obama.org，通栏色块参考 WaterAid，token 命名沿用 Meta 的 Astryx 设计系统。字体 Plus Jakarta Sans，图标 Phosphor，logo 是 EWB 自己的六边形树，去掉了外圈。"]),
+          media: IMG("assets/shots/ewb-logo.jpg", "The logo on white, green, deep green and as a small icon", { frame: "browser" }) }
+      ]
     }
   ];
 })();
