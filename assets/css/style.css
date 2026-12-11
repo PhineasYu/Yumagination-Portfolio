@@ -361,6 +361,11 @@ html[lang="zh"] .blk p { max-width: 36em; }
 .media { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
 .media video, .media img { width: 100%; height: auto; }
 .media.narrow { max-width: min(360px, 100%); margin-inline: auto; }
+.vrow { display: flex; gap: clamp(12px, 1.6vw, 20px); align-items: flex-start; }
+.vrow figure { margin: 0; flex: var(--a) 1 0; min-width: 0; }
+.vrow video { width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--tile); }
+.vrow figcaption { margin-top: 10px; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-muted); }
+@media (max-width: 700px) { .vrow { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .vrow figure { flex: 0 0 auto; width: calc(400px * var(--a)); max-width: 78vw; scroll-snap-align: start; } }
 .frame-browser { border: 1px solid var(--line); background: var(--card); }
 .frame-browser::before { content: ""; display: block; height: 32px; border-bottom: 1px solid var(--line); background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='8'%3E%3Ccircle cx='4' cy='4' r='4' fill='%23c4c4c4'/%3E%3Ccircle cx='22' cy='4' r='4' fill='%23c4c4c4'/%3E%3Ccircle cx='40' cy='4' r='4' fill='%23c4c4c4'/%3E%3C/svg%3E") no-repeat 16px center; }
 .frame-phone { display: grid; place-items: center; padding: clamp(40px, 5vw, 72px) 0; background: var(--bg, var(--tile)); }

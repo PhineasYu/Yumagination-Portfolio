@@ -72,6 +72,8 @@
     };
     switch (m.type) {
       case "video": return wrap(videoTag(m), m.tag);
+      // several films in one row, equal height: each item grows by its aspect ratio (width / height)
+      case "videos": return `<div class="vrow">${m.items.map((v) => `<figure style="--a:${v.ar}">${videoTag({ src: `assets/media/${v.name}.mp4`, poster: `assets/media/${v.name}-poster.jpg`, controls: v.controls })}${v.cap ? `<figcaption>${esc(t(v.cap))}</figcaption>` : ""}</figure>`).join("")}</div>`;
       case "img": return wrap(`<img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy" class="${m.fit === "contain" ? "contain" : ""}">`, m.tag);
       case "embed": {
         const r = m.ratio ? ` style="--r:${m.ratio}"` : "";
@@ -430,7 +432,7 @@
           <section class="blk rv${sec.split && sec.media ? " split" : ""}">
             <h2>${heading(sec.h)}</h2>
             ${sec.split && sec.media ? `<div class="split-t">${arr(sec.p).map((x) => `<p>${x}</p>`).join("")}</div>` : arr(sec.p).map((x) => `<p>${x}</p>`).join("")}
-            ${sec.media ? `<div class="shot">${media(sec.media)}${sec.cap ? `<p class="cap">${esc(t(sec.cap))}</p>` : ""}</div>` : ""}
+            ${sec.media ? `<div class="shot">${media(sec.media)}${(sec.cap || sec.media.cap) ? `<p class="cap">${esc(t(sec.cap || sec.media.cap))}</p>` : ""}</div>` : ""}
           </section>`).join("")}
       </div>
       ${p.egg ? `<a class="egg rv" href="${esc(p.egg.url)}"><span class="egg-badge"><span class="egg-card"><canvas class="egg-cv" aria-hidden="true"></canvas><span class="egg-holo" aria-hidden="true"></span><span class="egg-glare" aria-hidden="true"></span></span><span class="egg-c c1"></span><span class="egg-c c2"></span><span class="egg-c c3"></span><span class="egg-c c4"></span></span><span class="egg-t"><b>${esc(t(p.egg.title))}</b><span>${esc(t(p.egg.sub))}</span><span class="egg-go">${esc(t(p.egg.go))} <span class="arrow">→</span></span></span></a>` : ""}
