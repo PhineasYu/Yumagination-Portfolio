@@ -266,9 +266,52 @@
       ]
     },
 
+    /* ------------------------------------------------------------ love-fran */
+    {
+      id: "love-fran", orgs: [], num: "08", year: "2026", when: "Oct 2026", zones: ["ux", "ai"], tags: ["built-with-ai"],
+      title: "Love, Fran", meta: "Love, Fran · brand and website · Oct 2026",
+      cap: L("A brand and two websites for an AI friend who calls older people", "给一个会给老人打电话的 AI 朋友做的品牌和两版网站"),
+      h1: L("No beige. No bingo. A brand for an AI companion that phones and writes letters to people in their seventies", "不要米色，不要宾果。为一个给七十多岁的人打电话、写信的 AI 陪伴服务做的品牌"),
+      lead: L("Love, Fran works through scheduled phone calls and real letters. Most products for older people look like a pharmacy leaflet; this one looks like the future did in 1972: bold, cheeky, never medical. I made the brand book, the logo and icons, and two versions of the landing page.", "Love, Fran 通过定时电话和真正的信件来陪伴人。大多数给老年人的产品看起来像药店传单；它看起来像 1972 年人们想象的未来：大胆、俏皮、绝不像医疗产品。我做了品牌手册、logo 和图标，以及两版落地页。"),
+      role: L("Brand identity (logo, app icons, colour, type, voice), the brand book, two landing-page prototypes built with AI, and AI film studies", "品牌识别（logo、应用图标、颜色、字体、语气）、品牌手册、用 AI 搭建的两版落地页原型，以及 AI 生成的影像试验"),
+      status: L("Brand book v1 and two landing-page prototypes, October 2026. Made for someone else's idea; not launched.", "品牌手册 v1 和两版落地页原型，2026 年 10 月。为别人的想法而做，尚未上线。"),
+      links: [],
+      verify: L("Who it was made for, and whether they are happy for it to be shown. Where the photographs on the pages come from, and whether they can be shown publicly; replace them if not.", "为谁做的、对方是否同意公开展示。页面上的人物照片来源是什么、能否公开使用；不能的话要换掉。"),
+      shape: "wide",
+      tile: { video: "lovefran", poster: "lovefran-poster" },
+      hero: V("lovefran", { frame: "browser", tag: "rec", cap: L("The second landing page: a 70s handset swings on its coiled cord between the two words of the name. Recorded from the page.", "第二版落地页：一个 70 年代的听筒挂在卷曲的电话线上，在名字的两个词之间摇晃。录自页面。") }),
+      stack: ["Brand book", "HTML", "CSS", "JavaScript", "Claude", "Veo 3.1 via ElevenLabs"],
+      sections: [
+        { h: L("Overview — Calls and letters for people who never planned to act their age", "概述 — 给从没打算「活成该有的年纪」的人的电话和信"),
+          p: L(["Fran is the friend who rings when you said she should, writes you real letters, and never once asks if you've taken your pills. For men and women alike: confident and warm, never cute, never clinical.", "The brief I set myself was a single contrast: no beige, no bingo, just very good conversation."], ["Fran 是一个在你约好的时间打来电话、给你写真信、从来不问你吃药没有的朋友。男女都适合：自信、温暖，从不装可爱，也不像医院。", "我给自己定的方向就是一组对比：不要米色，不要宾果，只要很好的聊天。"]),
+          media: IMG("assets/shots/lovefran-cover.jpg", "Love, Fran brand book cover: Calls and letters for people who never planned to act their age, with the logo"), cap: L("The brand book cover.", "品牌手册封面。") },
+        { h: L("The mark — Six directions, one MTV crash", "标志 — 六个方向，选了「MTV 式碰撞」"),
+          p: L(["I explored six marks: photo windows, a riso overprint, comma rings, a monogram postmark, dial-a-Fran, and the one I chose. One giant block F carries the mark, the way the M carries MTV; “ran” tucks under its arm, and “Love,” is sprayed across the top in a soft, wonky Fraunces Black Italic, cut out of the F by a thin paper-coloured gap."], ["我试了六个方向：照片窗口、孔版叠印、逗号圆环、邮戳式字母组合、拨号盘 Fran，以及最后选定的这个。一个巨大的块状 F 撑起整个标志，就像 M 撑起 MTV；「ran」塞在它的臂弯下，「Love,」用柔软、歪扭的 Fraunces Black Italic 喷在顶上，并被一道纸色细缝从 F 上切开。"]),
+          media: IMG("assets/shots/lovefran-explorations.jpg", "Love, Fran logo explorations: six directions, the MTV crash chosen"), cap: L("Where the mark came from.", "标志的来路。") },
+        { h: L("App icons — One line, like a phone cord", "应用图标 — 一笔画成，像电话线"),
+          p: L(["Where the full logo is too small, two icons take over: each drawn as a single continuous stroke that loops like the coiled cord of a 70s handset, a yellow loop on ink and a red looped F on paper. They work as the home-screen icon, in notifications, on caller ID and as an avatar."], ["当完整 logo 太小放不下时，由两个图标接手：每个都是一笔画成、像 70 年代听筒卷线那样绕圈的线条，墨色底上的黄色线圈，纸色底上绕成 F 的红线。它们用在手机桌面、通知、来电显示和头像上。"]),
+          media: IMG("assets/shots/lovefran-icons.jpg", "Love, Fran app icons: a yellow loop on ink and a red looped F on paper, at several sizes"), cap: L("The two icons at several sizes.", "两个图标的不同尺寸。") },
+        { h: L("Colour and type — Riso print, not pastel", "颜色与字体 — 孔版印刷，不是粉彩"),
+          p: L(["Cobalt carries the block letters, vermilion the “Love,” and the dial, with lemon, magenta, teal, blush, ink and a warm paper. Headlines are Bricolage Grotesque at a narrow width, where the tension comes from; body copy is Instrument Sans; Fraunces is kept for the word “Love,” alone.", "The rules are short: no all-caps, no thin and heavy weights in one headline, no thick outlines or hard shadows. Pictures sit in soft, odd containers, an arch, a flower, a ticket, and sections change with big colour blocks instead of small decoration."], ["钴蓝用于块状字母，朱红用于「Love,」和拨号盘，再加上柠檬黄、品红、湖蓝、浅粉、墨色和暖纸色。标题用窄宽度的 Bricolage Grotesque，张力就从大字里来；正文用 Instrument Sans；Fraunces 只留给「Love,」这一个词。", "规则很短：不用全大写，一个标题里不混细和粗的字重，不加粗描边和硬阴影。图片放在柔和、形状特别的容器里，比如拱门、花朵、票根；区块之间用大色块切换，而不是小装饰。"]),
+          media: IMG("assets/shots/lovefran-colour.jpg", "Love, Fran colour page: cobalt, vermilion, lemon, magenta, teal, ink, blush and paper"), cap: L("The colour page of the brand book.", "品牌手册的颜色页。") },
+        { h: L("The website — The product is the phone", "网站 — 产品就是那部电话"),
+          p: L(["The landing page puts the product in your hand. A 70s receiver hangs on a coiled cord between “Love,” and “Fran” and rings; pick it up and she answers, “Hello, love! It's Fran.” Further down, a glossy vermilion rotary dial with the logo at its centre lets you dial your own number into the sign-up form."], ["落地页把产品直接递到你手里。一个 70 年代的听筒挂在「Love,」和「Fran」之间的卷线上，会响；拿起来，她就说「Hello, love! It's Fran.」往下翻，一个中心印着 logo 的亮红色转盘拨号器，可以把你的电话号码拨进报名表。"]),
+          media: IMG("assets/shots/lovefran-v1.jpg", "Love, Fran first landing page: the logo split by a hanging pink handset, and a cobalt hero card: You've done your time. Now for the good part.", { frame: "browser" }), cap: L("The first version.", "第一版。") },
+        { h: L("Version two — Warmer, greener, closer to 1972", "第二版 — 更暖、更绿、更像 1972 年"),
+          p: L(["In the second pass I pushed the period further: the ink band became a deep green, the magenta accents turned green and orange, a red handset replaced the pink one, and the type moved to Inter Tight. The photographs got stripes of colour behind them, like the edge of a 70s record sleeve."], ["第二轮我把年代感推得更远：墨色色带换成深绿，品红的强调色换成绿和橙，粉色听筒换成红色，字体换成 Inter Tight。照片后面加了彩色条纹，像 70 年代唱片封套的边。"]),
+          media: IMG("assets/shots/lovefran-v2-nobeige.jpg", "Love, Fran second version: No beige. No bingo. No how are we feeling today, on a mustard card over a green band", { frame: "browser" }), cap: L("The same section in version two.", "第二版里的同一区块。") },
+        { h: L("Two old-fashioned things — A call and a letter", "两件老派的事 — 一通电话，一封信"),
+          p: L(["“Ring, ring. It's Fran.” She calls at the time you choose, talks about the match, the neighbours, that summer in Rimini, and remembers what you said. “Actual post. Actual paper.” Every so often a letter lands in your mailbox, with a stamp on top and no password required."], ["「Ring, ring. It's Fran.」她在你选的时间打来，聊比赛、邻居、那年在里米尼的夏天，还记得你上次说过的话。「Actual post. Actual paper.」时不时会有一封信落进你的信箱，贴着邮票，不需要任何密码。"]),
+          media: IMG("assets/shots/lovefran-v2-cards.jpg", "Love, Fran cards in odd shapes: Ring, ring. It's Fran, and Actual post. Actual paper.", { frame: "browser" }), cap: L("Odd containers instead of rectangles.", "用特别的形状代替矩形。") },
+        { h: L("Film studies — Laughing, mid-sentence, in colour", "影像试验 — 笑着、话说到一半、有颜色"),
+          p: L(["The brand asks for people in their seventies clearly having a good time, in warm film colour, and never hospital beds or hands on walking sticks. I generated four short studies with Veo 3.1 to test that direction: a dance in the living room, a letter on the table, a call answered with a laugh, a letter read over coffee."], ["品牌要求画面里是七十多岁、明显过得很开心的人，用温暖的胶片色调，绝不出现病床或拄拐杖的手。我用 Veo 3.1 生成了四段短片来测试这个方向：客厅里跳舞、桌上的一封信、笑着接起的电话、就着咖啡读信。"]),
+          media: V("lovefran-veo", { cap: L("AI-generated with Veo 3.1 (through ElevenLabs). Studies for the photography direction, not real customers.", "用 Veo 3.1（通过 ElevenLabs）生成。是摄影方向的试验，不是真实用户。") }) }
+      ]
+    },
+
     /* ------------------------------------------------------------ board-brief */
     {
-      id: "board-brief", hidden: true, orgs: [], num: "08", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
+      id: "board-brief", hidden: true, orgs: [], num: "09", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
       title: "The Board Brief", meta: "The Board Brief · Oct 2026",
       cap: L("Calm business briefs for board members, on the web and iPhone", "给董事会成员的冷静商业简报，网页和 iPhone 都有"),
       h1: L("Editorial-grade business intelligence for board members, built for a classmate", "给董事会成员的编辑级商业情报，帮同学做的"),
@@ -288,7 +331,7 @@
 
     /* ------------------------------------------------------------ 05 */
     {
-      id: "collaboration-canvas", orgs: ["kth"], num: "09", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
+      id: "collaboration-canvas", orgs: ["kth"], num: "10", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
       title: "Collaboration Canvas", meta: "KTH thesis · 2026",
       cap: L("Why student–industry collaborations break, and a canvas to hold them", "学生—企业合作为什么会散架，以及一张让它们不散的画布"),
       h1: L("Why student–industry–university collaborations break, and a shared canvas that holds them together", "学生—企业—学校的合作为什么会散架，以及一张让它们不散的共享画布"),
@@ -350,7 +393,7 @@
 
     /* ------------------------------------------------------------ 06 */
     {
-      id: "sushi-jerash", num: "10", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
+      id: "sushi-jerash", num: "11", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
       title: "Sushi Jerash", meta: "Sushi Jerash · May 2026",
       cap: L("An Arabic ordering site for a real sushi shop", "为真实寿司店做的阿拉伯语点餐网站"),
       h1: L("Putting a real sushi restaurant online in about two days, in Arabic, with orders arriving on Telegram", "两天左右把一家真实的寿司店搬上线：阿拉伯语、订单直接到 Telegram"),
@@ -382,7 +425,7 @@
 
     /* ------------------------------------------------------------ 07 */
     {
-      id: "kodiak-hub", orgs: ["kodiak"], num: "11", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
+      id: "kodiak-hub", orgs: ["kodiak"], num: "12", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
       title: "Kodiak Hub", meta: "Kodiak Hub · 2025",
       cap: L("Design work inside a live B2B SaaS design system, and a first AI workflow for the team", "在真实 B2B SaaS 设计系统里做设计，以及给团队的第一套 AI 工作流"),
       h1: L("Designing inside a live B2B design system, and leaving behind a usability-testing process and an AI prompting guide", "在真实的 B2B 设计系统里设计，并留下一套可用性测试流程和一份 AI 提示指南"),
@@ -429,7 +472,7 @@
 
     /* ------------------------------------------------------------ 04 */
     {
-      id: "disco-fever", orgs: ["bitmagic"], num: "12", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "disco-fever", orgs: ["bitmagic"], num: "13", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
       cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
       h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
@@ -463,7 +506,7 @@
 
     /* ------------------------------------------------------------ 08 */
     {
-      id: "revive-automation", orgs: ["revive"], num: "13", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
+      id: "revive-automation", orgs: ["revive"], num: "14", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
       title: "Revive", sub: L("UX audit, checkout redesign and report automation", "UX 审计、结账流程重设计与报表自动化"), meta: "Revive · UX internship · 2026",
       cap: L("A UX internship: auditing a live secondhand platform, redesigning its checkout, and automating a payout reconciliation", "UX 实习：审计一个在线二手平台、重设计它的结账流程，并把对账自动化"),
       h1: L("Auditing a live secondhand platform, fixing its multi-seller checkout, and automating a monthly payout reconciliation", "审计一个在线二手平台、修它的多卖家结账流程，并把每月的佣金对账自动化"),
@@ -513,7 +556,7 @@
 
     /* ------------------------------------------------------------ 09 */
     {
-      id: "voi", orgs: ["voi"], num: "14", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
+      id: "voi", orgs: ["voi"], num: "15", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
       title: "Voi Inclusive Design", meta: "KTH × Voi Technology · 2025",
       cap: L("Why women ride less, and a helmet flow designed around it", "女性为什么骑得少，以及围绕它设计的头盔流程"),
       h1: L("Asking why women ride shared e-bikes less, and designing a helmet into the bike and the app", "追问女性为什么少骑共享电单车，再把头盔设计进车和 App"),
@@ -568,7 +611,7 @@
 
     /* ------------------------------------------------------------ 10 */
     {
-      id: "community-viewfinder", num: "15", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
+      id: "community-viewfinder", num: "16", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
       title: "Community Viewfinder", meta: "Huayang Road, Shanghai · 2022–23",
       cap: L("A viewfinder for a Shanghai neighbourhood, tested as a full-scale prototype", "为上海一个社区设计的取景框，用 1:1 原型实测"),
       h1: L("Framing a Shanghai neighbourhood: from walking every street to a full-scale prototype", "给上海一个社区装一个取景框：从走遍每条街到 1:1 原型"),
@@ -618,7 +661,7 @@
 
     /* ------------------------------------------------------------ 11 */
     {
-      id: "legacychain", orgs: ["nebius"], num: "16", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
+      id: "legacychain", orgs: ["nebius"], num: "17", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
       title: "LegacyChain", meta: "LegacyChain · from MEMO · Sep 2026",
       cap: L("From a memoir app for older people to a family archive where AI reads but never rewrites the record", "从老年人回忆录 App，到 AI 只能阅读、不能改写记录的家族档案"),
       h1: L("A family archive where AI can read the letters but never rewrite the record", "一个家族档案：AI 可以读信，但永远改写不了记录"),
@@ -658,7 +701,7 @@
 
     /* ------------------------------------------------------------ 12 */
     {
-      id: "let-me-die", orgs: ["stoneleap"], num: "17", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "let-me-die", orgs: ["stoneleap"], num: "18", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Let Me Die", sub: L("1st place · Stone Leap Build-a-Game", "第一名 · Stone Leap Build-a-Game"),
       meta: "Let Me Die · Stone Leap Build-a-Game · Sep 2026",
       cap: L("A first-person game where every death opens a new world: 1st place at Stone Leap", "每死一次就进入一个新世界的第一人称游戏：Stone Leap 第一名"),
@@ -699,7 +742,7 @@
 
     /* ------------------------------------------------------------ 13 */
     {
-      id: "kikaren", hidden: true, orgs: ["pwc"], num: "18", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
+      id: "kikaren", hidden: true, orgs: ["pwc"], num: "19", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
       title: "Kikaren", meta: "Kikaren · 2026",
       cap: L("A telescope for seeing each party's vision for Järva", "用望远镜看每个政党对 Järva 的愿景"),
       h1: L("Letting first-time voters in Järva look through a telescope at the future each party imagines", "让 Järva 的首投族透过望远镜，看每个政党想象中的未来"),
@@ -726,7 +769,7 @@
 
     /* ------------------------------------------------------------ 14 */
     {
-      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "19", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
+      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "20", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
       title: "SAP Career Ignite", meta: "SAP × Capgemini × Google · Apr 2026",
       cap: L("Winning a consulting case with a clickable prototype", "用可点击的原型赢下咨询案例赛"),
       h1: L("Winning a consulting case by letting the judges click the future instead of reading about it", "让评委亲手点一点未来，而不是读一份 PPT，赢下咨询案例赛"),
@@ -762,7 +805,7 @@
 
     /* ------------------------------------------------------------ 15 */
     {
-      id: "beside", num: "20", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "beside", num: "21", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Beside", meta: "Beside · Sep 2026",
       cap: L("Two squares for two friends, now with a line of verse and no obligation to reply", "两个朋友的两个方格，现在多了一句诗，依然没有回复的义务"),
       h1: L("Two friends, two squares, and a question instead of a demand", "两个朋友，两个方格，用一个问题，而不是一个要求"),
@@ -790,7 +833,7 @@
 
     /* ------------------------------------------------------------ 16 */
     {
-      id: "chroma-reader", num: "21", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
+      id: "chroma-reader", num: "22", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
       title: "Chroma Reader", meta: "Chroma Reader · Sep 2026",
       cap: L("A study reader that colours sentences by mastery", "按掌握程度给句子上色的学习阅读器"),
       h1: L("A study reader that colours every sentence by how well you know it, at the speed of a keypress", "一个按掌握程度给每个句子上色的阅读器，快到只需一次按键"),
@@ -818,7 +861,7 @@
 
     /* ------------------------------------------------------------ 17 */
     {
-      id: "notchbreak", num: "22", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "notchbreak", num: "23", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "NotchBreak", meta: "NotchBreak · macOS · Sep 2026",
       cap: L("A break reminder that grows out of the MacBook notch", "从 MacBook 刘海里长出来的休息提醒"),
       h1: L("A macOS break reminder that grows out of the notch, built in one day", "一个从刘海里长出来的 macOS 休息提醒，一天做完"),
@@ -858,9 +901,43 @@
       ]
     },
 
+    /* ------------------------------------------------------------ quickshot */
+    {
+      id: "quickshot", orgs: [], num: "24", year: "2026", when: "21 Oct 2026", zones: ["build", "ux"], tags: ["built-with-ai"],
+      title: "QuickShot", meta: "QuickShot · a small Mac tool · Oct 2026",
+      cap: L("A screenshot that hangs on your cursor until you click where it goes", "截图挂在光标上，点哪里就放进哪里"),
+      h1: L("Press one button, drag a box, and the screenshot rides on your cursor until you click the box it belongs in", "按一个键、拖一个框，截图就挂在光标上，直到你点中它该去的输入框"),
+      lead: L("I paste screenshots into AI chats all day, and the macOS thumbnail always vanishes before I reach it. QuickShot is a menu-bar app for my own Mac: one press of the mouse's thumb button, drag, and click any input to drop the image in.", "我每天都要往 AI 对话里贴截图，而 macOS 的截图缩略图总在我拖到之前就消失了。QuickShot 是给我自己 Mac 用的菜单栏小工具：按一下鼠标拇指键、拖一个框，点任意输入框，图就放进去了。"),
+      role: L("The idea, the interaction design, the research and the experiments behind each decision; built with an AI coding agent", "想法、交互设计，以及每个决定背后的调研和实验；用 AI 编程 agent 搭建"),
+      status: L("Works daily on my Mac. Self-signed, so not distributed: without an Apple developer account it cannot be notarised.", "每天在我的 Mac 上用。自签名，所以没有分发：没有苹果开发者账号就无法公证。"),
+      links: [],
+      shape: "wide",
+      tile: { video: "quickshot", poster: "quickshot-poster" },
+      hero: V("quickshot", { tag: "ill", cap: L("Illustration of the flow: press the thumb button, drag around the chart, the capture hangs on the cursor in a glass frame, click the chat box to drop it in.", "流程示意：按拇指键，框住图表，截图装在玻璃框里挂在光标上，点聊天输入框放进去。") }),
+      stack: ["Swift", "AppKit", "ScreenCaptureKit", "Accessibility API", "Carbon hot keys", "Core Animation", "SMAppService"],
+      sections: [
+        { h: L("Overview — The thumbnail always leaves first", "概述 — 缩略图总是先走一步"),
+          p: L(["The usual way: press three keys, drag, then race to grab the thumbnail from the corner of the screen before it disappears after about five seconds. Miss it and you go hunting on the desktop.", "My idea was the reverse: the picture comes to the pointer. It hangs on the cursor until I point at the place it should go and click."], ["平常的做法是：按三个键、拖一个框，然后赶在大约 5 秒后缩略图消失之前，从屏幕角落把它拖出来。错过了，就得去桌面上找文件。", "我的想法正好反过来：让图来找指针。它一直挂在光标上，直到我指着它该去的地方点一下。"]) },
+        { h: L("Research — Nobody lets you point at the target", "调研 — 没有人让你直接指定目标"),
+          p: L(["I compared what exists. Every tool either makes you drag from a fixed corner, or guesses the target for you. None hangs the capture on the cursor and lets you pick the destination by pointing, which matters most when several AI windows are open."], ["我比较了现有的工具。它们要么让你从固定的角落拖出来，要么替你猜目标。没有一个把截图挂在光标上、让你用指针选目的地，而同时开着好几个 AI 窗口时，这一点最重要。"]),
+          media: { type: "steps", items: [[L("macOS ⇧⌘4", "macOS ⇧⌘4"), L("Thumbnail in a corner for about 5 seconds", "缩略图在角落停留约 5 秒")], [L("⌃⇧⌘4 + ⌘V", "⌃⇧⌘4 + ⌘V"), L("Four keys, then paste into whatever has focus", "四个键，再贴进当前有焦点的地方")], [L("CleanShot X", "CleanShot X"), L("The preview stays, but you still drag from a corner", "预览会留着，但仍要从角落拖")], [L("Shottr", "Shottr"), L("Pin it, then find the drag handle", "先钉住，再找拖动手柄")], [L("LazyScreenshots", "LazyScreenshots"), L("Pastes into the last AI app it remembers", "贴进它记住的上一个 AI 应用")], [L("QuickShot", "QuickShot"), L("Hangs on the cursor; you click the target", "挂在光标上；你点哪里就去哪里")]] } },
+        { h: L("Is it really faster? — An honest count", "真的更快吗 — 诚实地算一算"),
+          p: L(["I estimated each flow with the keystroke-level model. Against my old habit it saves about 3 seconds a time (8.7 s to 5.7 s) and removes the failure where the thumbnail is gone. Against the four-key clipboard shortcut it is only 0.5 to 1.8 seconds faster.", "So the gain is not mostly seconds: one button instead of four keys, hands that never go back to the keyboard, and choosing the target with the pointer."], ["我用击键层级模型（KLM）估算了每种流程。和我以前的习惯比，每次快大约 3 秒（8.7 秒到 5.7 秒），而且不会再出现「缩略图已经没了」的失败。但和四键截到剪贴板的方法比，只快 0.5 到 1.8 秒。", "所以收益主要不在秒数上：一个键代替四个键，手不用回到键盘，用指针来选目标。"]),
+          media: { type: "stats", items: [["8.7 → 5.7 s", L("against my old habit", "相比我以前的做法")], ["−35%", L("time per screenshot", "每次截图耗时")], ["4 → 1", L("keys to press", "要按的键")], ["0", L("trips back to the keyboard", "手回键盘的次数")]] } },
+        { h: L("The trigger — A button that would not be caught", "触发键 — 一个抓不住的键"),
+          p: L(["I tested the trigger before designing around it. Fn and Right Option were already taken by my dictation app. The MX Master's thumb button, set to take a screenshot, never reached any program at all, because the mouse software calls the system directly. Remapped to ⌃⌥⌘S, it fires a key that intercepting could not swallow, so QuickShot registers it as a system hot key instead, which only QuickShot receives.", "The software also sends the press and release at once, so the design became press once, not hold."], ["动手设计之前，我先测了触发键。Fn 和右 Option 已经被我的听写应用占用了。MX Master 的拇指键设成「截图」时，任何程序都收不到，因为鼠标软件是直接调用系统截图的。改映射成 ⌃⌥⌘S 之后，它发出的按键拦截不掉，所以 QuickShot 改用系统全局热键来注册它，这样只有 QuickShot 会收到。", "鼠标软件还会在按下的同时就把「按下」和「松开」一起发出，所以交互定成「按一下」，而不是「按住」。"]) },
+        { h: L("Carry and drop — A glass frame that glows", "携带与放下 — 会发光的玻璃框"),
+          p: L(["The capture rides 18 points below and right of the cursor in a glass frame, so it never covers what you are pointing at. A soft blue-to-violet glow turns slowly around it, outside the frame only, and stops when Reduce Motion is on. Over something that looks like an input box, the glow turns green.", "Dropping waits for the clicked app to come forward, pastes with the key that app expects (⌃V in a terminal), and restores your clipboard only after the target has actually read the image."], ["截图装在玻璃框里，挂在光标右下方 18 点的位置，所以不会挡住你指的东西。框外有一圈从蓝到蓝紫的柔光慢慢旋转，只在框外，开启「减弱动态效果」时会停下。移到看起来像输入框的地方，光会变绿。", "放下时，它会等被点击的应用切到前台，用那个应用习惯的按键粘贴（终端里是 ⌃V），并且等目标真的读走了图片，才把你原来的剪贴板恢复回去。"]),
+          media: IMG("assets/shots/quickshot-glow.jpg", "The QuickShot glass frame with its glow, on a dark and a light background"), cap: L("The glass frame and glow on dark and light backgrounds, captured by the app's own preview mode.", "玻璃框和光晕在深色和浅色背景上的样子，由应用自带的预览模式截下。") },
+        { h: L("Fast enough to feel instant", "快到感觉不到等待"),
+          p: L(["The target was under 50 ms from releasing the mouse to seeing the thumbnail. The first version took about 86 ms. Moving scaling and encoding off the main thread, building the frame once at launch and cropping the already-frozen screen brought it to a median of 16.7 ms, with all twelve runs under 50 ms, glow included. 26 unit tests cover the state machine, coordinates and paste rules, and the app starts when the mouse connects and quits ten seconds after it leaves."], ["目标是从松开鼠标到看见缩略图不超过 50 毫秒。第一版大约要 86 毫秒。把缩放和编码移出主线程、启动时就建好玻璃框、直接裁剪已经冻结的屏幕画面之后，中位数降到 16.7 毫秒，12 次全部低于 50 毫秒，而且是加上光效之后。26 个单元测试覆盖状态机、坐标换算和粘贴规则；鼠标连上时应用自动启动，断开 10 秒后自动退出。"]),
+          media: { type: "stats", items: [["16.7 ms", L("median, release to thumbnail", "松开到出现缩略图的中位数")], ["12 / 12", L("runs under 50 ms", "次低于 50 毫秒")], ["26", L("unit tests passing", "个单元测试通过")], ["4 / 4", L("real drops into the Claude app", "次真实放进 Claude 应用")]] } }
+      ]
+    },
+
     /* ------------------------------------------------------------ 18 */
     {
-      id: "microhack", orgs: ["microsoft"], num: "23", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
+      id: "microhack", orgs: ["microsoft"], num: "25", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
       title: "MicroHack", meta: "Microsoft MicroHack · Sep 2026",
       cap: L("Learning Microsoft Foundry, Fabric and Azure by wiring three agents into one workflow", "把三个 agent 串成一个工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
       h1: L("Learning Microsoft Foundry, Fabric and Azure by building a multi-agent workflow", "通过搭一个多 agent 工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
@@ -894,7 +971,7 @@
 
     /* ------------------------------------------------------------ 19 */
     {
-      id: "planet-maps", orgs: ["deloitte"], num: "24", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "planet-maps", orgs: ["deloitte"], num: "26", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Planet Intelligence Maps", meta: "Deloitte Spark Hackathon · 2026",
       cap: L("A maps app that shows which forests your route crosses: 3rd place at Deloitte Spark", "告诉你路线穿过哪些森林的地图应用：Deloitte Spark 第三名"),
       h1: L("A navigation app that makes the planet-friendlier route the easy choice", "一个让「对地球更友好的路线」成为轻松选择的导航应用"),
@@ -931,7 +1008,7 @@
 
     /* ------------------------------------------------------------ 20 */
     {
-      id: "longevity-3d", num: "25", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
+      id: "longevity-3d", num: "27", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
       title: "Longevity: Hibernal", meta: "Stockholm Longevity × AI Hackathon · Sep 2026",
       cap: L("The pitch deck and a 3D body that cools, rests and rewarms, for a team exploring reversible biostasis", "可逆生物休眠团队的路演 deck，和一个会降温、储存、复温的 3D 人体"),
       h1: L("A pitch deck and a 3D body for a question nobody has simulated yet: can a whole body be cooled and brought back?", "一份路演 deck 和一个 3D 人体，回答一个还没人模拟过的问题：整个人体能否被冷冻再复苏？"),
@@ -979,7 +1056,7 @@
 
     /* ------------------------------------------------------------ 21 */
     {
-      id: "dove-bottle", orgs: ["unilever"], num: "26", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
+      id: "dove-bottle", orgs: ["unilever"], num: "28", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
       title: "Dove serum bottle", meta: "Unilever Global R&D Center, Shanghai · 2023–24",
       cap: L("A bottle I helped take from sketches to a shelf in China", "我参与的一个瓶子：从草图到中国货架"),
       h1: L("Taking a hair-serum bottle from sketches to a shelf in China, in about five months", "用大约五个月，把一支护发精华瓶从草图做到中国货架"),
@@ -1023,7 +1100,7 @@
 
     /* ------------------------------------------------------------ 22 */
     {
-      id: "hardware-prototyping", num: "27", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
+      id: "hardware-prototyping", num: "29", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
       title: "Hardware & 3D prototyping", meta: "Industrial design projects · 2022–23",
       cap: L("Before AI coding: physical prototypes, electronics and 3D-modelled devices", "在 AI 编程之前：实物原型、电子电路和 3D 建模的设备"),
       h1: L("Before I directed AI to write software, I built things you could hold", "在指挥 AI 写软件之前，我做的是能拿在手里的东西"),
@@ -1057,7 +1134,7 @@
 
     /* ------------------------------------------------------------ 23 */
     {
-      id: "ewb-redesign", num: "28", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "ewb-redesign", num: "30", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
       cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
       h1: L("Redesigning the Entrepreneurs Without Borders website around what EWB actually does: connect local chapters across borders", "围绕 EWB 真正在做的事重做官网：把各地的本地 Chapter 跨国连起来"),
