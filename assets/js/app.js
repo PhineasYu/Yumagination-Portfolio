@@ -173,9 +173,9 @@
           <a class="proj rv ${p.shape || "wide"}" href="#/work/${p.id}" data-id="${p.id}" data-shape="${p.shape || "wide"}" data-zones="${p.zones.join(" ")}">
             ${tile(p)}
             <span class="proj-cap">
-              <span class="proj-title">${esc(p.title)}</span>
+              <span class="proj-title"><span class="pt">${esc(p.title)}</span>${award && p.tags.includes("award") ? `<span class="pill accent"><span aria-hidden="true">🏆</span>${esc(t(award))}</span>` : ""}${intern && p.tags.includes("internship") ? `<span class="pill lilac"><span aria-hidden="true">💼</span>${esc(t(intern))}</span>` : ""}</span>
               <span class="proj-line">${esc(t(p.cap))}</span>
-              <span class="proj-tags">${zoneNames(p)}${award && p.tags.includes("award") ? `<span class="pill accent"><span aria-hidden="true">🏆</span>${esc(t(award))}</span>` : ""}${intern && p.tags.includes("internship") ? `<span class="pill lilac"><span aria-hidden="true">💼</span>${esc(t(intern))}</span>` : ""}</span>
+              <span class="proj-tags">${zoneNames(p)}</span>
             </span>
           </a>`).join("")}
       </div>
