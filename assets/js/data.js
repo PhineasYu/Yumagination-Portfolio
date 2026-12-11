@@ -179,8 +179,8 @@ window.PORTFOLIO = {
       ]
     },
     timeline: [
-      { logo: "uniplay", when: "2026", role: { en: "AI Product Design Intern", zh: "AI 产品设计实习生" }, org: { en: "Uniplay · Oct–present", zh: "Uniplay · 10 月至今" } },
-      { logo: "revive", when: "2026", role: { en: "UX Intern", zh: "UX 实习生" }, org: { en: "Revive Retail · May–Aug", zh: "Revive Retail · 5–8 月" } },
+      { logo: "uniplay", when: "2026", role: { en: "AI Design Engineer", zh: "AI 设计工程师" }, org: { en: "Uniplay · Oct–present", zh: "Uniplay · 10 月至今" } },
+      { logo: "revive", when: "2026", role: { en: "UX Design Intern", zh: "UX 设计实习生" }, org: { en: "Revive Retail · May–Aug", zh: "Revive Retail · 5–8 月" } },
       { logo: "kth", when: "2024–2026", role: { en: "MSc Integrated Product Design", zh: "集成产品设计硕士" }, org: { en: "KTH Royal Institute of Technology", zh: "KTH 皇家理工学院" } },
       { logo: "kodiak", when: "2025", role: { en: "UI/UX Design Intern", zh: "UI/UX 设计实习生" }, org: { en: "Kodiak Hub, Stockholm", zh: "Kodiak Hub，斯德哥尔摩" } },
       { logo: "unilever", when: "2022–2024", role: { en: "Packaging Laboratory Assistant", zh: "包装实验室助理" }, org: { en: "Unilever Global R&D Center, Shanghai", zh: "联合利华全球研发中心，上海" } },
