@@ -156,4 +156,5 @@ Claude：这些每项只问一个问题，答完立刻改 `data.js` 并删掉对
 - 2026-12-10 · 第二十六批 · Dossier：删掉流程示意图；新增「Demo film」一节，放你的 47 秒演示影片（1280 宽、带声音、点击播放，不自动播放）
 - 2026-12-10 · 第二十七批 · Teamdex 卡片封面：从「1st place」文字块换成一张插画（标着 Details private 的文件卡 + 涂黑的内容条 + 蒂芙尼蓝 1st 奖章），不透露项目细节
 - 2026-12-10 · 第二十八批 · 新增 Fraktis（Hack4good Stockholm，Best Use Case of AI）：84 秒路演短片（带声音、点击播放）、卡片循环片段、9 节内容、上传页和统计页真实截图、短片画面、活动合影；放在原 Disco Fever 的位置，Disco Fever 移到 Revive 前面；获奖列表加一条
-- [ ] 下一步（12-10 记下，明天继续）· 把 GitHub 上 4 个项目加进作品集：Parallax（Tech: Europe × Google DeepMind 黑客松第三名）、logoer（MIT 开源，领英帖 4000+ 曝光）、board-brief（同学的项目，我帮了忙）、sauti-ya-noor（Hack-Nation 参赛作品，展示视觉和体验）
+- [x] 12-11 已完成（board-brief 等截图）·· 把 GitHub 上 4 个项目加进作品集：Parallax（Tech: Europe × Google DeepMind 黑客松第三名）、logoer（MIT 开源，领英帖 4000+ 曝光）、board-brief（同学的项目，我帮了忙）、sauti-ya-noor（Hack-Nation 参赛作品，展示视觉和体验）
+- 2026-12-11 · 第二十九批 · 紧跟 Fraktis 新增 Parallax（{Tech: Europe} × Google DeepMind 第三名，用你的 2 分钟影片 + 本地回放的 3 张 Review 屏截图）、Logoer（MIT 开源，线上录屏）、Sauti ya Noor（Hack-Nation，手机录屏）；board-brief 先隐藏，等截图；获奖列表加 Parallax
