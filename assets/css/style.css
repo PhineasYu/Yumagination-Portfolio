@@ -155,6 +155,8 @@ html[lang="zh"] .hero .pos { letter-spacing: 0; }
 .go .arrow { color: var(--ink); transition: transform var(--dur) var(--ease); }
 .proj-cap { display: flex; flex-direction: column; gap: 4px; padding: 16px 10px 10px; flex: 1; }
 .proj-title { font: 600 var(--fs-3)/1.25 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+.proj-title .pill { margin-left: 10px; padding: 3px 10px; font-size: 12px; letter-spacing: .005em; vertical-align: .2em; }
+.proj-title .pill + .pill { margin-left: 6px; }
 .proj-line { font-size: 15px; line-height: 1.45; color: var(--ink-muted); max-width: 52ch; }
 .proj-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; padding-top: 12px; font-size: 13px; font-weight: 600; letter-spacing: .005em; color: var(--ink-faint); }
 html[lang="zh"] .proj-tags { letter-spacing: .02em; }
@@ -162,7 +164,7 @@ html[lang="zh"] .proj-tags { letter-spacing: .02em; }
 .proj:hover { transform: translateY(-4px); box-shadow: var(--lift); border-color: var(--card-line-hover); }
 .proj:hover .go, .proj:focus-visible .go { opacity: 1; transform: none; }
 .proj:hover .go .arrow { transform: translateX(3px); }
-.proj:hover .proj-title { text-decoration: underline; text-decoration-color: var(--tf); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.proj:hover .proj-title .pt { text-decoration: underline; text-decoration-color: var(--tf); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .proj:focus-visible { outline-offset: 4px; border-radius: var(--radius-lg); }
 .badge { position: absolute; z-index: 3; left: 12px; top: 12px; display: inline-flex; align-items: center; padding: 5px 11px; font-size: 12px; font-weight: 600; letter-spacing: .01em; background: var(--ink); color: #fff; border-radius: var(--radius-pill); }
 .badge::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 7px; background: var(--tf); }

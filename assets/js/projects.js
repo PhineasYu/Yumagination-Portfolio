@@ -18,65 +18,140 @@
   const GH = (u) => ({ label: L("Source on GitHub", "GitHub 源码"), url: u });
 
   window.PORTFOLIO.projects = [
-    /* ------------------------------------------------------------ 01 */
+    /* ------------------------------------------------------------ 23 */
     {
-      id: "full-context-canvas", num: "01", year: "2026", when: "Sep 2026", zones: ["ai", "ux"], tags: ["built-with-ai"],
-      title: "Full Context Canvas", meta: "Full Context Canvas · Sep 2026",
-      cap: L("A whiteboard for every AI chat and every save", "把每个 AI 聊天和每条收藏放上同一张白板"),
-      h1: L("A whiteboard that shows every AI conversation and every save in one place, and explains where each one went", "一张白板，把所有 AI 对话和收藏放在一起，并解释每一条被放到了哪里"),
-      lead: L("Each AI only remembers its own slice of you. This is a prototype and a Chrome extension that gathers all of it, groups it, and shows its reasoning.", "每个 AI 只记得你的一小块。这是一个原型加一个 Chrome 插件：把所有内容聚在一起、分组，并把推理摆出来。"),
-      role: L("Product, design, spec, QA", "产品、设计、spec、验收"),
-      status: L("Prototype + Chrome extension MVP", "原型 + Chrome 插件 MVP"),
-      stack: ["HTML / JS", "Chrome MV3", "Anthropic SDK", "Claude Code"],
-      links: [{ label: L("Open the live prototype", "打开可运行原型"), url: "demos/full-context-canvas/index.html" }, GH("https://github.com/PhineasYu/Full-context-canvas")],
+      id: "ewb-redesign", num: "01", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
+      title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
+      cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
+      h1: L("Redesigning the EWB website", "重做 EWB 官网"),
+      lead: L("EWB is a nonprofit that builds locally led Impact Chapters: one running in Stockholm and eleven being built. The brief was that the whole site needed a UI/UX overhaul. This is a working redesign concept with a new structure, a real map of the network as the first screen, and a calmer visual system.", "EWB 是一家非营利组织，在各个城市建立本地的 Impact Chapter：斯德哥尔摩一个在运行，另外十一个在筹建。需求是整个网站的 UI/UX 都要重做。这是一个可运行的改版概念：新的信息架构、用真实的网络地图做首屏、更安静的视觉系统。"),
+      role: L("UX, information architecture, visual design, front-end build with Claude Code", "UX、信息架构、视觉设计、用 Claude Code 完成前端实现"),
+      status: L("Redesign concept, Dec 2026. Not live.", "改版概念，2026 年 12 月。未上线。"),
+      stack: ["Information architecture", "Visual design", "HTML / CSS / JS", "SVG maps", "Claude Code"],
+      links: [{ label: L("Open the live concept", "打开可运行的概念稿"), url: "demos/ewb-redesign/index.html" }],
+      verify: L("Confirm who asked for the redesign and that EWB is happy for it to be shown publicly. The photos are Unsplash placeholders, and the logo is EWB's own mark with the outer circle removed.", "确认这次改版是谁提出的，以及 EWB 是否同意公开展示。照片是 Unsplash 占位图，logo 是 EWB 自己的标志，只去掉了外圈。"),
       shape: "wide",
-      tile: { video: "fcc", poster: "fcc-poster" },
-      hero: V("fcc", { frame: "browser", tag: "rec", cap: L("The built-in 11-step guided tour, recorded from the running prototype.", "内置的 11 步演示导览，录自正在运行的原型。") }),
+      tile: { img: "assets/shots/ewb-tile.jpg" },
+      hero: { type: "embed", src: "demos/ewb-before-after/index.html?s=home", frame: "browser", ratio: "1440/1085", open: "demos/ewb-before-after/index.html?s=home", cap: L("Drag the line to compare. Left: the current home page. Right: the redesign.", "左右拖动中间的线来对比。左边是现在的首页，右边是改版后的首页。") },
       sections: [
-        { h: L("Overview — Seven platforms, seven silos", "概述 — 七个平台，七座孤岛"),
-          p: L(["Chats live in Claude, ChatGPT and Gemini. Saves live in Chrome, YouTube, Reddit and X. Each AI only knows the slice that happened inside it.", "People don't dare hand the mess to an AI because they can't see where things end up. So the board has to be legible before it is clever."], ["聊天在 Claude、ChatGPT、Gemini，收藏在 Chrome、YouTube、Reddit、X。每个 AI 只认识发生在它里面的那一小块。", "人们不敢把这堆东西交给 AI，因为看不见它们最后去了哪。所以这张白板要先「看得懂」，再谈「聪明」。"]),
-          media: IMG("assets/shots/fcc-1.jpg", "Seven platforms, each in its own column", { frame: "browser" }), cap: L("Before: 41 items, seven columns, nobody remembers what is where.", "整理前：41 条内容，七列，没人记得什么在哪。") },
-        { h: L("Try it — The prototype is live", "试一试 — 原型是活的"),
-          p: L(["This is the real prototype running inside the page. Press Guided tour, click a card, or simulate a new save and watch it fly into place."], ["下面是页面里正在运行的真实原型。点「Guided tour」，点任意卡片，或者模拟一条新收藏，看它飞进对应的组。"]),
-          media: { type: "embed", src: "demos/full-context-canvas/index.html", frame: "browser", ratio: "16/10", open: "demos/full-context-canvas/index.html" }, cap: L("Live embed with fictional sample data; this web demo runs offline. The Chrome extension is the version that calls real Claude, with your own API key.", "内嵌的可运行原型，示例数据为虚构；网页演示离线运行。调用真实 Claude 的是 Chrome 扩展版本，需填入你自己的 API key。") },
-        { h: L("Source lines — Originals are never moved", "来源线 — 原件从不被移动"),
-          p: L(["Click any card and a glowing line runs back to its original platform. Organisation is an index laid on top, so trusting the AI costs nothing.", "One item can sit in several groups at once. The overlap between groups is where new ideas tend to come from."], ["点任意卡片，一根发光的线连回它的原平台。整理只是叠在上面的一层索引，所以信任 AI 不需要成本。", "一条内容可以同时在几个组里。组与组之间的交集，往往就是新想法出现的地方。"]),
-          media: IMG("assets/shots/fcc-3.jpg", "Every Reddit save lit up with a line back to Reddit", { frame: "browser" }), cap: L("Clicking a platform lights up every save from it.", "点一个平台，它的全部收藏一起亮起来。") },
-        { h: L("Transparency — Every placement has a reason and a confidence score", "透明度 — 每次归位都有理由和把握度"),
-          p: L(["Anything under 60% confidence goes into a review queue instead of being silently misfiled. One click keeps or removes it. Corrections are not yet fed back to the model; that is the next step.", "A competitor sweep (mymind, Raindrop, Notion, MemoryPlugin and others) showed everyone auto-tags and nobody says why. That gap became the pitch."], ["把握度低于 60% 的进入待确认队列，而不是悄悄放错。一键保留或移出。修正还没有反馈给模型，这是下一步。", "竞品调研（mymind、Raindrop、Notion、MemoryPlugin 等）显示大家都在自动打标签，没有人说明为什么。这个空缺成了核心卖点。"]),
-          media: IMG("assets/shots/fcc-4.jpg", "Review queue with confidence bars", { frame: "browser" }), cap: L("The AI flags what it is unsure about instead of quietly misfiling it.", "AI 会主动说出拿不准的，而不是悄悄放错。") },
-        { h: L("Synthesis — A résumé drafted from all seven platforms", "综合 — 从七个平台一起写出一份简历"),
-          p: L(["Sorting is the means. The value is what you can now write or decide: every sentence in the draft carries a clickable source back to the original.", "A Chrome extension carries this to real data: it reads all bookmarks, syncs live, groups with Claude, and copies any group as Markdown context for any AI."], ["整理只是手段，价值是你之后能写出什么、决定什么：草稿里每句话都带一个可点击的出处，连回原件。", "Chrome 插件把它带到真实数据上：读取全部书签、实时同步、用 Claude 分组，并可把任意一组复制成 Markdown 上下文交给任何 AI。"]),
-          media: IMG("assets/shots/fcc-5.jpg", "Résumé draft with numbered sources", { frame: "browser" }), cap: L("A cross-platform draft where each claim points back to its source.", "跨平台生成的草稿，每一条陈述都指回出处。") },
-        { h: L("Next — What would prove it works", "下一步 — 什么能证明它有用"),
-          p: L(["Use it on my own bookmarks for two weeks and log how many placements I correct. Then put it in front of ten heavy savers, ADHD users first, and see who comes back in week two.", "After that: importers for Claude and ChatGPT exports inside the extension, then an MCP server so an AI can read one group directly."], ["先在自己的真实书签上用两周，记录每周纠正了多少条。再找 10 个重度收藏者（优先 ADHD 人群）试用，看第二周还有谁回来。", "之后：把 Claude 和 ChatGPT 的对话导入放进插件，再做 MCP server，让 AI 直接读取某一组。"]),
-          media: IMG("assets/shots/fcc-6.jpg", "Inventory view", { frame: "browser" }), cap: L("The inventory: where everything went, and which themes span several platforms.", "盘点页：一切去了哪里，哪些主题横跨了几个平台。") }
+        { h: L("Structure — Four tabs instead of eight items and a More menu", "结构 — 四个 tab，代替八个菜单项加一个 More"),
+          p: L(["Every page now does one job, and each action appears once."], ["每一页只做一件事，每个操作只出现一次。"]),
+          media: IMG("assets/shots/ewb-sitemap.jpg", "Site map page of the concept: the old structure on the left, the new four-tab structure on the right", { frame: "browser" }) },
+        { h: L("How it works — One sentence instead of three cards", "怎么运作 — 一句话代替三张卡片"),
+          p: L(["The three ideas became one line with small photos in it, and the cards became columns."], ["三个理念变成一句带小照片的话，卡片变成了分栏。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=how", frame: "browser", ratio: "1440/712", open: "demos/ewb-before-after/index.html?s=how" } },
+        { h: L("Events — Dates you can scan", "活动 — 一眼能扫到的日期"),
+          p: L(["Large dates and a countdown, and Sustainable Entrepreneurship Day is no longer hidden."], ["大号日期加倒计时，Sustainable Entrepreneurship Day 也不再藏起来。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=events", frame: "browser", ratio: "1440/487", open: "demos/ewb-before-after/index.html?s=events" } },
+        { h: L("Chapters — A list you can filter", "Chapter — 能筛选的列表"),
+          p: L(["Eleven identical cards became rows filtered by region."], ["十一张一样的卡片变成按地区筛选的列表。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=chapters", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=chapters" } },
+        { h: L("Start a chapter — Steps and support on one screen", "开一个 Chapter — 步骤和支持放在同一屏"),
+          p: L(["The four steps sit beside what EWB provides, with one button to apply."], ["四个步骤和 EWB 提供的支持并排，只有一个申请按钮。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=start", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=start" } },
+        { h: L("Award — Recipients first", "Award — 先看获奖人"),
+          p: L(["This year's recipients lead, and earlier ones sit on a timeline."], ["今年的获奖人放在最前，往年的放在时间轴上。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=award", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=award" } },
+        { h: L("Footer — Shorter and readable", "页脚 — 更短、更好读"),
+          p: L(["Pale text on light green became white on deep green, with links matching the four tabs."], ["浅绿底上的淡色字改成深绿底白字，链接和四个 tab 对应。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=footer", frame: "browser", ratio: "1440/638", open: "demos/ewb-before-after/index.html?s=footer" } },
+        { h: L("Mobile — The map stays on the first screen", "手机 — 地图留在第一屏"),
+          p: L(["The long opening paragraph became one sentence."], ["开头的长段落删成了一句话。"]),
+          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=mobile", frame: "phone", ratio: "390/844", open: "demos/ewb-before-after/index.html?s=mobile" } },
+        { h: L("Try it — The concept is live", "试一试 — 概念稿可以直接操作"),
+          p: L(["Tap a city on the map to jump to it in the chapter list."], ["点地图上的城市，会跳到 Chapter 列表里的那一行。"]),
+          media: { type: "embed", src: "demos/ewb-redesign/index.html", frame: "browser", ratio: "16/10", open: "demos/ewb-redesign/index.html" } },
+        { h: L("Visual system — Editorial calm, colour blocks, the original mark", "视觉系统 — 报刊式版式、大色块、原来的标志"),
+          p: L(["Layout after obama.org, colour blocks after WaterAid, token names from Meta's Astryx. Plus Jakarta Sans, Phosphor icons, and EWB's own hexagon tree without its outer circle."], ["版式参考 obama.org，色块参考 WaterAid，token 命名沿用 Meta 的 Astryx。字体 Plus Jakarta Sans，图标 Phosphor，logo 是 EWB 自己的六边形树，去掉了外圈。"]),
+          media: IMG("assets/shots/ewb-logo.jpg", "The logo on white, green, deep green and as a small icon", { frame: "browser" }) }
       ]
     },
 
-    /* ------------------------------------------------------------ 02 */
+    /* ------------------------------------------------------------ fraktis */
     {
-      // Short version while the idea is developed into a startup (2026-10-27). Full case: commit 57bb988, see README.
-      id: "teamdex", orgs: ["uniplay"], num: "02", year: "2026", when: "Sep 2026", zones: ["service", "ux"], tags: ["hackathon", "award", "built-with-ai"],
-      title: "Teamdex", meta: "Teamdex · Sep 2026",
-      cap: L("1st place at the Uniplay hackathon", "Uniplay 黑客松一等奖"),
-      h1: L("Teamdex: 1st place at the Uniplay hackathon", "Teamdex：Uniplay 黑客松一等奖"),
-      lead: L("A one-day hackathon build that won first place. I am developing the idea further, so the details are private for now.", "一天完成的黑客松作品，拿了一等奖。这个想法我还在继续做，所以细节暂不公开。"),
-      role: L("Service design, product spec, QA", "服务设计、产品 spec、验收"),
-      status: L("1st place · one-day hackathon build (Uniplay)", "一等奖 · 一天完成的黑客松作品（Uniplay）"),
-      stack: ["Claude Code"],
+      id: "fraktis", orgs: [], num: "02", year: "2026", when: "5 Dec 2026 · one day", zones: ["ai", "build", "service"], tags: ["hackathon", "award", "automation", "built-with-ai"],
+      title: "Fraktis", meta: "Fraktis · Hack4good Stockholm · Dec 2026",
+      cap: L("An invoice checker that refuses to guess: Best Use Case of AI", "一个拒绝瞎猜的发票核对工具：Best Use Case of AI"),
+      h1: L("An invoice checker that refuses to guess, for a food charity's freight bills", "一个拒绝瞎猜的发票核对工具，帮一家食物公益机构核对运费账单"),
+      lead: L("AI reads. Rules decide. People confirm. One n8n workflow turns Matmissionen's messy freight invoices into statistics people can trust, built in one day at Hack4good Stockholm.", "AI 负责读，规则负责判断，人来确认。一条 n8n 工作流，把 Matmissionen 杂乱的运费发票变成可信的统计数据；在 Hack4good Stockholm 上用一天做完。"),
+      role: L("Product and service design, the n8n workflow (directed with Claude), the review and statistics pages, the pitch deck and the 84-second film. Teammate Patrik Omari presented the pitch.", "产品与服务设计、n8n 工作流（指挥 Claude 搭建）、复核页和统计页、路演演示稿和 84 秒短片。队友 Patrik Omari 负责上台路演。"),
+      status: L("Best Use Case of AI, Hack4good Stockholm 2026 (hosted by n8n and Stockholm AI). A prototype on sample data, not an official Matmissionen service.", "Hack4good Stockholm 2026（n8n 与 Stockholm AI 主办）Best Use Case of AI。基于样例数据的原型，不是 Matmissionen 的正式服务。"),
       links: [],
-      shape: "tall",
-      tile: { img: "assets/shots/teamdex-cover.jpg", fill: true },
+      verify: L("Role split inferred from the handoff (the n8n account, deck and film are yours; Patrik presented): confirm. The live pages run on an n8n trial that ends around 19 Dec, so no link is shown. The film and screenshots show Matmissionen's logo: ask them before wide sharing.", "分工是根据交接文档推断的（n8n 账号、演示稿和短片都是你的，Patrik 上台）：请确认。线上页面跑在 n8n 试用账号上，约 12 月 19 日到期，所以没放链接。短片和截图里有 Matmissionen 的 logo：大范围分享前最好问一下他们。"),
+      shape: "wide",
+      tile: { video: "fraktis", poster: "fraktis-poster" },
+      hero: V("fraktis-film", { controls: true, cap: L("The 84-second pitch film, with voice-over. The numbers and node timings come from a real run on the sample invoices; the drag-and-drop upload is a rebuilt illustration.", "84 秒路演短片，带配音。数字和节点耗时来自样例发票的一次真实运行；拖拽上传那一段是重新画的示意。") }),
+      stack: ["n8n (forms, Data Table, webhooks)", "Claude (via n8n AI credits)", "JavaScript rules", "ElevenLabs voice", "Claude"],
       sections: [
-        { h: L("Why this page is short", "为什么这一页很短"),
-          p: L(["Teamdex won first place at Uniplay's one-day hackathon in September 2026. I am taking the idea further, so the recording, screens and design documents are offline for now.", "Happy to walk through the full case in an interview."], ["Teamdex 在 2026 年 9 月 Uniplay 的一天黑客松上拿了一等奖。这个想法我还在继续做，所以录屏、截图和设计文档暂时下线。", "面试时可以当面完整讲。"]) }
+        { h: L("Overview — Typed by hand, and nobody sees the mistakes", "概述 — 手工录入，错了也没人发现"),
+          p: L(["Matmissionen, part of Stockholms Stadsmission, runs social supermarkets and moves donated food between cities on pallets. Every carrier's invoice looks different: PDFs, phone photos, multi-page bills. Staff retype them into one Excel sheet by hand, so a missing weight, a VAT mix-up or a shipment counted twice slips into the statistics and nobody notices.", "The challenge asked for one thing above all: know when to trust the numbers. So Fraktis is built around where the AI stops."], ["Matmissionen 隶属 Stockholms Stadsmission，经营社会超市，把捐赠的食物按托盘在城市之间运输。每家货运公司的发票都长得不一样：PDF、手机照片、好几页的账单。员工手工把它们抄进一张 Excel 表，于是缺一个重量、增值税算混、一票货算了两次，都会悄悄进入统计，没人发现。", "这道赛题最看重的是：知道什么时候可以相信这些数字。所以 Fraktis 的设计围绕一件事展开：AI 在哪里停下。"]),
+          media: { type: "stats", items: [["3", L("sample invoices", "张样例发票")], ["10", L("shipments read", "票货运被读出")], ["5", L("flagged for a person", "票交给人复核")], ["2 of 38", L("steps use AI", "个步骤用了 AI")]] } },
+        { h: L("Upload — One link, in Swedish or English", "上传 — 一个链接，瑞典语或英语"),
+          p: L(["Staff open one web link on a phone or laptop and drop in last week's invoices: photos, PDFs, Excel or CSV, several at once. A name is optional and only goes into the log. Nothing to install, and a line under the button promises what the rest of the product keeps: no guessing."], ["员工在手机或电脑上打开一个网页链接，把上周的发票拖进去：照片、PDF、Excel 或 CSV，可以一次多张。名字选填，只写进日志。什么都不用安装；按钮下面的一行字，承诺了整个产品都会遵守的一件事：不瞎猜。"]),
+          media: IMG("assets/shots/fraktis-upload.jpg", "Fraktis upload page on a phone: Upload invoices, drop or choose files, use 3 sample invoices, Check invoices", { frame: "phone" }), cap: L("The upload page on a phone, generated by n8n's form node and styled to Matmissionen's orange.", "手机上的上传页：由 n8n 的表单节点生成，按 Matmissionen 的橙色做了样式。") },
+        { h: L("AI reads — It copies what is printed, nothing else", "AI 负责读 — 只照抄印出来的内容"),
+          p: L(["A switch sends each file down its own branch. Only photos and PDFs go through AI, and the prompt allows one job: copy the printed values word for word. No arithmetic, no inference. If the weight is not on the paper, the field stays empty. Excel and CSV skip AI entirely and are read by column name, in Swedish or English."], ["一个分流节点把每个文件送进各自的分支。只有照片和 PDF 经过 AI，提示词只允许它做一件事：逐字照抄印出来的数值。不计算，不推断。纸上没有重量，这一栏就空着。Excel 和 CSV 完全不经过 AI，按列名直接读，瑞典语和英语都认。"]),
+          media: IMG("assets/shots/fraktis-ai.jpg", "Film frame: the upload page beside the n8n canvas, with the AI node and a note that it copies only what is printed, weight null"), cap: L("From the film: the user's page on the left, the workflow running on the right. The AI node returns weight: null when the paper has none.", "短片画面：左边是用户看到的页面，右边是正在运行的工作流。纸上没有重量时，AI 节点返回 weight: null。") },
+        { h: L("Rules decide — Fixed code, with every limit in one place", "规则负责判断 — 固定代码，所有阈值放在一处"),
+          p: L(["Everything after reading is plain code, not AI. It calculates VAT, price per pallet and per kilo, and checks each shipment for missing fields, totals that do not add up, unusual prices, overweight pallets, a date far from the batch, penalty fees, missing pages and an invoice that prints 25% VAT but totals without it.", "Duplicates are caught by waybill number, or by invoice number, date, destination and amount, against everything already saved. Every threshold sits in one config block, so a coordinator can change a limit without a developer."], ["读完之后的一切都是普通代码，不是 AI。它计算增值税、每托盘和每公斤的价格，并检查每一票货：缺项、总价对不上、价格异常、托盘超重、日期离这批太远、罚款费用、多页发票缺页，以及印着 25% 增值税、合计却没算进去的发票。", "重复的货运按运单号识别，没有运单号就按发票号、日期、目的地和金额，和已经存下的所有记录比对。所有阈值都写在一个配置块里，协调员不用找开发者就能改。"]),
+          media: { type: "steps", items: [[L("Missing", "缺项"), L("Date, destination, pallets, weight or price not on the invoice", "发票上没有日期、目的地、托盘数、重量或价格")], [L("Totals", "合计"), L("Price plus VAT does not match the total, within 2 kr", "价格加增值税和合计对不上（容差 2 克朗）")], [L("Outliers", "异常值"), L("250–1,700 kr per pallet, 0.30–5.10 kr per kilo, at most 1,100 kg a pallet", "每托盘 250–1700 克朗，每公斤 0.30–5.10 克朗，每托盘最多 1100 公斤")], [L("Pages", "缺页"), L("“Page 2 of 3. Page 1 and 3 not uploaded.”", "「第 2 页，共 3 页。第 1、3 页没有上传。」")], [L("Duplicates", "重复"), L("“Already uploaded 5 Dec 11:49”, against saved rows and the same upload", "「已于 12 月 5 日 11:49 上传过」，同时比对已存记录和本次上传")]] } },
+        { h: L("People confirm — Problems in plain words, every fix logged", "人来确认 — 用大白话说问题，每次修改都留记录"),
+          p: L(["Anything flagged stops on a review page instead of slipping into the numbers. Each shipment says what is wrong in plain words, “Missing: hauling weight”, and asks only for what is missing. The person holding the paper invoice adds 520 kg and presses Count it, or leaves it for later, or marks a duplicate.", "Who changed what, and what it was before, goes into the row's notes: “Checked by Anna, added weight 520 kg.”"], ["有问题的货运会停在复核页，而不是悄悄进入统计。每一票都用大白话说明哪里不对，比如「Missing: hauling weight」，并且只问缺的那一项。手里拿着纸质发票的人补上 520 公斤，点「Count it」；也可以留到以后，或者标成重复。", "谁改了什么、原来是什么，都写进那一行的备注：「Checked by Anna, added weight 520 kg.」"]),
+          media: IMG("assets/shots/fraktis-review.jpg", "Film frame: the review page with a missing price, beside the n8n review nodes waiting for a person"), cap: L("The review page while the workflow waits for a person. Sample data; Anna is a made-up name.", "工作流等待人工时的复核页。样例数据，Anna 是虚构的名字。") },
+        { h: L("Only confirmed rows count — Live statistics in their own Excel columns", "只统计确认过的数据 — 实时统计，导出成他们原来的 Excel 列"),
+          p: L(["The statistics page reads the table fresh every time: pallets, weight, cost per pallet and per kilo, each destination, what is still waiting for review, and how clean each supplier's invoices are. Only confirmed shipments are counted. One click exports an Excel file with the same columns Matmissionen already uses, totals taken from confirmed rows only."], ["统计页每次打开都重新读表：托盘数、重量、每托盘和每公斤的成本、各个目的地、还在等复核的货运，以及每家供应商发票的干净程度。只有确认过的货运才计入。一键导出的 Excel 和 Matmissionen 现在用的列完全一样，合计也只算确认过的行。"]),
+          media: IMG("assets/shots/fraktis-stats.jpg", "Fraktis statistics page: 5 transports counted, cost per pallet and per kilo, by destination, waiting for review and data quality by supplier", { frame: "browser" }), cap: L("The live statistics page, built from the sample invoices.", "线上统计页，数据来自样例发票。") },
+        { h: L("Before and after — Same three invoices, same Excel columns", "前后对比 — 同样三张发票，同样的 Excel 列"),
+          p: L(["By hand, the sheet had blanks and gaps and flagged nothing. Through Fraktis, ten shipments were flagged, nine confirmed and one left for a person, and every change says who made it and why."], ["手工录入时，表里有空白和缺漏，却一个问题都没标出来。经过 Fraktis，十票货被标出问题，九票确认，一票留给人处理，每一处修改都写明是谁改的、为什么改。"]),
+          media: IMG("assets/shots/fraktis-before-after.jpg", "Film frame: the same Excel columns after Fraktis, with added weights, Ready and Needs review statuses and notes"), cap: L("From the film: the same columns, now with a status and a note on every row.", "短片画面：同样的列，现在每一行都有状态和备注。") },
+        { h: L("Where the AI stops — Two of thirty-eight steps", "AI 停在哪里 — 38 个步骤里只有 2 个"),
+          p: L(["The award went to a workflow that uses AI in only two of its thirty-eight steps, and that was the point. For a charity, a wrong number is worse than a missing one, and trust comes from knowing exactly where the AI stops.", "It also makes the next document cheap: energy bills are one more branch after the file switch, a new reading prompt and new rules, while upload, review and the log stay the same."], ["拿奖的这条工作流，38 个步骤里只有 2 个用了 AI，而这正是重点。对公益机构来说，错的数字比缺的数字更糟；信任来自清楚地知道 AI 在哪里停下。", "这也让加新单据变得很便宜：电费单只是在文件分流之后多一条分支，换一个读取提示词和一组新规则，上传、复核和日志都不用动。"]),
+          media: IMG("assets/shots/fraktis-trust.jpg", "Film frame: the n8n canvas with tags AI in 2 of 38 nodes, fixed rules no AI, a person confirms, only confirmed rows count"), cap: L("From the film: the real workflow, with the four places trust comes from.", "短片画面：真实的工作流，标出了信任来自的四个地方。") },
+        { h: L("The pitch — Start the run before saying a word", "路演 — 开口之前先让它跑起来"), split: true,
+          p: L(["Four minutes, with a live demo. Reading three invoices takes the AI about 35 seconds, so the pitch opened by pressing Run, then filled the wait with the 90-second film, and came back to a finished review page.", "I made the film in code: one HTML page where every frame is a function of time, captured in headless Chrome, with music and sound effects synthesised in Python and an ElevenLabs voice. Patrik presented; I wrote him a one-page briefing with the timings, what to point at in n8n, and what to do if the live run failed."], ["路演只有 4 分钟，还要现场演示。AI 读三张发票要 35 秒左右，所以路演一开场就先点「运行」，用 90 秒的短片填满等待时间，回来时复核页已经出来了。", "短片是我用代码做的：一个 HTML 页面，每一帧都是时间的函数，用无头 Chrome 逐帧截图，音乐和音效用 Python 合成，配音用 ElevenLabs。Patrik 上台讲；我给他写了一页简报：时间点、在 n8n 里指哪里、现场运行失败时怎么办。"]),
+          media: IMG("assets/shots/fraktis-team.jpg", "Yunfei, centre, at Hack4good Stockholm"), cap: L("On the day, at Klustret in Stockholm.", "活动当天，斯德哥尔摩 Klustret。") },
+        { h: L("Next — What would make it real", "下一步 — 要变成真的还差什么"),
+          p: L(["Test it on real invoices. Ask Matmissionen whether invoice 3's prices already include VAT, and whether “hauling weight” means the chargeable weight. Then build the stretch goal we skipped: a plain-language summary of cost trends."], ["用真实发票测试。向 Matmissionen 确认第 3 张发票的价格是否已经含增值税，以及「hauling weight」是不是计费重量。然后做我们跳过的那个进阶目标：用大白话总结成本趋势。"]) }
+      ]
+    },
+
+    /* ------------------------------------------------------------ parallax */
+    {
+      id: "parallax", orgs: [], num: "03", year: "2026", when: "3 Oct 2026 · one day", zones: ["ai", "ux", "build"], tags: ["hackathon", "award", "automation", "built-with-ai"],
+      title: "Parallax", meta: "Parallax · Tech: Europe × Google DeepMind · Oct 2026",
+      cap: L("A Review screen for the person responsible for coding agents: 3rd place", "给要为 coding agent 负责的人一块 Review 屏：第三名"),
+      h1: L("Your agents work. Your lead decides: a second screen for reviewing coding agents", "agent 干活，负责人做决定：一块用来审阅 coding agent 的第二屏幕"),
+      lead: L("A developer runs several coding agents; their lead can't read five terminals. Parallax turns an iPad or a phone into one Review screen in plain words, and it can really hold an agent until a person says yes.", "一个开发者同时跑好几个 coding agent，他的负责人不可能读五个终端。Parallax 把 iPad 或手机变成一块用大白话说明的 Review 屏，还能真的拦住 agent，直到有人点头。"),
+      role: L("Concept, product and interaction design, the build brief, directing Claude Code to build it, the demo film", "概念、产品与交互设计、开发简报、指挥 Claude Code 搭建、演示影片"),
+      status: L("3rd place, {Tech: Europe} Agentic AI Hack × Google DeepMind, Stockholm. The replay in the demo is scripted and runs through the same pipeline as live hooks.", "{Tech: Europe} Agentic AI Hack × Google DeepMind 斯德哥尔摩站第三名。演示里的回放是预先录好的，走的是和实时 hook 相同的流程。"),
+      links: [],
+      verify: L("Teammates, if any; whether the repo can be linked (it is private).", "队友（如果有）；仓库是私有的，要不要放链接。"),
+      shape: "wide",
+      tile: { video: "parallax", poster: "parallax-poster" },
+      hero: V("parallax-film", { controls: true, cap: L("The two-minute demo film, with sound: the problem, the Review screen, and the real laptop and iPad at the end.", "两分钟演示影片，有声音：问题、Review 屏，以及结尾真实的笔记本和 iPad。") }),
+      stack: ["Node.js", "WebSocket", "Claude Code hooks (PreToolUse)", "Gemini CLI hooks", "Gemini API", "Claude Code"],
+      sections: [
+        { h: L("Overview — One developer, five agents, a lead who can't read the logs", "概述 — 一个开发者，五个 agent，一个读不了日志的负责人"),
+          p: L(["Soon every developer runs a handful of coding agents. Their lead can't read five terminals, so either everything waits for a review meeting, or someone clicks accept-all and hopes.", "Terminals are for machines. A lead doesn't need the log; they need to know whether anything went out of scope, got stuck, or touched money and user data, and what finally changed."], ["很快，每个开发者都会同时跑好几个 coding agent。他的负责人读不了五个终端，于是要么一切等到评审会，要么有人点「全部接受」然后祈祷。", "终端是给机器看的。负责人要的不是日志，而是：有没有越界、有没有卡住、有没有碰钱和用户数据、最后改了什么。"]),
+          media: IMG("assets/shots/parallax-problem.jpg", "Film frame: a lead in another room cannot read five terminals"), cap: L("From the film: the lead is in another room.", "影片画面：负责人在另一个房间。") },
+        { h: L("The Review screen — Four steps on one line", "Review 屏 — 一条线上的四步"),
+          p: L(["The lead's screen has two pages. Now shows one line, Asked, Working, Needs you, Sign off, with each agent's own plan drawn as a line, what needs the lead, and the key modules they can lock. Changes lists every change as one plain sentence with before and after.", "When an agent changes something nobody asked for, the screen says so: here, a receipt email edited while adding a discount code. The lead can let it pass or lock the file."], ["负责人的屏幕只有两页。Now 页是一条线：已提出、进行中、需要你、签字，配上每个 agent 自己的计划线、需要负责人处理的事，以及可以锁住的关键模块。Changes 页把每个改动写成一句大白话，附改前改后。", "agent 改了没人让它改的东西，屏幕会直接说出来：比如加折扣码时顺手改了收据邮件。负责人可以放行，也可以把这个文件锁住。"]),
+          media: IMG("assets/shots/parallax-outside.jpg", "Parallax Review screen: Outside your request, Claude Code changed the receipt email"), cap: L("Outside the request: one card instead of one line among fifty. Recorded from the replay.", "超出请求：不再是五十行日志里的一行，而是一张卡片。录自演示回放。") },
+        { h: L("A real hold — It waits for a person", "真的拦住 — 它在等人"),
+          p: L(["Parallax is itself an agent. It reads the request, marks danger zones such as payments and the user database before the coding agent starts, and when the agent reaches into one, it really holds the step through Claude Code's PreToolUse hook. The lead sees what the agent wants and why, and taps Allow or Deny.", "Rules work out plan, scope, going in circles and risk in milliseconds. Gemini only writes the plain sentences, and it can never lower a risk the rules called high."], ["Parallax 本身也是一个 agent。它读懂请求，在 coding agent 开工前就标出危险区，比如支付和用户数据库；agent 一伸手进去，它就通过 Claude Code 的 PreToolUse hook 真的把这一步拦住。负责人看到 agent 想做什么、为什么，点「允许」或「拒绝」。", "计划、范围、原地打转和风险都由规则在毫秒内算出。Gemini 只负责写那几句大白话，而且永远不能把规则判为高风险的事调低。"]),
+          media: IMG("assets/shots/parallax-hold.jpg", "Parallax hold card: Claude Code wants to edit payments/charge.js, Allow or Deny"), cap: L("The agent is held before it edits payments/charge.js, with a countdown.", "agent 在修改 payments/charge.js 之前被拦住，带倒计时。") },
+        { h: L("Sign off — The lead signs, the developer ships", "签字 — 负责人签字，开发者发布"),
+          p: L(["At the end every file the agents changed is one sentence the lead can open, look at before and after, and mark Looks good or Flag for later, from anywhere in the office."], ["最后，agent 改过的每个文件都是一句话：负责人可以点开、看改前改后，标「Looks good」或「Flag for later」，在办公室哪里都可以。"]),
+          media: IMG("assets/shots/parallax-signoff.jpg", "Parallax Changes page: sign off the changes, one card per file with Looks good and Flag for later"), cap: L("Changes: one card per file, signed one by one.", "Changes 页：每个文件一张卡，逐条签字。") },
+        { h: L("On the desk — A laptop and an iPad you already own", "桌上 — 你已经有的笔记本和 iPad"),
+          p: L(["The developer's laptop stays untouched; the agents work there. The iPad beside it becomes the layer for understanding and deciding. Claude Code and Gemini CLI can feed the same screen through their own hooks.", "I wrote the full build brief as a product designer, not a developer, and directed Claude Code through the day; an end-to-end self-test checks hooks, holds, approve and reject, stop, and the AI fallback."], ["开发者的笔记本原封不动，agent 在那里干活。旁边的 iPad 变成「看懂和做决定」的那一层。Claude Code 和 Gemini CLI 都能通过各自的 hook 接到同一块屏上。", "完整的开发简报是我以产品设计师而不是开发者的身份写的，那一天里我指挥 Claude Code 搭出来；一个端到端自测会检查 hook、拦截、允许和拒绝、全部停止，以及 AI 失效时的退路。"]),
+          media: IMG("assets/shots/parallax-desk.jpg", "Film frame: a laptop running a coding agent and an iPad showing the Parallax Review screen on a wooden desk"), cap: L("From the film: the real setup.", "影片画面：真实的设备。") }
       ]
     },
 
     /* ------------------------------------------------------------ 03 */
     {
-      id: "dossier", orgs: ["accel"], num: "03", year: "2026", zones: ["ai", "ux"], tags: ["hackathon", "award", "built-with-ai"],
+      id: "dossier", orgs: ["accel"], num: "04", year: "2026", zones: ["ai", "ux"], tags: ["hackathon", "award", "built-with-ai"],
       title: "Dossier", meta: "Dossier · Sep–Dec 2026",
       cap: L("The AI that knows your family", "懂你家的 AI"),
       h1: L("From a one-day hackathon voice memo to the AI that knows your family", "从黑客松上一天做出的语音记录，到懂你家的 AI"),
@@ -125,91 +200,227 @@
       ]
     },
 
-    /* ------------------------------------------------------------ fraktis */
+    /* ------------------------------------------------------------ 02 */
     {
-      id: "fraktis", orgs: [], num: "04", year: "2026", when: "5 Dec 2026 · one day", zones: ["ai", "build", "service"], tags: ["hackathon", "award", "automation", "built-with-ai"],
-      title: "Fraktis", meta: "Fraktis · Hack4good Stockholm · Dec 2026",
-      cap: L("An invoice checker that refuses to guess: Best Use Case of AI", "一个拒绝瞎猜的发票核对工具：Best Use Case of AI"),
-      h1: L("An invoice checker that refuses to guess, for a food charity's freight bills", "一个拒绝瞎猜的发票核对工具，帮一家食物公益机构核对运费账单"),
-      lead: L("AI reads. Rules decide. People confirm. One n8n workflow turns Matmissionen's messy freight invoices into statistics people can trust, built in one day at Hack4good Stockholm.", "AI 负责读，规则负责判断，人来确认。一条 n8n 工作流，把 Matmissionen 杂乱的运费发票变成可信的统计数据；在 Hack4good Stockholm 上用一天做完。"),
-      role: L("Product and service design, the n8n workflow (directed with Claude), the review and statistics pages, the pitch deck and the 84-second film. Teammate Patrik Omari presented the pitch.", "产品与服务设计、n8n 工作流（指挥 Claude 搭建）、复核页和统计页、路演演示稿和 84 秒短片。队友 Patrik Omari 负责上台路演。"),
-      status: L("Best Use Case of AI, Hack4good Stockholm 2026 (hosted by n8n and Stockholm AI). A prototype on sample data, not an official Matmissionen service.", "Hack4good Stockholm 2026（n8n 与 Stockholm AI 主办）Best Use Case of AI。基于样例数据的原型，不是 Matmissionen 的正式服务。"),
+      // Short version while the idea is developed into a startup (2026-10-27). Full case: commit 57bb988, see README.
+      id: "teamdex", orgs: ["uniplay"], num: "05", year: "2026", when: "Sep 2026", zones: ["service", "ux"], tags: ["hackathon", "award", "built-with-ai"],
+      title: "Teamdex", meta: "Teamdex · Sep 2026",
+      cap: L("1st place at the Uniplay hackathon", "Uniplay 黑客松一等奖"),
+      h1: L("Teamdex: 1st place at the Uniplay hackathon", "Teamdex：Uniplay 黑客松一等奖"),
+      lead: L("A one-day hackathon build that won first place. I am developing the idea further, so the details are private for now.", "一天完成的黑客松作品，拿了一等奖。这个想法我还在继续做，所以细节暂不公开。"),
+      role: L("Service design, product spec, QA", "服务设计、产品 spec、验收"),
+      status: L("1st place · one-day hackathon build (Uniplay)", "一等奖 · 一天完成的黑客松作品（Uniplay）"),
+      stack: ["Claude Code"],
       links: [],
-      verify: L("Role split inferred from the handoff (the n8n account, deck and film are yours; Patrik presented): confirm. The live pages run on an n8n trial that ends around 19 Dec, so no link is shown. The film and screenshots show Matmissionen's logo: ask them before wide sharing.", "分工是根据交接文档推断的（n8n 账号、演示稿和短片都是你的，Patrik 上台）：请确认。线上页面跑在 n8n 试用账号上，约 12 月 19 日到期，所以没放链接。短片和截图里有 Matmissionen 的 logo：大范围分享前最好问一下他们。"),
-      shape: "wide",
-      tile: { video: "fraktis", poster: "fraktis-poster" },
-      hero: V("fraktis-film", { controls: true, cap: L("The 84-second pitch film, with voice-over. The numbers and node timings come from a real run on the sample invoices; the drag-and-drop upload is a rebuilt illustration.", "84 秒路演短片，带配音。数字和节点耗时来自样例发票的一次真实运行；拖拽上传那一段是重新画的示意。") }),
-      stack: ["n8n (forms, Data Table, webhooks)", "Claude (via n8n AI credits)", "JavaScript rules", "ElevenLabs voice", "Claude"],
+      shape: "tall",
+      tile: { img: "assets/shots/teamdex-cover.jpg", fill: true },
       sections: [
-        { h: L("Overview — Typed by hand, and nobody sees the mistakes", "概述 — 手工录入，错了也没人发现"),
-          p: L(["Matmissionen, part of Stockholms Stadsmission, runs social supermarkets and moves donated food between cities on pallets. Every carrier's invoice looks different: PDFs, phone photos, multi-page bills. Staff retype them into one Excel sheet by hand, so a missing weight, a VAT mix-up or a shipment counted twice slips into the statistics and nobody notices.", "The challenge asked for one thing above all: know when to trust the numbers. So Fraktis is built around where the AI stops."], ["Matmissionen 隶属 Stockholms Stadsmission，经营社会超市，把捐赠的食物按托盘在城市之间运输。每家货运公司的发票都长得不一样：PDF、手机照片、好几页的账单。员工手工把它们抄进一张 Excel 表，于是缺一个重量、增值税算混、一票货算了两次，都会悄悄进入统计，没人发现。", "这道赛题最看重的是：知道什么时候可以相信这些数字。所以 Fraktis 的设计围绕一件事展开：AI 在哪里停下。"]),
-          media: { type: "stats", items: [["3", L("sample invoices", "张样例发票")], ["10", L("shipments read", "票货运被读出")], ["5", L("flagged for a person", "票交给人复核")], ["2 of 38", L("steps use AI", "个步骤用了 AI")]] } },
-        { h: L("Upload — One link, in Swedish or English", "上传 — 一个链接，瑞典语或英语"),
-          p: L(["Staff open one web link on a phone or laptop and drop in last week's invoices: photos, PDFs, Excel or CSV, several at once. A name is optional and only goes into the log. Nothing to install, and a line under the button promises what the rest of the product keeps: no guessing."], ["员工在手机或电脑上打开一个网页链接，把上周的发票拖进去：照片、PDF、Excel 或 CSV，可以一次多张。名字选填，只写进日志。什么都不用安装；按钮下面的一行字，承诺了整个产品都会遵守的一件事：不瞎猜。"]),
-          media: IMG("assets/shots/fraktis-upload.jpg", "Fraktis upload page on a phone: Upload invoices, drop or choose files, use 3 sample invoices, Check invoices", { frame: "phone" }), cap: L("The upload page on a phone, generated by n8n's form node and styled to Matmissionen's orange.", "手机上的上传页：由 n8n 的表单节点生成，按 Matmissionen 的橙色做了样式。") },
-        { h: L("AI reads — It copies what is printed, nothing else", "AI 负责读 — 只照抄印出来的内容"),
-          p: L(["A switch sends each file down its own branch. Only photos and PDFs go through AI, and the prompt allows one job: copy the printed values word for word. No arithmetic, no inference. If the weight is not on the paper, the field stays empty. Excel and CSV skip AI entirely and are read by column name, in Swedish or English."], ["一个分流节点把每个文件送进各自的分支。只有照片和 PDF 经过 AI，提示词只允许它做一件事：逐字照抄印出来的数值。不计算，不推断。纸上没有重量，这一栏就空着。Excel 和 CSV 完全不经过 AI，按列名直接读，瑞典语和英语都认。"]),
-          media: IMG("assets/shots/fraktis-ai.jpg", "Film frame: the upload page beside the n8n canvas, with the AI node and a note that it copies only what is printed, weight null"), cap: L("From the film: the user's page on the left, the workflow running on the right. The AI node returns weight: null when the paper has none.", "短片画面：左边是用户看到的页面，右边是正在运行的工作流。纸上没有重量时，AI 节点返回 weight: null。") },
-        { h: L("Rules decide — Fixed code, with every limit in one place", "规则负责判断 — 固定代码，所有阈值放在一处"),
-          p: L(["Everything after reading is plain code, not AI. It calculates VAT, price per pallet and per kilo, and checks each shipment for missing fields, totals that do not add up, unusual prices, overweight pallets, a date far from the batch, penalty fees, missing pages and an invoice that prints 25% VAT but totals without it.", "Duplicates are caught by waybill number, or by invoice number, date, destination and amount, against everything already saved. Every threshold sits in one config block, so a coordinator can change a limit without a developer."], ["读完之后的一切都是普通代码，不是 AI。它计算增值税、每托盘和每公斤的价格，并检查每一票货：缺项、总价对不上、价格异常、托盘超重、日期离这批太远、罚款费用、多页发票缺页，以及印着 25% 增值税、合计却没算进去的发票。", "重复的货运按运单号识别，没有运单号就按发票号、日期、目的地和金额，和已经存下的所有记录比对。所有阈值都写在一个配置块里，协调员不用找开发者就能改。"]),
-          media: { type: "steps", items: [[L("Missing", "缺项"), L("Date, destination, pallets, weight or price not on the invoice", "发票上没有日期、目的地、托盘数、重量或价格")], [L("Totals", "合计"), L("Price plus VAT does not match the total, within 2 kr", "价格加增值税和合计对不上（容差 2 克朗）")], [L("Outliers", "异常值"), L("250–1,700 kr per pallet, 0.30–5.10 kr per kilo, at most 1,100 kg a pallet", "每托盘 250–1700 克朗，每公斤 0.30–5.10 克朗，每托盘最多 1100 公斤")], [L("Pages", "缺页"), L("“Page 2 of 3. Page 1 and 3 not uploaded.”", "「第 2 页，共 3 页。第 1、3 页没有上传。」")], [L("Duplicates", "重复"), L("“Already uploaded 5 Dec 11:49”, against saved rows and the same upload", "「已于 12 月 5 日 11:49 上传过」，同时比对已存记录和本次上传")]] } },
-        { h: L("People confirm — Problems in plain words, every fix logged", "人来确认 — 用大白话说问题，每次修改都留记录"),
-          p: L(["Anything flagged stops on a review page instead of slipping into the numbers. Each shipment says what is wrong in plain words, “Missing: hauling weight”, and asks only for what is missing. The person holding the paper invoice adds 520 kg and presses Count it, or leaves it for later, or marks a duplicate.", "Who changed what, and what it was before, goes into the row's notes: “Checked by Anna, added weight 520 kg.”"], ["有问题的货运会停在复核页，而不是悄悄进入统计。每一票都用大白话说明哪里不对，比如「Missing: hauling weight」，并且只问缺的那一项。手里拿着纸质发票的人补上 520 公斤，点「Count it」；也可以留到以后，或者标成重复。", "谁改了什么、原来是什么，都写进那一行的备注：「Checked by Anna, added weight 520 kg.」"]),
-          media: IMG("assets/shots/fraktis-review.jpg", "Film frame: the review page with a missing price, beside the n8n review nodes waiting for a person"), cap: L("The review page while the workflow waits for a person. Sample data; Anna is a made-up name.", "工作流等待人工时的复核页。样例数据，Anna 是虚构的名字。") },
-        { h: L("Only confirmed rows count — Live statistics in their own Excel columns", "只统计确认过的数据 — 实时统计，导出成他们原来的 Excel 列"),
-          p: L(["The statistics page reads the table fresh every time: pallets, weight, cost per pallet and per kilo, each destination, what is still waiting for review, and how clean each supplier's invoices are. Only confirmed shipments are counted. One click exports an Excel file with the same columns Matmissionen already uses, totals taken from confirmed rows only."], ["统计页每次打开都重新读表：托盘数、重量、每托盘和每公斤的成本、各个目的地、还在等复核的货运，以及每家供应商发票的干净程度。只有确认过的货运才计入。一键导出的 Excel 和 Matmissionen 现在用的列完全一样，合计也只算确认过的行。"]),
-          media: IMG("assets/shots/fraktis-stats.jpg", "Fraktis statistics page: 5 transports counted, cost per pallet and per kilo, by destination, waiting for review and data quality by supplier", { frame: "browser" }), cap: L("The live statistics page, built from the sample invoices.", "线上统计页，数据来自样例发票。") },
-        { h: L("Before and after — Same three invoices, same Excel columns", "前后对比 — 同样三张发票，同样的 Excel 列"),
-          p: L(["By hand, the sheet had blanks and gaps and flagged nothing. Through Fraktis, ten shipments were flagged, nine confirmed and one left for a person, and every change says who made it and why."], ["手工录入时，表里有空白和缺漏，却一个问题都没标出来。经过 Fraktis，十票货被标出问题，九票确认，一票留给人处理，每一处修改都写明是谁改的、为什么改。"]),
-          media: IMG("assets/shots/fraktis-before-after.jpg", "Film frame: the same Excel columns after Fraktis, with added weights, Ready and Needs review statuses and notes"), cap: L("From the film: the same columns, now with a status and a note on every row.", "短片画面：同样的列，现在每一行都有状态和备注。") },
-        { h: L("Where the AI stops — Two of thirty-eight steps", "AI 停在哪里 — 38 个步骤里只有 2 个"),
-          p: L(["The award went to a workflow that uses AI in only two of its thirty-eight steps, and that was the point. For a charity, a wrong number is worse than a missing one, and trust comes from knowing exactly where the AI stops.", "It also makes the next document cheap: energy bills are one more branch after the file switch, a new reading prompt and new rules, while upload, review and the log stay the same."], ["拿奖的这条工作流，38 个步骤里只有 2 个用了 AI，而这正是重点。对公益机构来说，错的数字比缺的数字更糟；信任来自清楚地知道 AI 在哪里停下。", "这也让加新单据变得很便宜：电费单只是在文件分流之后多一条分支，换一个读取提示词和一组新规则，上传、复核和日志都不用动。"]),
-          media: IMG("assets/shots/fraktis-trust.jpg", "Film frame: the n8n canvas with tags AI in 2 of 38 nodes, fixed rules no AI, a person confirms, only confirmed rows count"), cap: L("From the film: the real workflow, with the four places trust comes from.", "短片画面：真实的工作流，标出了信任来自的四个地方。") },
-        { h: L("The pitch — Start the run before saying a word", "路演 — 开口之前先让它跑起来"), split: true,
-          p: L(["Four minutes, with a live demo. Reading three invoices takes the AI about 35 seconds, so the pitch opened by pressing Run, then filled the wait with the 90-second film, and came back to a finished review page.", "I made the film in code: one HTML page where every frame is a function of time, captured in headless Chrome, with music and sound effects synthesised in Python and an ElevenLabs voice. Patrik presented; I wrote him a one-page briefing with the timings, what to point at in n8n, and what to do if the live run failed."], ["路演只有 4 分钟，还要现场演示。AI 读三张发票要 35 秒左右，所以路演一开场就先点「运行」，用 90 秒的短片填满等待时间，回来时复核页已经出来了。", "短片是我用代码做的：一个 HTML 页面，每一帧都是时间的函数，用无头 Chrome 逐帧截图，音乐和音效用 Python 合成，配音用 ElevenLabs。Patrik 上台讲；我给他写了一页简报：时间点、在 n8n 里指哪里、现场运行失败时怎么办。"]),
-          media: IMG("assets/shots/fraktis-team.jpg", "Yunfei, centre, at Hack4good Stockholm"), cap: L("On the day, at Klustret in Stockholm.", "活动当天，斯德哥尔摩 Klustret。") },
-        { h: L("Next — What would make it real", "下一步 — 要变成真的还差什么"),
-          p: L(["Test it on real invoices. Ask Matmissionen whether invoice 3's prices already include VAT, and whether “hauling weight” means the chargeable weight. Then build the stretch goal we skipped: a plain-language summary of cost trends."], ["用真实发票测试。向 Matmissionen 确认第 3 张发票的价格是否已经含增值税，以及「hauling weight」是不是计费重量。然后做我们跳过的那个进阶目标：用大白话总结成本趋势。"]) }
+        { h: L("Why this page is short", "为什么这一页很短"),
+          p: L(["Teamdex won first place at Uniplay's one-day hackathon in September 2026. I am taking the idea further, so the recording, screens and design documents are offline for now.", "Happy to walk through the full case in an interview."], ["Teamdex 在 2026 年 9 月 Uniplay 的一天黑客松上拿了一等奖。这个想法我还在继续做，所以录屏、截图和设计文档暂时下线。", "面试时可以当面完整讲。"]) }
       ]
     },
 
-    /* ------------------------------------------------------------ parallax */
+    /* ------------------------------------------------------------ 14 */
     {
-      id: "parallax", orgs: [], num: "05", year: "2026", when: "3 Oct 2026 · one day", zones: ["ai", "ux", "build"], tags: ["hackathon", "award", "automation", "built-with-ai"],
-      title: "Parallax", meta: "Parallax · Tech: Europe × Google DeepMind · Oct 2026",
-      cap: L("A Review screen for the person responsible for coding agents: 3rd place", "给要为 coding agent 负责的人一块 Review 屏：第三名"),
-      h1: L("Your agents work. Your lead decides: a second screen for reviewing coding agents", "agent 干活，负责人做决定：一块用来审阅 coding agent 的第二屏幕"),
-      lead: L("A developer runs several coding agents; their lead can't read five terminals. Parallax turns an iPad or a phone into one Review screen in plain words, and it can really hold an agent until a person says yes.", "一个开发者同时跑好几个 coding agent，他的负责人不可能读五个终端。Parallax 把 iPad 或手机变成一块用大白话说明的 Review 屏，还能真的拦住 agent，直到有人点头。"),
-      role: L("Concept, product and interaction design, the build brief, directing Claude Code to build it, the demo film", "概念、产品与交互设计、开发简报、指挥 Claude Code 搭建、演示影片"),
-      status: L("3rd place, {Tech: Europe} Agentic AI Hack × Google DeepMind, Stockholm. The replay in the demo is scripted and runs through the same pipeline as live hooks.", "{Tech: Europe} Agentic AI Hack × Google DeepMind 斯德哥尔摩站第三名。演示里的回放是预先录好的，走的是和实时 hook 相同的流程。"),
-      links: [],
-      verify: L("Teammates, if any; whether the repo can be linked (it is private).", "队友（如果有）；仓库是私有的，要不要放链接。"),
+      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "06", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
+      title: "SAP Career Ignite", meta: "SAP × Capgemini × Google · Apr 2026",
+      cap: L("Winning a consulting case with a clickable prototype", "用可点击的原型赢下咨询案例赛"),
+      h1: L("Winning a consulting case by letting the judges click the future instead of reading about it", "让评委亲手点一点未来，而不是读一份 PPT，赢下咨询案例赛"),
+      lead: L("A timed case for a fictional furniture retailer. While most teams reached for slides, we brought a live control-tower dashboard.", "一场限时案例：虚构的家居零售商。大多数队伍做 PPT，我们带来了一个现场可点击的控制塔 dashboard。"),
+      role: L("Prototype lead and presenter of the solution page", "原型负责人，方案页演示者"),
+      status: L("1st place, case competition round two", "案例赛第二轮第一名"),
+      stack: ["Claude", "Interactive prototype", "Case consulting"],
+      links: [{ label: L("Open the dashboard I presented", "打开当晚演示的 dashboard"), url: "demos/sap-control-tower/index.html" }],
       shape: "wide",
-      tile: { video: "parallax", poster: "parallax-poster" },
-      hero: V("parallax-film", { controls: true, cap: L("The two-minute demo film, with sound: the problem, the Review screen, and the real laptop and iPad at the end.", "两分钟演示影片，有声音：问题、Review 屏，以及结尾真实的笔记本和 iPad。") }),
-      stack: ["Node.js", "WebSocket", "Claude Code hooks (PreToolUse)", "Gemini CLI hooks", "Gemini API", "Claude Code"],
+      tile: { video: "sap-tower", poster: "sap-tower-poster" },
+      hero: { type: "embed", src: "demos/sap-control-tower/index.html", frame: "browser", ratio: "16/10", open: "demos/sap-control-tower/index.html", cap: L("The dashboard I presented, running live. Try DACH, then the BILLY bookcase row, then Approve all. Every number is demo data for a fictional retailer.", "当晚演示的 dashboard，现场可点。试试 DACH，再点 BILLY bookcase 那一行，最后点 Approve all。所有数字都是虚构零售商的演示数据。") },
       sections: [
-        { h: L("Overview — One developer, five agents, a lead who can't read the logs", "概述 — 一个开发者，五个 agent，一个读不了日志的负责人"),
-          p: L(["Soon every developer runs a handful of coding agents. Their lead can't read five terminals, so either everything waits for a review meeting, or someone clicks accept-all and hopes.", "Terminals are for machines. A lead doesn't need the log; they need to know whether anything went out of scope, got stuck, or touched money and user data, and what finally changed."], ["很快，每个开发者都会同时跑好几个 coding agent。他的负责人读不了五个终端，于是要么一切等到评审会，要么有人点「全部接受」然后祈祷。", "终端是给机器看的。负责人要的不是日志，而是：有没有越界、有没有卡住、有没有碰钱和用户数据、最后改了什么。"]),
-          media: IMG("assets/shots/parallax-problem.jpg", "Film frame: a lead in another room cannot read five terminals"), cap: L("From the film: the lead is in another room.", "影片画面：负责人在另一个房间。") },
-        { h: L("The Review screen — Four steps on one line", "Review 屏 — 一条线上的四步"),
-          p: L(["The lead's screen has two pages. Now shows one line, Asked, Working, Needs you, Sign off, with each agent's own plan drawn as a line, what needs the lead, and the key modules they can lock. Changes lists every change as one plain sentence with before and after.", "When an agent changes something nobody asked for, the screen says so: here, a receipt email edited while adding a discount code. The lead can let it pass or lock the file."], ["负责人的屏幕只有两页。Now 页是一条线：已提出、进行中、需要你、签字，配上每个 agent 自己的计划线、需要负责人处理的事，以及可以锁住的关键模块。Changes 页把每个改动写成一句大白话，附改前改后。", "agent 改了没人让它改的东西，屏幕会直接说出来：比如加折扣码时顺手改了收据邮件。负责人可以放行，也可以把这个文件锁住。"]),
-          media: IMG("assets/shots/parallax-outside.jpg", "Parallax Review screen: Outside your request, Claude Code changed the receipt email"), cap: L("Outside the request: one card instead of one line among fifty. Recorded from the replay.", "超出请求：不再是五十行日志里的一行，而是一张卡片。录自演示回放。") },
-        { h: L("A real hold — It waits for a person", "真的拦住 — 它在等人"),
-          p: L(["Parallax is itself an agent. It reads the request, marks danger zones such as payments and the user database before the coding agent starts, and when the agent reaches into one, it really holds the step through Claude Code's PreToolUse hook. The lead sees what the agent wants and why, and taps Allow or Deny.", "Rules work out plan, scope, going in circles and risk in milliseconds. Gemini only writes the plain sentences, and it can never lower a risk the rules called high."], ["Parallax 本身也是一个 agent。它读懂请求，在 coding agent 开工前就标出危险区，比如支付和用户数据库；agent 一伸手进去，它就通过 Claude Code 的 PreToolUse hook 真的把这一步拦住。负责人看到 agent 想做什么、为什么，点「允许」或「拒绝」。", "计划、范围、原地打转和风险都由规则在毫秒内算出。Gemini 只负责写那几句大白话，而且永远不能把规则判为高风险的事调低。"]),
-          media: IMG("assets/shots/parallax-hold.jpg", "Parallax hold card: Claude Code wants to edit payments/charge.js, Allow or Deny"), cap: L("The agent is held before it edits payments/charge.js, with a countdown.", "agent 在修改 payments/charge.js 之前被拦住，带倒计时。") },
-        { h: L("Sign off — The lead signs, the developer ships", "签字 — 负责人签字，开发者发布"),
-          p: L(["At the end every file the agents changed is one sentence the lead can open, look at before and after, and mark Looks good or Flag for later, from anywhere in the office."], ["最后，agent 改过的每个文件都是一句话：负责人可以点开、看改前改后，标「Looks good」或「Flag for later」，在办公室哪里都可以。"]),
-          media: IMG("assets/shots/parallax-signoff.jpg", "Parallax Changes page: sign off the changes, one card per file with Looks good and Flag for later"), cap: L("Changes: one card per file, signed one by one.", "Changes 页：每个文件一张卡，逐条签字。") },
-        { h: L("On the desk — A laptop and an iPad you already own", "桌上 — 你已经有的笔记本和 iPad"),
-          p: L(["The developer's laptop stays untouched; the agents work there. The iPad beside it becomes the layer for understanding and deciding. Claude Code and Gemini CLI can feed the same screen through their own hooks.", "I wrote the full build brief as a product designer, not a developer, and directed Claude Code through the day; an end-to-end self-test checks hooks, holds, approve and reject, stop, and the AI fallback."], ["开发者的笔记本原封不动，agent 在那里干活。旁边的 iPad 变成「看懂和做决定」的那一层。Claude Code 和 Gemini CLI 都能通过各自的 hook 接到同一块屏上。", "完整的开发简报是我以产品设计师而不是开发者的身份写的，那一天里我指挥 Claude Code 搭出来；一个端到端自测会检查 hook、拦截、允许和拒绝、全部停止，以及 AI 失效时的退路。"]),
-          media: IMG("assets/shots/parallax-desk.jpg", "Film frame: a laptop running a coding agent and an iPad showing the Parallax Review screen on a wooden desk"), cap: L("From the film: the real setup.", "影片画面：真实的设备。") }
+        { h: L("Overview — Three evenings, two cases", "概述 — 三个晚上，两次案例赛")  ,
+          p: L(["Career Ignite is a selective programme run by SAP with Capgemini, Google and Ericsson: three evening workshops in Stockholm, a business simulation and two team cases.", "The second case: a fictional global furniture retailer needs a digital-transformation roadmap, and our five-person team plays the consultants."], ["Career Ignite 是 SAP 联合 Capgemini、Google、Ericsson 举办的选拔制项目：斯德哥尔摩三场晚间工作坊、一次商业模拟、两次小组案例。", "第二次案例：一家虚构的全球家居零售商需要数字化转型路线图，我们五人小组扮演顾问。"]),
+          media: { type: "steps", items: [["14 Apr", L("Evening 1 at SAP: business simulation", "第一晚 @SAP：商业模拟")], ["21 Apr", L("Evening 2 at Google: roadmap case, 1st place", "第二晚 @Google：路线图案例，第一名")], ["28 Apr", L("Evening 3 at SAP with Ericsson: budget case", "第三晚 @SAP 联合 Ericsson：预算案例")]] } },
+        { h: L("The bet — A prototype instead of slides", "这次押注 — 用原型代替 PPT")  ,
+          p: L(["I proposed building a clickable supply-chain control tower with AI, and iterated on it for about two hours: region filters, SKU-level AI explanations, alert handling and a one-click 'approve all'.", "The judges clicked it themselves. Seeing the future state beat hearing about it."], ["我提议用 AI 做一个可点击的供应链控制塔，并在约两小时内迭代出来：区域筛选、SKU 级 AI 解释、告警处理、一键「全部批准」。", "评委亲手点了它。「看见」未来的样子，比「听说」更有说服力。"]),
+          media: { type: "stats", items: [["1st", L("place, round two", "第二轮第一名")], ["~2h", L("to a clickable prototype", "做出可点击原型")], ["5", L("people on the team", "人的小组")], ["24", L("month roadmap (a teammate presented)", "个月路线图（队友讲解）")]] } },
+        { h: L("The case — Consultants answering an RFP", "案例 — 扮演顾问，回应一份招标书")  ,
+          p: L(["The client was Global Furnishing Group, a fictional home-furnishing retailer with 470 stores in 63 countries and 35 e-commerce markets. Our team played Capgemini consultants responding to its RFP.", "The problem, in the client's own words: a reactive supply chain, external signals that never reach the ERP, and the result: stockouts in stores and capital tied up in stock. The brief also asked us to name the team we would staff."], ["客户是 Global Furnishing Group，一家虚构的家居零售商，在 63 个国家有 470 家门店、35 个电商市场。我们小组扮演 Capgemini 的顾问，回应它的招标书。", "问题用客户自己的话说：供应链是被动反应式的，外部信号进不了 ERP，结果是门店缺货、资金压在库存里。任务书还要求我们写明会配置怎样的团队。"]),
+          media: { type: "steps", items: [["01", L("Modernise the core: S/4HANA, clean core, pilot markets first", "现代化核心：S/4HANA、Clean Core、先试点市场")], ["02", L("Unify the data: BigQuery and external signals", "打通数据：BigQuery 和外部信号")], ["03", L("Activate AI: Joule and Gemini for proactive decisions", "启用 AI：Joule 与 Gemini 做主动决策")]] } },
+        { h: L("Preparing — Turning a bad first evening into a plan", "准备 — 把糟糕的第一晚变成一个计划")  ,
+          p: L(["After the first evening I used Claude as a coach. It helped me lay out a structure for case answers (situation, complication, question, answer), a one-hour plan for the day of the case, and a fill-in brief: a short form I could type the case facts into while the team talked, so that the visuals could be generated from it in minutes.", "When the case arrived I fed it in and got three visuals to choose from: a roadmap, an architecture diagram and a dashboard. I took the solution page, the dashboard."], ["第一晚之后，我把 Claude 当教练。它帮我搭了案例回答的结构（背景、冲突、问题、答案）、案例当天的一小时计划，以及一份填空式简报：小组讨论的时候，我把案例信息填进去，几分钟就能据此生成视觉稿。", "案例发下来之后，我把信息填进去，得到三张视觉稿可选：路线图、架构图和 dashboard。我认领了方案页，也就是 dashboard。"]) },
+        { h: L("The dashboard — Region, insight, execute", "Dashboard — 区域、洞察、执行")  ,
+          p: L(["The page I presented is a control tower in SAP blue. Switch the region to DACH and the numbers change. Click the BILLY bookcase row and a Gemini insight explains why it is at risk and what to do about it. Then a Joule recommendation offers to approve the pending transfer orders in one click, and the open alerts clear.", "I kept the script to three words so I could not lose my place: region, insight, execute. In the demo, stockout risk goes from 12 to 2 after the last click."], ["我演示的这一页，是一个 SAP 蓝的控制塔。把区域切到 DACH，数字会变。点 BILLY bookcase 那一行，Gemini 的洞察会解释它为什么有风险、该怎么办。然后 Joule 的建议可以一键批准待处理的调拨单，未处理的告警随之清空。", "我把讲稿收成三个词，免得讲到一半找不到位置：区域、洞察、执行。在演示里，最后一次点击之后，缺货风险从 12 降到 2。"]),
+          media: V("sap-tower", { frame: "browser", tag: "rec", cap: L("A recorded walk-through of the same dashboard: DACH, the BILLY insight, one alert rerouted, then Approve all.", "同一个 dashboard 的录屏：DACH、BILLY 的洞察、处理一条告警，然后 Approve all。") }) },
+        { h: L("Reflection — The first evening went badly", "反思 — 第一晚并不顺利")  ,
+          p: L(["I was under-prepared, got flustered, and my weak spot was teamwork and speaking, not knowledge. Before the second evening I built a framework first, prepared templates, and fixed my role: structure and prototype.", "That loop, from a bad first evening to a result, is the part of this project I trust most."], ["我准备不足，慌了，弱项是协作和表达，而不是知识。第二晚之前，我先搭好框架、备好模板、定好自己的角色：结构和原型。", "从糟糕的第一晚到拿到结果，这个循环是这个项目里我最信任的部分。"]) },
+        { h: L("What's real — Fictional client, AI-generated code", "什么是真的 — 虚构的客户，AI 生成的代码")  ,
+          p: L(["The client was fictional and every number on the dashboard was demo data. The code was generated by AI under my direction; my part was the workflow, the requirements and the iteration.", "There was no real deployment, and I don't present it as one."], ["客户是虚构的，dashboard 上的每个数字都是演示数据。代码由 AI 在我的指挥下生成；我的部分是工作流、需求拆解和迭代。", "没有真实落地，我也不会把它说成落地。"]) }
+      ]
+    },
+
+    /* ------------------------------------------------------------ 19 */
+    {
+      id: "planet-maps", orgs: ["deloitte"], num: "07", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      title: "Planet Intelligence Maps", meta: "Deloitte Spark Hackathon · 2026",
+      cap: L("A maps app that shows which forests your route crosses: 3rd place at Deloitte Spark", "告诉你路线穿过哪些森林的地图应用：Deloitte Spark 第三名"),
+      h1: L("A navigation app that makes the planet-friendlier route the easy choice", "一个让「对地球更友好的路线」成为轻松选择的导航应用"),
+      lead: L("Enter a destination as in any maps app, and Planet Intelligence Maps adds what your route does to the places it crosses: forests at risk, biodiversity hotspots, and the emissions of each way of getting there. It took 3rd place at the Deloitte Spark Hackathon.", "像用任何地图应用一样输入目的地，Planet Intelligence Maps 会补上你的路线对沿途地方的影响：处于风险中的森林、生物多样性热点，以及每种走法的排放。它在 Deloitte Spark 黑客松上获得第三名。"),
+      role: L("Product design and prototype, built in Figma Make with AI", "产品设计与原型，用 AI 在 Figma Make 里搭建"),
+      status: L("3rd place. A hackathon prototype using mock and open data.", "第三名。黑客松原型，使用模拟数据和开放数据。"),
+      stack: ["Figma Make", "Claude", "Google Maps", "Open data: WWF, Global Forest Watch, OpenAQ, HBEFA"],
+      links: [],
+      verify: L("Team and your exact role, the challenge brief, and the judging criteria are not confirmed. I could not open the Figma Make file (no access), so this page is built from your screenshots only: add a recording if you can run it. The map shows Stockholm to Kiruna with four eco-zones; confirm every figure is demo data.", "团队、你的具体角色、赛题和评审标准都未确认。Figma Make 文件我没有权限打开，所以这一页只根据你给的截图：如果你能运行它，请补一段录屏。地图演示的是斯德哥尔摩到 Kiruna、四个生态区；确认所有数字都是演示数据。"),
+      shape: "wide",
+      tile: { img: "assets/shots/dl-route.jpg" },
+      hero: IMG("assets/shots/dl-route.jpg", "Planet Intelligence Maps: a Stockholm to Kiruna route on a map with risk circles, and a panel listing four eco-zones along the route", { frame: "browser", cap: L("Stockholm to Kiruna: the route, four eco-zones along it, and an eco score. Screenshot of the prototype.", "斯德哥尔摩到 Kiruna：路线、沿途四个生态区，和一个生态评分。原型截图。") }),
+      sections: [
+        { h: L("Overview — Making the good choice the easy one", "概述 — 让好的选择变得轻松")  ,
+          p: L(["The premise is simple: people already pick routes in a maps app, so that is where environmental information can change a decision. The app opens with four ideas: plan your route as usual, see hidden impact, take micro-actions, and build your legacy.", "It says plainly that it \u201cintegrates environmental data into your everyday routes, making the planet-positive choice the easy choice\u201d, and that the data behind the demo is mock data based on WWF layers."], ["前提很简单：人们本来就在地图应用里选路线，所以环境信息正好可以在这里影响决定。应用一开始讲四件事：像往常一样规划路线、看见隐藏的影响、做一些小行动、建立你的遗产。", "它明说自己「把环境数据放进你每天的路线，让对地球有利的选择变成轻松的选择」，也明说演示背后的数据是基于 WWF 图层的模拟数据。"]),
+          media: IMG("assets/shots/dl-intro.jpg", "Intro screen: Turn Every Journey into Environmental Action, with four cards", { frame: "browser" }) },
+        { h: L("Route choices — Speed against impact", "路线选择 — 速度对比影响")  ,
+          p: L(["A Route Optimizer lets you choose how to balance travel time against environmental impact. Fastest Route shows an eco impact of 40% and says no major zones were crossed. Eco-Balanced, marked Recommended, scores 80%. A third option, Planet Hero, goes further. It is honest about what it does not know: \u201cRoute time is an estimate, no live alt-route calculated\u201d."], ["路线优化器让你在出行时间和环境影响之间做权衡。「最快路线」的生态影响是 40%，并提示没有经过主要的生态区。标着「推荐」的「生态平衡」得分 80%。第三个选项「Planet Hero」走得更远。它对自己不知道的事也很诚实：「路线时间是估算，没有实时计算替代路线」。"]),
+          media: IMG("assets/shots/dl-options.jpg", "Route optimizer with Fastest Route, Eco-Balanced (recommended) and Planet Hero", { frame: "browser" }) },
+        { h: L("Zones — What the route crosses", "生态区 — 路线穿过了什么")  ,
+          p: L(["Stockholm to Kiruna is 1,234 km and crosses four eco-zones: the Tyresta ancient forest (medium risk, 14% tree loss), the Dalarna wolf and bear corridor (high risk, 11%), the Norrland boreal forest belt (high risk, 21%), and the Kiruna iron-ore mining frontier (high risk, 26%). Each has a colour, an icon and a number, so a driver can read them at a glance. The map draws them as circles along the route."], ["斯德哥尔摩到 Kiruna 全程 1,234 公里，穿过四个生态区：Tyresta 古森林（中等风险，树木损失 14%）、Dalarna 狼与熊的廊道（高风险，11%）、Norrland 北方针叶林带（高风险，21%）、Kiruna 铁矿开采前沿（高风险，26%）。每个区都有颜色、图标和数字，让司机一眼就能读懂。地图把它们画成沿路线的圆圈。"]),
+          media: IMG("assets/shots/dl-zones.jpg", "Panel listing four eco-zones along the route with risk levels", { narrow: true }) },
+        { h: L("Trust — Saying how sure it is", "信任 — 说明自己有多确定")  ,
+          p: L(["The panel that matters most for trust is Data Accuracy and Sources. It tags every data source as Live, Verified, Estimated or Illustrative, names it (vehicle emissions from the HBEFA 4.2 tables, air quality from OpenAQ live sensors, ecoregions from WWF, forest loss from Global Forest Watch), and links to the dataset. An environmental app that asks to be believed has to show its work."], ["对信任最关键的是「数据准确度与来源」面板。它给每个数据来源标上「实时」「已验证」「估算」或「示意」，写明来源（车辆排放来自 HBEFA 4.2 表、空气质量来自 OpenAQ 的实时传感器、生态区来自 WWF、森林损失来自 Global Forest Watch），并链接到数据集。一个要别人相信它的环境应用，必须把依据摆出来。"]),
+          media: IMG("assets/shots/dl-sources.jpg", "Data Accuracy and Sources panel with Live, Verified, Estimated and Illustrative tags, and a My Impact card", { frame: "browser" }) },
+        { h: L("Legacy — A reason to care", "遗产 — 一个在乎的理由")  ,
+          p: L(["The app ends a trip with a summary: trees planted, forest restored, eco-actions taken, and a message addressed to a child: \u201cYour legacy for Noah. You helped protect these forests and animals for future generations.\u201d The numbers here are zeros, because nothing was planted in the demo, and I left them honest."], ["一次出行结束时，应用会给出总结：种了多少树、恢复了多少森林、做了多少环保行动，再加一句写给一个孩子的话：「你为 Noah 留下的遗产。你帮助保护了这些森林和动物，留给后代。」这里的数字都是 0，因为演示里什么都没种，我让它保持诚实。"]),
+          media: IMG("assets/shots/dl-legacy.jpg", "Trip Complete screen: 0 trees planted, 0 m2 forest restored, 0 eco-actions, and a message about a legacy for Noah", { frame: "browser" }) },
+        { h: L("How it was built — Prompting in Figma Make", "怎么做的 — 在 Figma Make 里提示")  ,
+          p: L(["I built it in Figma Make by prompting, and the file is at version 65. One example of what that looked like: when the forest-loss service kept failing, I had it fall back to a realistic estimate based on regional rates, never throw, and mark estimated data with a teal badge, so the demo could not crash and could not pretend the estimate was live."], ["我在 Figma Make 里靠提示来做，文件已经迭代到第 65 版。举一个例子：当森林损失的数据服务一直出错时，我让它退回到基于区域速率的合理估算、永不抛错，并给估算数据加一个青绿色标记，这样演示既不会崩，也不会假装估算是实时数据。"]),
+          media: IMG("assets/shots/dl-editor.jpg", "Figma Make editor: a chat describing a fix to the estimated-data badge next to the app preview", { frame: "browser" }) }
+      ]
+    },
+
+    /* ------------------------------------------------------------ 12 */
+    {
+      id: "let-me-die", orgs: ["stoneleap"], num: "08", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
+      title: "Let Me Die", sub: L("1st place · Stone Leap Build-a-Game", "第一名 · Stone Leap Build-a-Game"),
+      meta: "Let Me Die · Stone Leap Build-a-Game · Sep 2026",
+      cap: L("A first-person game where every death opens a new world: 1st place at Stone Leap", "每死一次就进入一个新世界的第一人称游戏：Stone Leap 第一名"),
+      h1: L("A first-person game where every death opens a new world, and 1st place at Stone Leap's Build-a-Game", "一个每死一次就进入一个新世界的第一人称游戏，获 Stone Leap Build-a-Game 第一名"),
+      lead: L("Find the way out of each world, die, and land in the next one. I built it on Stone Leap in one evening, and it took 1st place at Build-a-Game.", "找到每个世界的出口，死去，然后落进下一个世界。我用一个晚上在 Stone Leap 上把它做出来，获得 Build-a-Game 第一名。"),
+      role: L("Concept and the four worlds", "概念与四个空间的设计"),
+      status: L("1st place", "第一名"),
+      stack: ["Stone Leap", "AI world builder"],
+      links: [{ label: L("Play it on Stone Leap", "在 Stone Leap 上试玩"), url: "https://anna.stoneleap.com/let-me-die-2/" }],
+      shape: "wide",
+      tile: { img: "assets/shots/lmd-tile.jpg", emoji: "\u{1F602}", emojiAt: [70.5, 75.5], emojiRot: -45 },
+      hero: IMG("assets/shots/lmd-waiting.jpg", "Let Me Die, the first world: a vast waiting hall of grey chairs, a NOW SERVING screen, a ticket machine and a wooden door", { tag: "rec", cap: L("The first world: a waiting hall with endless chairs, a ticket machine and a door. Screenshot from the game.", "第一个世界：摆满椅子的候诊大厅、一台取号机和一扇门。游戏截图。") }),
+      sections: [
+        { h: L("Overview — Dying as a way to see more worlds", "概述 — 用死亡去看更多的世界"),
+          p: L(["I built it as a first-person game on Stone Leap. The Build-a-Game event gave teams a single evening to make something playable.", "The concept: a person dies and ends up in another world, and then in another. The point is to experience different worlds. It isn't a gloomy way of living; it comes from how curious I am about the world."], ["我在 Stone Leap 平台上把它做成了一个第一人称视角的游戏。Build-a-Game 活动给每个队伍一个晚上，做出能玩的东西。", "概念是：一个人死去之后去到另一个世界，然后再去到另一个世界。核心是体验不同的世界。这不是一种消极的活法，而是因为我对这个世界充满好奇。"]) },
+        { h: L("The worlds — Four spaces, in order", "四个空间 — 按顺序"),
+          p: L(["In the first three spaces you look for a way out, and every way out is another death. The last room isn't meant to be scary. It feels like you've just had a lot of dreams."], ["前三个空间都要你找到出口，而每一个出口都是又一次死亡。最后一个房间并不吓人，更像是做了很多梦之后的感觉。"]),
+          media: { type: "steps", items: [["01", L("A dreamlike classroom. Find the exit: that's the first death.", "一间非常梦幻的教室。找到出口，就是第一重死亡。")], ["02", L("A field of man-eating flowers. Find the exit to the next space, and die again.", "食人花区。找到通往下一个空间的出口，出去之后再次死亡。")], ["03", L("Flattened into 2D as a pixel figure. Find the escape point, and die once more.", "被二维化，变成像素小人。找到这个二维空间的逃脱点，再次死亡。")], ["04", L("Your own bedroom. Find the spot where you discover you made it out alive.", "回到自己的卧室。找到一个地方，发现自己顺利存活下来。")]] } },
+        { h: L("World 1 — The waiting hall", "第一个世界 — 候诊大厅"),
+          p: L(["A hall of identical chairs under strip lights, with a NOW SERVING screen stuck on 000, a pink ticket machine and a wooden door. It feels like a school hall or a government office in a dream."], ["一个摆满相同椅子、头顶是条形灯的大厅，「NOW SERVING」屏幕停在 000，旁边是一台粉色的取号机和一扇木门。像梦里的学校礼堂，或者政府办事大厅。"]),
+          media: IMG("assets/shots/lmd-waiting.jpg", "The waiting hall") },
+        { h: L("World 2 — The bloom", "第二个世界 — 花") ,
+          p: L(["A night field of tall reeds and sharp green shards, with a giant pink flower opening over a pink ramp. A small figure stands in front of it. The way out is into the flower."], ["夜里的原野，高高的芦苇和尖锐的绿色碎片，一朵巨大的粉色花在粉色斜坡上方绽开。一个小人站在它面前。出口就在花里。"]),
+          media: IMG("assets/shots/lmd-pink.jpg", "The field with the giant pink flower") },
+        { h: L("World 3 — Flattened", "第三个世界 — 被压扁"),
+          p: L(["Everything turns black and white and two-dimensional: a hexagon grid, a huge black disc and long black arms sweeping across the floor, and a tiny pixel figure trying to find the way out."], ["一切变成黑白和二维：六边形网格、巨大的黑色圆盘、在地面上扫过的长长黑色手臂，还有一个小小的像素小人，在找出口。"]),
+          media: IMG("assets/shots/lmd-hex.jpg", "The flat black-and-white world") },
+        { h: L("World 4 — Home", "第四个世界 — 家"),
+          p: L(["The last room is a plain bedroom in morning light: a bed, a desk, a chair and a cup on the windowsill. It is meant to feel like waking up after a lot of dreams."], ["最后一个房间是晨光里一间普通的卧室：床、书桌、椅子和窗台上的一只杯子。它要给人的感觉，是做了很多梦之后醒来。"]),
+          media: IMG("assets/shots/lmd-bedroom.jpg", "The bedroom") },
+        { h: L("The ways out — Three deaths and a home", "出口 — 三次死亡和一个家"),
+          p: L(["The game ends with a list of the ways out: Called Forward, Swallowed by the Bloom, Pillar of Salt, and finally Home, which is called Lived."], ["游戏结尾会列出这些出口：Called Forward（被召唤向前）、Swallowed by the Bloom（被花吞没）、Pillar of Salt（盐柱），最后是「家」，名字叫 Lived（活了下来）。"]),
+          media: IMG("assets/shots/lmd-ways.jpg", "The ways out screen: Called Forward, Swallowed by the Bloom, Pillar of Salt, and Home: Lived") },
+        { h: L("The name — Why 'Let Me Die'", "名字 — 为什么叫 Let Me Die"),
+          p: L(["Because it's fun. It has a gloomy-but-funny, absurd ring to it."], ["因为好玩。它有一种丧丧的、但很搞笑的荒谬感。"]) }
+      ]
+    },
+
+    /* ------------------------------------------------------------ 04 */
+    {
+      id: "disco-fever", orgs: ["bitmagic"], num: "09", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
+      title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
+      cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
+      h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
+      lead: L("Hit the right arrows and the dancers spread out from the centre of the floor. Built at a game hackathon with the BitMagic GDK; it took 2nd place and is live.", "按对箭头，跳舞的人就从舞池中心向外扩散。在游戏黑客松上用 BitMagic GDK 做出来，获二等奖，已上线。"),
+      role: L("Idea and visual direction; built with Claude Code", "想法与视觉方向；用 Claude Code 开发"),
+      status: L("2nd place · live", "二等奖 · 已上线"),
+      stack: ["BitMagic GDK", "Claude Code"],
+      links: [{ label: L("Play it", "在线试玩"), url: "https://bitmagic.ai/play/disco-fever/" }],
+      verify: L("Official hackathon name; teammates.", "黑客松正式名称；队友。"),
+      shape: "tall",
+      tile: { video: "disco-fever", poster: "disco-fever-poster" },
+      hero: V("disco-desktop", { frame: "browser", tag: "rec", cap: L("The desktop version I built at the hackathon. One round, cut down to a 21-second loop: the floor fills from 1 to 61 dancers, then the mirror ball goes KA-BLING. Recorded from the live game; the arrows were hit by a script, not by hand.", "黑客松上做的桌面版。一局游戏剪成 21 秒的循环：舞池从 1 个舞者填满到 61 个，然后灯球「叮」地亮起。录自正在运行的游戏；箭头是脚本按的，不是手按的。") }),
+      sections: [
+        { h: L("Overview — The floor fills up as you play", "概述 — 越玩，舞池越满"),
+          p: L(["One dancer, five lanes of arrows, and a dance floor. Hit the arrows on the beat and the groove spreads out from the centre until the whole 70s disco hall is dancing, then the mirror ball goes KA-BLING.", "The visual direction was mine: neon figures, a disco ball, and a floor that gets brighter as the combo grows."], ["一个舞者、五条箭头轨道、一个舞池。踩着节拍按对箭头，律动就从中心向外扩散，直到整个 70 年代的迪斯科舞厅都在跳舞，然后灯球「叮」地一声亮起来。", "视觉方向由我定：霓虹小人、灯球，以及随 combo 逐渐变亮的舞池。"]),
+          media: { type: "stats", items: [["61", L("dancers to wake up", "个舞者等你唤醒")], ["5", L("arrow lanes", "条箭头轨道")], ["1 min", L("per round", "每局")], ["11", L("prompts to build", "条提示词做成")]] } },
+        { h: L("How it plays — From a dark floor to a full one", "玩法 — 从黑暗的舞池到满场"),
+          p: L(["The round starts with one dancer and a floor full of dark silhouettes, 1 of 61 on the floor. Each correct arrow wakes more of them up.", "A minute later the silhouettes are lit in neon colours, the combo counter is at 44, and \u201cPerfect\u201d floats over the lanes."], ["一局开始时，舞池里只有一个舞者，其余都是暗色剪影，「61 个里的第 1 个」。每按对一个箭头，就有更多剪影被唤醒。", "一分钟后，剪影都变成了霓虹色，连击数到了 44，轨道上方飘着「Perfect」。"]),
+          media: IMG("assets/shots/disco-start.jpg", "Disco Fever at the start: one dancer, 1 of 61, on a dark floor", { narrow: true }), cap: L("The start of a round: one dancer lit, 1 of 61.", "一局的开始：只有一个舞者亮着，61 个里的第 1 个。") },
+        { h: L("A minute later — Neon and a 44 combo", "一分钟后 — 霓虹和 44 连击"),
+          p: L(["This is my own round on a phone: 54 of 61 dancers are up, the combo counter reads 44, and the floor has switched from dark to neon."], ["这是我自己在手机上玩的一局：61 个舞者里已经有 54 个在跳舞，连击数 44，舞池从暗色变成了霓虹。"]),
+          media: IMG("assets/shots/disco-play.jpg", "Disco Fever mid-game: 54 of 61 dancers on the floor, a 44 combo", { narrow: true }), cap: L("Mid-game on a phone. Screenshot.", "手机上的游戏中途。截图。") },
+        { h: L("On Bitmagic — Built with 11 prompts", "在 Bitmagic 上 — 用 11 条提示词做成"),
+          p: L(["The game lives on Bitmagic's site, tagged Arcade and Music Game and marked \u201cMade with Bitmagic GDK\u201d. The page credits the build to 11 prompts."], ["游戏发布在 Bitmagic 的网站上，标签是 Arcade 和 Music Game，并标明「Made with Bitmagic GDK」。页面上写着它由 11 条提示词做成。"]),
+          media: IMG("assets/shots/disco-page.jpg", "Disco Fever on the Bitmagic game page", { narrow: true }), cap: L("The game page on Bitmagic, with the Play button.", "Bitmagic 上的游戏页面，右下角是 Play 按钮。") },
+        { h: L("After the event — Desktop first, then a phone version at home", "赛后 — 先做桌面版，回家再做手机版"),
+          p: L(["At the hackathon I built the desktop version. Back home I adapted it for mobile as a separate piece of work. I treat that as part of the design, not a resize: get the core loop right on the big screen first, then rethink it for a portrait screen and thumbs.", "The agent had one rule for the phone work: the web version must not change. Below is the phone version, played and recorded the same way."], ["黑客松上我做的是桌面版。回家后，我把它单独适配成了手机版。我把这件事当作设计的一部分，而不是缩放：先在大屏上把核心玩法做对，再为竖屏和拇指重新思考。", "手机版的工作里，给 AI 的规则只有一条：网页版不能受影响。下面是手机版，用同样的方式玩并录下来。"]),
+          media: V("disco-fever", { frame: "phone", tag: "rec", cap: L("The phone version: the same round, in portrait.", "手机版：同一局，竖屏。") }) }
+      ]
+    },
+
+    /* ------------------------------------------------------------ 10 */
+    {
+      id: "community-viewfinder", num: "10", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
+      title: "Community Viewfinder", meta: "Huayang Road, Shanghai · 2022–23",
+      cap: L("A viewfinder for a Shanghai neighbourhood, tested as a full-scale prototype", "为上海一个社区设计的取景框，用 1:1 原型实测"),
+      h1: L("Framing a Shanghai neighbourhood: from walking every street to a full-scale prototype", "给上海一个社区装一个取景框：从走遍每条街到 1:1 原型"),
+      lead: L("A real brief from a community-renewal co-creation workshop in Huayang Road Subdistrict, Changning District. My proposal received an Excellent Proposal commendation.", "来自长宁区华阳路街道社区更新共创工作坊的真实命题。我的方案获得「优秀提案表彰」。"),
+      role: L("Concept author; field research, prototyping, testing, UI", "概念提出者；实地调研、原型、测试、界面"),
+      status: L("Excellent Proposal commendation; built as a compromise in an exhibition-hall wall", "获优秀提案表彰；最终以折中的形式落在一座展厅的墙上"),
+      stack: ["Field research", "Personas", "Stakeholder map", "Full-scale prototype", "Service design", "UI design"],
+      links: [],
+      verify: L("Name of the exhibition hall (you wrote it as 包玉缸 / Bao Yugang: confirm the spelling and whether to name it), and who decided the compromise. Workshop organiser names appear in the source pages; decide whether to name them.", "展厅的名字（你写的是「包玉缸」，应是包玉刚？确认写法以及是否写出）；折中方案是谁定的。来源页面里有活动主办方的名字，决定是否写出。"),
+      shape: "wide",
+      tile: { img: "assets/shots/cv-card.jpg", fill: true },
+      hero: IMG("assets/shots/cv-cover.jpg", "Community Viewfinder cover: a camera screen framing laundry on a Shanghai street, and the project title"),
+      egg: { title: L("One more frame", "再看一个取景框"), sub: L("This project started with how I look at streets. The photographs are the other half of it.", "这个项目，起于我怎么看街道。我拍的照片，是它的另一半。"), go: L("Look through the gallery", "去看摄影"), url: "gallery.html" },
+      sections: [
+        { h: L("Overview — A real neighbourhood, a real brief", "概述 — 真实的社区，真实的命题"),
+          p: L(["The workshop was co-hosted by the subdistrict and a design studio, and judges came from both. The question was community renewal, so residents, the local government and designers all had a stake.", "I proposed the viewfinder concept: a frame set up by a photographer in a familiar community, to help people see the ordinary beauty around them. I walked every street in the subdistrict before designing anything."], ["工作坊由街道和设计工作室共同举办，评委也来自双方。命题是社区更新，居民、街道和设计方都是相关方。", "取景框的概念是我提出的：由摄影师在熟悉的社区里设下一个取景框，帮人们看见身边平常的美。动手设计之前，我走遍了街道的每一条街。"]),
+          media: { type: "steps", items: [["01", L("Walk every street", "走遍每一条街")], ["02", L("Personas, stakeholder map, passers-by research", "Persona、利益相关者地图、路人调研")], ["03", L("Seven ideas from feedback", "反馈得到的 7 个想法")], ["04", L("1:1 prototype, tested on site", "1:1 原型，现场测试")], ["05", L("Service flow and business model", "服务流程与商业模式")]] } },
+        { h: L("Why a viewfinder — Photography taught me to look", "为什么是取景框 — 摄影教我怎么看")  ,
+          p: L(["I have been taking photos for almost eight years and bought my first camera in my sophomore year of college. Looking at the work of Stephen Shore and Alex Webb changed how I thought about it: the unedited \u201cscraps\u201d in my album had more life than the pictures I had retouched for hours.", "That became the design goal: let residents see the beauty around their own community, share the eye of a photographer, create a new way to explore the city, and give passers-by a reason to stop and interact with the street."], ["我拍照差不多八年了，大二买了第一台相机。看了 Stephen Shore 和 Alex Webb 的作品后，我对摄影的想法变了：相册里没修过的「边角料」，比我花几小时修出来的照片更有生命力。", "这就成了设计目标：让居民看见自己社区里的美、分享摄影师的眼光、创造一种探索城市的新方式，并让路人愿意停下来，与街道互动。"]),
+          media: IMG("assets/shots/cv-goal.jpg", "Design goal page: my view of streets, and four goals") },
+        { h: L("Research — Who walks these streets, and why", "调研 — 谁在这些街上走，为什么")  ,
+          p: L(["Interviews with passers-by showed that different groups take away different things. On Wuyi Road, a popular street, tourists come to spend money and take pictures, while other stretches of the neighbourhood are easy to walk past. Younger people share time with friends on social media; middle-aged people photograph flowers, plants and buildings.", "I wrote two personas, a retired teacher who is the community's volunteer photographer and a young product manager who loves city walks, and compared their days hour by hour, next to a stakeholder map that ran from residents and tourists to the municipal sector and media."], ["对路人的访谈显示，不同人群带走的东西不一样。在热门的五一路，游客是来消费和拍照的，社区里的其他路段则容易被走过。年轻人喜欢和朋友在社交媒体上分享；中年人更爱拍街景里的花草和建筑。", "我写了两个 persona：一位是社区里做义务摄影的退休教师，一位是爱逛城市的年轻产品经理，把他们一天的时间线并排比较；旁边是一张利益相关者地图，从居民、游客一直到街道办和媒体。"]),
+          media: IMG("assets/shots/cv-research.jpg", "Stakeholder map, two personas and a comparison of a resident's day and a tourist's day") },
+        { h: L("Feedback — Seven ideas I did not come up with alone", "反馈 — 七个不是我一个人想到的点子")  ,
+          p: L(["I showed the early concept to residents and passers-by and pinned their reactions next to the pictures. Their ideas became the next round of design: combine the frame with a street sign at intersections, use elements of old buildings, set frames in daily-life scenes as outdoor mirrors, use it as a light box at night, let the frame rotate, add a QR code for submitting photos, and combine it with greenery."], ["我把早期概念给居民和路人看，把他们的反应和图片贴在一起。他们的想法成了下一轮设计：在路口把取景框和路牌结合；提取老建筑的元素；把取景框放进日常场景，做成像室外的镜子；夜晚做成灯箱；让取景框可以转动；加二维码上传照片；和绿化结合。"]),
+          media: IMG("assets/shots/cv-feedback.jpg", "Test and feedback page: seven ideas, each with a resident's quote") },
+        { h: L("Concept — A frame, a base, and a QR code", "概念 — 一个框、一个底座、一个二维码")  ,
+          p: L(["The final concept placed frames in mundane scenes, mostly at street corners. The frame rotates, and scanning the QR code on it shows information about the frame, earlier angles and views, the street office, and online and offline exhibitions, and lets people upload pictures."], ["最终的概念把取景框放进平凡的场景，主要在街角。取景框可以转动；扫描上面的二维码，可以看到这个取景框的信息、以前的角度和画面、街道办的信息、线上线下的展览，也可以上传照片。"]),
+          media: IMG("assets/shots/cv-concept.jpg", "Concept formation and design implementation: frame base, QR code, turning, mood board and sketches") },
+        { h: L("Prototype — Full scale, tested on the riverside", "原型 — 1:1 尺寸，在河边实测")  ,
+          p: L(["I built a full-size prototype myself: cutting plastic sheets, polishing, assembling columns and mounting bearings so the frame turns. Then I tested it outdoors and found four problems: the frame was the wrong size to line up with a phone's viewfinder; nothing told people where to stand; nothing held the angle once it was turned; and a turning frame could bump into pedestrians on the pavement."], ["我自己做了一个 1:1 的原型：切塑料板、打磨、组装立柱、安装轴承，让取景框能转。然后在户外测试，发现了四个问题：取景框的尺寸和手机取景对不上；没有东西告诉人站在哪里；转动后没有东西固定角度；转动的取景框可能撞到路上的行人。"]),
+          media: IMG("assets/shots/hw-viewfinder-build.jpg", "Building the prototype from cutting to assembly, and four usability issues found in testing") },
+        { h: L("Digital connection — A mini-program for angle and upload", "数字连接 — 用小程序设定角度、上传照片")  ,
+          p: L(["To fix the angle problem I designed a small WeChat program: one screen to upload photos and one, with a compass, to set the framing angle. A rendering simulation placed the viewfinder in the real street to check how it would look."], ["为了解决角度的问题，我设计了一个微信小程序：一个页面上传照片，另一个页面带指南针，用来设定取景角度。我还做了效果图模拟，把取景框放进真实的街道里，看实际的样子。"]),
+          media: IMG("assets/shots/hw-viewfinder-render.jpg", "The mini-program screens and a rendering of the viewfinder on a riverside path", { narrow: true }) },
+        { h: L("Service — The story of one afternoon, and who pays for it", "服务 — 一个下午的故事，以及谁来买单")  ,
+          p: L(["A storyboard follows a retired resident and a group of tourists to the same corner, then an end-to-end flow for passers-by: spot the viewfinder, stand on the marked spot, shoot, scan, upload, rotate, and see the photos in an online gallery. A business model canvas covers costs, partners and revenue from advertisers and foot traffic."], ["故事板跟随一位退休居民和一群游客来到同一个街角，再给出路人的完整流程：发现取景框、站到地面标记处、拍照、扫码、上传、转动，然后在线上展览里看到照片。商业模式画布则涵盖成本、合作方，以及来自广告主和人流的收入。"]),
+          media: IMG("assets/shots/cv-story.jpg", "Storyboard for a resident and tourists, plus user flows") },
+        { h: L("What was built — A compromise, cut into a wall", "最终落地 — 一个折中，开在墙上"),
+          p: L(["The street office could not approve an art installation on the pavement, so the idea could not go up as designed. As it happened, an exhibition hall on the street was being renovated, so the two projects were combined: the viewfinder became a narrow opening cut through the hall's street-side wall, with a glass pane in it, and a small orange sign reading \u201cCommunity Viewfinder\u201d with a QR code beside it.", "From the street you see a slice of the neighbourhood through the wall, which was the point of the original idea: a frame that makes you look at the ordinary."], ["街道办没法批准在人行道上装一个艺术装置，所以这个想法没法照原样做出来。正好街边的一个展厅要装修，于是两个项目合到了一起：取景框变成展厅临街墙上开的一道窄口，里面嵌着一块玻璃，旁边是一块橙色的小牌子，写着「社区取景器」，带着二维码。", "站在街上，透过这面墙看到街区的一个切片，这也正是最初想法的要点：一个框，让人去看平常的东西。"]),
+          media: IMG("assets/shots/cv-built.jpg", "The built version: a narrow opening in a wall with an orange sign reading Community Viewfinder and a QR code") },
+        { h: L("Viewfinder cards — A take-home version of the frame", "取景卡片 — 可以带走的取景框"),
+          p: L(["Alongside the wall, I designed viewfinder cards: paper frames printed with the 2023 community renewal plan and a line that reads \u201cDiscover the good\u201d. Hold one up and the ordinary corner in front of you, a sign, a roof, two chairs, becomes a picture."], ["除了墙，我还设计了取景卡片：纸质的框，印着 2023 年社区更新计划，和一句「发现美好」。举起一张，眼前平常的一角，一块牌子、一个屋顶、两把椅子，就成了一幅画。"]),
+          media: IMG("assets/shots/cv-cards.jpg", "Three viewfinder cards held up to a sign, a tiled roof and a pair of chairs") }
       ]
     },
 
     /* ------------------------------------------------------------ logoer */
     {
-      id: "logoer", orgs: [], num: "06", year: "2026", when: "Nov 2026", zones: ["ux", "build"], tags: ["real-users", "built-with-ai"],
+      id: "logoer", orgs: [], num: "11", year: "2026", when: "Nov 2026", zones: ["ux", "build"], tags: ["real-users", "built-with-ai"],
       title: "Logoer", meta: "Logoer · open source · Nov 2026",
       cap: L("An open-source logo playground for independent makers", "给独立创作者的开源 logo 设计游乐场"),
       h1: L("A logo playground for makers who want more room than an AI-generated logo gives them", "一个 logo 游乐场：给想要比 AI 生成的 logo 更多发挥空间的人"),
@@ -238,7 +449,7 @@
 
     /* ------------------------------------------------------------ sauti-ya-noor */
     {
-      id: "sauti-ya-noor", orgs: [], num: "07", year: "2026", when: "4 Oct 2026", zones: ["ux", "ai"], tags: ["hackathon", "built-with-ai"],
+      id: "sauti-ya-noor", orgs: [], num: "12", year: "2026", when: "4 Oct 2026", zones: ["ux", "ai"], tags: ["hackathon", "built-with-ai"],
       title: "Sauti ya Noor", meta: "Sauti ya Noor · Hack-Nation · Oct 2026",
       cap: L("Ask a coffee farmer anything, hear her own answer", "向咖啡农提任何问题，听她亲口回答"),
       h1: L("Ask Noor anything about her coffee farm, and hear her answer in her own voice", "问 Noor 任何关于她咖啡园的问题，听她用自己的声音回答"),
@@ -268,7 +479,7 @@
 
     /* ------------------------------------------------------------ love-fran */
     {
-      id: "love-fran", orgs: [], num: "08", year: "2026", when: "Oct 2026", zones: ["ux", "ai"], tags: ["built-with-ai"],
+      id: "love-fran", orgs: [], num: "13", year: "2026", when: "Oct 2026", zones: ["ux", "ai"], tags: ["built-with-ai"],
       title: "Love, Fran", meta: "Love, Fran · brand and website · Oct 2026",
       cap: L("A brand and two websites for an AI friend who calls older people", "给一个会给老人打电话的 AI 朋友做的品牌和两版网站"),
       h1: L("No beige. No bingo. A brand for an AI companion that phones and writes letters to people in their seventies", "不要米色，不要宾果。为一个给七十多岁的人打电话、写信的 AI 陪伴服务做的品牌"),
@@ -311,7 +522,7 @@
 
     /* ------------------------------------------------------------ board-brief */
     {
-      id: "board-brief", hidden: true, orgs: [], num: "09", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
+      id: "board-brief", hidden: true, orgs: [], num: "14", year: "2026", when: "Oct 2026", zones: ["ai", "build"], tags: ["built-with-ai"],
       title: "The Board Brief", meta: "The Board Brief · Oct 2026",
       cap: L("Calm business briefs for board members, on the web and iPhone", "给董事会成员的冷静商业简报，网页和 iPhone 都有"),
       h1: L("Editorial-grade business intelligence for board members, built for a classmate", "给董事会成员的编辑级商业情报，帮同学做的"),
@@ -331,7 +542,7 @@
 
     /* ------------------------------------------------------------ 05 */
     {
-      id: "collaboration-canvas", orgs: ["kth"], num: "10", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
+      id: "collaboration-canvas", orgs: ["kth"], num: "15", year: "2026", when: "MSc thesis · Feb–Jun 2026", zones: ["service", "ux"], tags: ["built-with-ai"],
       title: "Collaboration Canvas", meta: "KTH thesis · 2026",
       cap: L("Why student–industry collaborations break, and a canvas to hold them", "学生—企业合作为什么会散架，以及一张让它们不散的画布"),
       h1: L("Why student–industry–university collaborations break, and a shared canvas that holds them together", "学生—企业—学校的合作为什么会散架，以及一张让它们不散的共享画布"),
@@ -393,7 +604,7 @@
 
     /* ------------------------------------------------------------ 06 */
     {
-      id: "sushi-jerash", num: "11", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
+      id: "sushi-jerash", num: "16", year: "2026", when: "May 2026", zones: ["build", "ux"], tags: ["real-users", "built-with-ai"],
       title: "Sushi Jerash", meta: "Sushi Jerash · May 2026",
       cap: L("An Arabic ordering site for a real sushi shop", "为真实寿司店做的阿拉伯语点餐网站"),
       h1: L("Putting a real sushi restaurant online in about two days, in Arabic, with orders arriving on Telegram", "两天左右把一家真实的寿司店搬上线：阿拉伯语、订单直接到 Telegram"),
@@ -425,7 +636,7 @@
 
     /* ------------------------------------------------------------ 07 */
     {
-      id: "kodiak-hub", orgs: ["kodiak"], num: "12", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
+      id: "kodiak-hub", orgs: ["kodiak"], num: "17", year: "2025", when: "Jun–Sep 2025", zones: ["ux", "ai"], tags: ["internship", "built-with-ai"],
       title: "Kodiak Hub", meta: "Kodiak Hub · 2025",
       cap: L("Design work inside a live B2B SaaS design system, and a first AI workflow for the team", "在真实 B2B SaaS 设计系统里做设计，以及给团队的第一套 AI 工作流"),
       h1: L("Designing inside a live B2B design system, and leaving behind a usability-testing process and an AI prompting guide", "在真实的 B2B 设计系统里设计，并留下一套可用性测试流程和一份 AI 提示指南"),
@@ -470,43 +681,9 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 04 */
-    {
-      id: "disco-fever", orgs: ["bitmagic"], num: "13", year: "2026", when: "Sep 2026", zones: ["games", "build"], tags: ["hackathon", "award", "built-with-ai"],
-      title: "Disco Fever", meta: "Disco Fever · BitMagic · Sep 2026",
-      cap: L("A one-minute disco rhythm game: 2nd place, and playable online", "一分钟迪斯科节奏游戏：二等奖，在线可玩"),
-      h1: L("A one-minute disco rhythm game where every correct arrow spreads the dancing further across the floor", "一分钟迪斯科节奏游戏：每按对一个箭头，舞池里跳舞的人就向外扩散一圈"),
-      lead: L("Hit the right arrows and the dancers spread out from the centre of the floor. Built at a game hackathon with the BitMagic GDK; it took 2nd place and is live.", "按对箭头，跳舞的人就从舞池中心向外扩散。在游戏黑客松上用 BitMagic GDK 做出来，获二等奖，已上线。"),
-      role: L("Idea and visual direction; built with Claude Code", "想法与视觉方向；用 Claude Code 开发"),
-      status: L("2nd place · live", "二等奖 · 已上线"),
-      stack: ["BitMagic GDK", "Claude Code"],
-      links: [{ label: L("Play it", "在线试玩"), url: "https://bitmagic.ai/play/disco-fever/" }],
-      verify: L("Official hackathon name; teammates.", "黑客松正式名称；队友。"),
-      shape: "tall",
-      tile: { video: "disco-fever", poster: "disco-fever-poster" },
-      hero: V("disco-desktop", { frame: "browser", tag: "rec", cap: L("The desktop version I built at the hackathon. One round, cut down to a 21-second loop: the floor fills from 1 to 61 dancers, then the mirror ball goes KA-BLING. Recorded from the live game; the arrows were hit by a script, not by hand.", "黑客松上做的桌面版。一局游戏剪成 21 秒的循环：舞池从 1 个舞者填满到 61 个，然后灯球「叮」地亮起。录自正在运行的游戏；箭头是脚本按的，不是手按的。") }),
-      sections: [
-        { h: L("Overview — The floor fills up as you play", "概述 — 越玩，舞池越满"),
-          p: L(["One dancer, five lanes of arrows, and a dance floor. Hit the arrows on the beat and the groove spreads out from the centre until the whole 70s disco hall is dancing, then the mirror ball goes KA-BLING.", "The visual direction was mine: neon figures, a disco ball, and a floor that gets brighter as the combo grows."], ["一个舞者、五条箭头轨道、一个舞池。踩着节拍按对箭头，律动就从中心向外扩散，直到整个 70 年代的迪斯科舞厅都在跳舞，然后灯球「叮」地一声亮起来。", "视觉方向由我定：霓虹小人、灯球，以及随 combo 逐渐变亮的舞池。"]),
-          media: { type: "stats", items: [["61", L("dancers to wake up", "个舞者等你唤醒")], ["5", L("arrow lanes", "条箭头轨道")], ["1 min", L("per round", "每局")], ["11", L("prompts to build", "条提示词做成")]] } },
-        { h: L("How it plays — From a dark floor to a full one", "玩法 — 从黑暗的舞池到满场"),
-          p: L(["The round starts with one dancer and a floor full of dark silhouettes, 1 of 61 on the floor. Each correct arrow wakes more of them up.", "A minute later the silhouettes are lit in neon colours, the combo counter is at 44, and \u201cPerfect\u201d floats over the lanes."], ["一局开始时，舞池里只有一个舞者，其余都是暗色剪影，「61 个里的第 1 个」。每按对一个箭头，就有更多剪影被唤醒。", "一分钟后，剪影都变成了霓虹色，连击数到了 44，轨道上方飘着「Perfect」。"]),
-          media: IMG("assets/shots/disco-start.jpg", "Disco Fever at the start: one dancer, 1 of 61, on a dark floor", { narrow: true }), cap: L("The start of a round: one dancer lit, 1 of 61.", "一局的开始：只有一个舞者亮着，61 个里的第 1 个。") },
-        { h: L("A minute later — Neon and a 44 combo", "一分钟后 — 霓虹和 44 连击"),
-          p: L(["This is my own round on a phone: 54 of 61 dancers are up, the combo counter reads 44, and the floor has switched from dark to neon."], ["这是我自己在手机上玩的一局：61 个舞者里已经有 54 个在跳舞，连击数 44，舞池从暗色变成了霓虹。"]),
-          media: IMG("assets/shots/disco-play.jpg", "Disco Fever mid-game: 54 of 61 dancers on the floor, a 44 combo", { narrow: true }), cap: L("Mid-game on a phone. Screenshot.", "手机上的游戏中途。截图。") },
-        { h: L("On Bitmagic — Built with 11 prompts", "在 Bitmagic 上 — 用 11 条提示词做成"),
-          p: L(["The game lives on Bitmagic's site, tagged Arcade and Music Game and marked \u201cMade with Bitmagic GDK\u201d. The page credits the build to 11 prompts."], ["游戏发布在 Bitmagic 的网站上，标签是 Arcade 和 Music Game，并标明「Made with Bitmagic GDK」。页面上写着它由 11 条提示词做成。"]),
-          media: IMG("assets/shots/disco-page.jpg", "Disco Fever on the Bitmagic game page", { narrow: true }), cap: L("The game page on Bitmagic, with the Play button.", "Bitmagic 上的游戏页面，右下角是 Play 按钮。") },
-        { h: L("After the event — Desktop first, then a phone version at home", "赛后 — 先做桌面版，回家再做手机版"),
-          p: L(["At the hackathon I built the desktop version. Back home I adapted it for mobile as a separate piece of work. I treat that as part of the design, not a resize: get the core loop right on the big screen first, then rethink it for a portrait screen and thumbs.", "The agent had one rule for the phone work: the web version must not change. Below is the phone version, played and recorded the same way."], ["黑客松上我做的是桌面版。回家后，我把它单独适配成了手机版。我把这件事当作设计的一部分，而不是缩放：先在大屏上把核心玩法做对，再为竖屏和拇指重新思考。", "手机版的工作里，给 AI 的规则只有一条：网页版不能受影响。下面是手机版，用同样的方式玩并录下来。"]),
-          media: V("disco-fever", { frame: "phone", tag: "rec", cap: L("The phone version: the same round, in portrait.", "手机版：同一局，竖屏。") }) }
-      ]
-    },
-
     /* ------------------------------------------------------------ 08 */
     {
-      id: "revive-automation", orgs: ["revive"], num: "14", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
+      id: "revive-automation", orgs: ["revive"], num: "18", year: "2026", when: "May–Aug 2026", zones: ["ux", "build", "ai"], tags: ["internship", "automation", "built-with-ai"],
       title: "Revive", sub: L("UX audit, checkout redesign and report automation", "UX 审计、结账流程重设计与报表自动化"), meta: "Revive · UX internship · 2026",
       cap: L("A UX internship: auditing a live secondhand platform, redesigning its checkout, and automating a payout reconciliation", "UX 实习：审计一个在线二手平台、重设计它的结账流程，并把对账自动化"),
       h1: L("Auditing a live secondhand platform, fixing its multi-seller checkout, and automating a monthly payout reconciliation", "审计一个在线二手平台、修它的多卖家结账流程，并把每月的佣金对账自动化"),
@@ -556,7 +733,7 @@
 
     /* ------------------------------------------------------------ 09 */
     {
-      id: "voi", orgs: ["voi"], num: "15", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
+      id: "voi", orgs: ["voi"], num: "19", year: "2025", when: "Aug–Dec 2025", zones: ["ux", "service"], tags: [],
       title: "Voi Inclusive Design", meta: "KTH × Voi Technology · 2025",
       cap: L("Why women ride less, and a helmet flow designed around it", "女性为什么骑得少，以及围绕它设计的头盔流程"),
       h1: L("Asking why women ride shared e-bikes less, and designing a helmet into the bike and the app", "追问女性为什么少骑共享电单车，再把头盔设计进车和 App"),
@@ -609,59 +786,45 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 10 */
+    /* ------------------------------------------------------------ 01 */
     {
-      id: "community-viewfinder", num: "16", year: "2023", when: "Oct 2022 – Jun 2023", zones: ["service", "ux"], tags: ["award"],
-      title: "Community Viewfinder", meta: "Huayang Road, Shanghai · 2022–23",
-      cap: L("A viewfinder for a Shanghai neighbourhood, tested as a full-scale prototype", "为上海一个社区设计的取景框，用 1:1 原型实测"),
-      h1: L("Framing a Shanghai neighbourhood: from walking every street to a full-scale prototype", "给上海一个社区装一个取景框：从走遍每条街到 1:1 原型"),
-      lead: L("A real brief from a community-renewal co-creation workshop in Huayang Road Subdistrict, Changning District. My proposal received an Excellent Proposal commendation.", "来自长宁区华阳路街道社区更新共创工作坊的真实命题。我的方案获得「优秀提案表彰」。"),
-      role: L("Concept author; field research, prototyping, testing, UI", "概念提出者；实地调研、原型、测试、界面"),
-      status: L("Excellent Proposal commendation; built as a compromise in an exhibition-hall wall", "获优秀提案表彰；最终以折中的形式落在一座展厅的墙上"),
-      stack: ["Field research", "Personas", "Stakeholder map", "Full-scale prototype", "Service design", "UI design"],
-      links: [],
-      verify: L("Name of the exhibition hall (you wrote it as 包玉缸 / Bao Yugang: confirm the spelling and whether to name it), and who decided the compromise. Workshop organiser names appear in the source pages; decide whether to name them.", "展厅的名字（你写的是「包玉缸」，应是包玉刚？确认写法以及是否写出）；折中方案是谁定的。来源页面里有活动主办方的名字，决定是否写出。"),
+      id: "full-context-canvas", num: "20", year: "2026", when: "Sep 2026", zones: ["ai", "ux"], tags: ["built-with-ai"],
+      title: "Full Context Canvas", meta: "Full Context Canvas · Sep 2026",
+      cap: L("A whiteboard for every AI chat and every save", "把每个 AI 聊天和每条收藏放上同一张白板"),
+      h1: L("A whiteboard that shows every AI conversation and every save in one place, and explains where each one went", "一张白板，把所有 AI 对话和收藏放在一起，并解释每一条被放到了哪里"),
+      lead: L("Each AI only remembers its own slice of you. This is a prototype and a Chrome extension that gathers all of it, groups it, and shows its reasoning.", "每个 AI 只记得你的一小块。这是一个原型加一个 Chrome 插件：把所有内容聚在一起、分组，并把推理摆出来。"),
+      role: L("Product, design, spec, QA", "产品、设计、spec、验收"),
+      status: L("Prototype + Chrome extension MVP", "原型 + Chrome 插件 MVP"),
+      stack: ["HTML / JS", "Chrome MV3", "Anthropic SDK", "Claude Code"],
+      links: [{ label: L("Open the live prototype", "打开可运行原型"), url: "demos/full-context-canvas/index.html" }, GH("https://github.com/PhineasYu/Full-context-canvas")],
       shape: "wide",
-      tile: { img: "assets/shots/cv-card.jpg", fill: true },
-      hero: IMG("assets/shots/cv-cover.jpg", "Community Viewfinder cover: a camera screen framing laundry on a Shanghai street, and the project title"),
-      egg: { title: L("One more frame", "再看一个取景框"), sub: L("This project started with how I look at streets. The photographs are the other half of it.", "这个项目，起于我怎么看街道。我拍的照片，是它的另一半。"), go: L("Look through the gallery", "去看摄影"), url: "gallery.html" },
+      tile: { video: "fcc", poster: "fcc-poster" },
+      hero: V("fcc", { frame: "browser", tag: "rec", cap: L("The built-in 11-step guided tour, recorded from the running prototype.", "内置的 11 步演示导览，录自正在运行的原型。") }),
       sections: [
-        { h: L("Overview — A real neighbourhood, a real brief", "概述 — 真实的社区，真实的命题"),
-          p: L(["The workshop was co-hosted by the subdistrict and a design studio, and judges came from both. The question was community renewal, so residents, the local government and designers all had a stake.", "I proposed the viewfinder concept: a frame set up by a photographer in a familiar community, to help people see the ordinary beauty around them. I walked every street in the subdistrict before designing anything."], ["工作坊由街道和设计工作室共同举办，评委也来自双方。命题是社区更新，居民、街道和设计方都是相关方。", "取景框的概念是我提出的：由摄影师在熟悉的社区里设下一个取景框，帮人们看见身边平常的美。动手设计之前，我走遍了街道的每一条街。"]),
-          media: { type: "steps", items: [["01", L("Walk every street", "走遍每一条街")], ["02", L("Personas, stakeholder map, passers-by research", "Persona、利益相关者地图、路人调研")], ["03", L("Seven ideas from feedback", "反馈得到的 7 个想法")], ["04", L("1:1 prototype, tested on site", "1:1 原型，现场测试")], ["05", L("Service flow and business model", "服务流程与商业模式")]] } },
-        { h: L("Why a viewfinder — Photography taught me to look", "为什么是取景框 — 摄影教我怎么看")  ,
-          p: L(["I have been taking photos for almost eight years and bought my first camera in my sophomore year of college. Looking at the work of Stephen Shore and Alex Webb changed how I thought about it: the unedited \u201cscraps\u201d in my album had more life than the pictures I had retouched for hours.", "That became the design goal: let residents see the beauty around their own community, share the eye of a photographer, create a new way to explore the city, and give passers-by a reason to stop and interact with the street."], ["我拍照差不多八年了，大二买了第一台相机。看了 Stephen Shore 和 Alex Webb 的作品后，我对摄影的想法变了：相册里没修过的「边角料」，比我花几小时修出来的照片更有生命力。", "这就成了设计目标：让居民看见自己社区里的美、分享摄影师的眼光、创造一种探索城市的新方式，并让路人愿意停下来，与街道互动。"]),
-          media: IMG("assets/shots/cv-goal.jpg", "Design goal page: my view of streets, and four goals") },
-        { h: L("Research — Who walks these streets, and why", "调研 — 谁在这些街上走，为什么")  ,
-          p: L(["Interviews with passers-by showed that different groups take away different things. On Wuyi Road, a popular street, tourists come to spend money and take pictures, while other stretches of the neighbourhood are easy to walk past. Younger people share time with friends on social media; middle-aged people photograph flowers, plants and buildings.", "I wrote two personas, a retired teacher who is the community's volunteer photographer and a young product manager who loves city walks, and compared their days hour by hour, next to a stakeholder map that ran from residents and tourists to the municipal sector and media."], ["对路人的访谈显示，不同人群带走的东西不一样。在热门的五一路，游客是来消费和拍照的，社区里的其他路段则容易被走过。年轻人喜欢和朋友在社交媒体上分享；中年人更爱拍街景里的花草和建筑。", "我写了两个 persona：一位是社区里做义务摄影的退休教师，一位是爱逛城市的年轻产品经理，把他们一天的时间线并排比较；旁边是一张利益相关者地图，从居民、游客一直到街道办和媒体。"]),
-          media: IMG("assets/shots/cv-research.jpg", "Stakeholder map, two personas and a comparison of a resident's day and a tourist's day") },
-        { h: L("Feedback — Seven ideas I did not come up with alone", "反馈 — 七个不是我一个人想到的点子")  ,
-          p: L(["I showed the early concept to residents and passers-by and pinned their reactions next to the pictures. Their ideas became the next round of design: combine the frame with a street sign at intersections, use elements of old buildings, set frames in daily-life scenes as outdoor mirrors, use it as a light box at night, let the frame rotate, add a QR code for submitting photos, and combine it with greenery."], ["我把早期概念给居民和路人看，把他们的反应和图片贴在一起。他们的想法成了下一轮设计：在路口把取景框和路牌结合；提取老建筑的元素；把取景框放进日常场景，做成像室外的镜子；夜晚做成灯箱；让取景框可以转动；加二维码上传照片；和绿化结合。"]),
-          media: IMG("assets/shots/cv-feedback.jpg", "Test and feedback page: seven ideas, each with a resident's quote") },
-        { h: L("Concept — A frame, a base, and a QR code", "概念 — 一个框、一个底座、一个二维码")  ,
-          p: L(["The final concept placed frames in mundane scenes, mostly at street corners. The frame rotates, and scanning the QR code on it shows information about the frame, earlier angles and views, the street office, and online and offline exhibitions, and lets people upload pictures."], ["最终的概念把取景框放进平凡的场景，主要在街角。取景框可以转动；扫描上面的二维码，可以看到这个取景框的信息、以前的角度和画面、街道办的信息、线上线下的展览，也可以上传照片。"]),
-          media: IMG("assets/shots/cv-concept.jpg", "Concept formation and design implementation: frame base, QR code, turning, mood board and sketches") },
-        { h: L("Prototype — Full scale, tested on the riverside", "原型 — 1:1 尺寸，在河边实测")  ,
-          p: L(["I built a full-size prototype myself: cutting plastic sheets, polishing, assembling columns and mounting bearings so the frame turns. Then I tested it outdoors and found four problems: the frame was the wrong size to line up with a phone's viewfinder; nothing told people where to stand; nothing held the angle once it was turned; and a turning frame could bump into pedestrians on the pavement."], ["我自己做了一个 1:1 的原型：切塑料板、打磨、组装立柱、安装轴承，让取景框能转。然后在户外测试，发现了四个问题：取景框的尺寸和手机取景对不上；没有东西告诉人站在哪里；转动后没有东西固定角度；转动的取景框可能撞到路上的行人。"]),
-          media: IMG("assets/shots/hw-viewfinder-build.jpg", "Building the prototype from cutting to assembly, and four usability issues found in testing") },
-        { h: L("Digital connection — A mini-program for angle and upload", "数字连接 — 用小程序设定角度、上传照片")  ,
-          p: L(["To fix the angle problem I designed a small WeChat program: one screen to upload photos and one, with a compass, to set the framing angle. A rendering simulation placed the viewfinder in the real street to check how it would look."], ["为了解决角度的问题，我设计了一个微信小程序：一个页面上传照片，另一个页面带指南针，用来设定取景角度。我还做了效果图模拟，把取景框放进真实的街道里，看实际的样子。"]),
-          media: IMG("assets/shots/hw-viewfinder-render.jpg", "The mini-program screens and a rendering of the viewfinder on a riverside path", { narrow: true }) },
-        { h: L("Service — The story of one afternoon, and who pays for it", "服务 — 一个下午的故事，以及谁来买单")  ,
-          p: L(["A storyboard follows a retired resident and a group of tourists to the same corner, then an end-to-end flow for passers-by: spot the viewfinder, stand on the marked spot, shoot, scan, upload, rotate, and see the photos in an online gallery. A business model canvas covers costs, partners and revenue from advertisers and foot traffic."], ["故事板跟随一位退休居民和一群游客来到同一个街角，再给出路人的完整流程：发现取景框、站到地面标记处、拍照、扫码、上传、转动，然后在线上展览里看到照片。商业模式画布则涵盖成本、合作方，以及来自广告主和人流的收入。"]),
-          media: IMG("assets/shots/cv-story.jpg", "Storyboard for a resident and tourists, plus user flows") },
-        { h: L("What was built — A compromise, cut into a wall", "最终落地 — 一个折中，开在墙上"),
-          p: L(["The street office could not approve an art installation on the pavement, so the idea could not go up as designed. As it happened, an exhibition hall on the street was being renovated, so the two projects were combined: the viewfinder became a narrow opening cut through the hall's street-side wall, with a glass pane in it, and a small orange sign reading \u201cCommunity Viewfinder\u201d with a QR code beside it.", "From the street you see a slice of the neighbourhood through the wall, which was the point of the original idea: a frame that makes you look at the ordinary."], ["街道办没法批准在人行道上装一个艺术装置，所以这个想法没法照原样做出来。正好街边的一个展厅要装修，于是两个项目合到了一起：取景框变成展厅临街墙上开的一道窄口，里面嵌着一块玻璃，旁边是一块橙色的小牌子，写着「社区取景器」，带着二维码。", "站在街上，透过这面墙看到街区的一个切片，这也正是最初想法的要点：一个框，让人去看平常的东西。"]),
-          media: IMG("assets/shots/cv-built.jpg", "The built version: a narrow opening in a wall with an orange sign reading Community Viewfinder and a QR code") },
-        { h: L("Viewfinder cards — A take-home version of the frame", "取景卡片 — 可以带走的取景框"),
-          p: L(["Alongside the wall, I designed viewfinder cards: paper frames printed with the 2023 community renewal plan and a line that reads \u201cDiscover the good\u201d. Hold one up and the ordinary corner in front of you, a sign, a roof, two chairs, becomes a picture."], ["除了墙，我还设计了取景卡片：纸质的框，印着 2023 年社区更新计划，和一句「发现美好」。举起一张，眼前平常的一角，一块牌子、一个屋顶、两把椅子，就成了一幅画。"]),
-          media: IMG("assets/shots/cv-cards.jpg", "Three viewfinder cards held up to a sign, a tiled roof and a pair of chairs") }
+        { h: L("Overview — Seven platforms, seven silos", "概述 — 七个平台，七座孤岛"),
+          p: L(["Chats live in Claude, ChatGPT and Gemini. Saves live in Chrome, YouTube, Reddit and X. Each AI only knows the slice that happened inside it.", "People don't dare hand the mess to an AI because they can't see where things end up. So the board has to be legible before it is clever."], ["聊天在 Claude、ChatGPT、Gemini，收藏在 Chrome、YouTube、Reddit、X。每个 AI 只认识发生在它里面的那一小块。", "人们不敢把这堆东西交给 AI，因为看不见它们最后去了哪。所以这张白板要先「看得懂」，再谈「聪明」。"]),
+          media: IMG("assets/shots/fcc-1.jpg", "Seven platforms, each in its own column", { frame: "browser" }), cap: L("Before: 41 items, seven columns, nobody remembers what is where.", "整理前：41 条内容，七列，没人记得什么在哪。") },
+        { h: L("Try it — The prototype is live", "试一试 — 原型是活的"),
+          p: L(["This is the real prototype running inside the page. Press Guided tour, click a card, or simulate a new save and watch it fly into place."], ["下面是页面里正在运行的真实原型。点「Guided tour」，点任意卡片，或者模拟一条新收藏，看它飞进对应的组。"]),
+          media: { type: "embed", src: "demos/full-context-canvas/index.html", frame: "browser", ratio: "16/10", open: "demos/full-context-canvas/index.html" }, cap: L("Live embed with fictional sample data; this web demo runs offline. The Chrome extension is the version that calls real Claude, with your own API key.", "内嵌的可运行原型，示例数据为虚构；网页演示离线运行。调用真实 Claude 的是 Chrome 扩展版本，需填入你自己的 API key。") },
+        { h: L("Source lines — Originals are never moved", "来源线 — 原件从不被移动"),
+          p: L(["Click any card and a glowing line runs back to its original platform. Organisation is an index laid on top, so trusting the AI costs nothing.", "One item can sit in several groups at once. The overlap between groups is where new ideas tend to come from."], ["点任意卡片，一根发光的线连回它的原平台。整理只是叠在上面的一层索引，所以信任 AI 不需要成本。", "一条内容可以同时在几个组里。组与组之间的交集，往往就是新想法出现的地方。"]),
+          media: IMG("assets/shots/fcc-3.jpg", "Every Reddit save lit up with a line back to Reddit", { frame: "browser" }), cap: L("Clicking a platform lights up every save from it.", "点一个平台，它的全部收藏一起亮起来。") },
+        { h: L("Transparency — Every placement has a reason and a confidence score", "透明度 — 每次归位都有理由和把握度"),
+          p: L(["Anything under 60% confidence goes into a review queue instead of being silently misfiled. One click keeps or removes it. Corrections are not yet fed back to the model; that is the next step.", "A competitor sweep (mymind, Raindrop, Notion, MemoryPlugin and others) showed everyone auto-tags and nobody says why. That gap became the pitch."], ["把握度低于 60% 的进入待确认队列，而不是悄悄放错。一键保留或移出。修正还没有反馈给模型，这是下一步。", "竞品调研（mymind、Raindrop、Notion、MemoryPlugin 等）显示大家都在自动打标签，没有人说明为什么。这个空缺成了核心卖点。"]),
+          media: IMG("assets/shots/fcc-4.jpg", "Review queue with confidence bars", { frame: "browser" }), cap: L("The AI flags what it is unsure about instead of quietly misfiling it.", "AI 会主动说出拿不准的，而不是悄悄放错。") },
+        { h: L("Synthesis — A résumé drafted from all seven platforms", "综合 — 从七个平台一起写出一份简历"),
+          p: L(["Sorting is the means. The value is what you can now write or decide: every sentence in the draft carries a clickable source back to the original.", "A Chrome extension carries this to real data: it reads all bookmarks, syncs live, groups with Claude, and copies any group as Markdown context for any AI."], ["整理只是手段，价值是你之后能写出什么、决定什么：草稿里每句话都带一个可点击的出处，连回原件。", "Chrome 插件把它带到真实数据上：读取全部书签、实时同步、用 Claude 分组，并可把任意一组复制成 Markdown 上下文交给任何 AI。"]),
+          media: IMG("assets/shots/fcc-5.jpg", "Résumé draft with numbered sources", { frame: "browser" }), cap: L("A cross-platform draft where each claim points back to its source.", "跨平台生成的草稿，每一条陈述都指回出处。") },
+        { h: L("Next — What would prove it works", "下一步 — 什么能证明它有用"),
+          p: L(["Use it on my own bookmarks for two weeks and log how many placements I correct. Then put it in front of ten heavy savers, ADHD users first, and see who comes back in week two.", "After that: importers for Claude and ChatGPT exports inside the extension, then an MCP server so an AI can read one group directly."], ["先在自己的真实书签上用两周，记录每周纠正了多少条。再找 10 个重度收藏者（优先 ADHD 人群）试用，看第二周还有谁回来。", "之后：把 Claude 和 ChatGPT 的对话导入放进插件，再做 MCP server，让 AI 直接读取某一组。"]),
+          media: IMG("assets/shots/fcc-6.jpg", "Inventory view", { frame: "browser" }), cap: L("The inventory: where everything went, and which themes span several platforms.", "盘点页：一切去了哪里，哪些主题横跨了几个平台。") }
       ]
     },
 
     /* ------------------------------------------------------------ 11 */
     {
-      id: "legacychain", orgs: ["nebius"], num: "17", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
+      id: "legacychain", orgs: ["nebius"], num: "21", year: "2026", when: "Sep 2026", zones: ["ai", "build"], tags: ["hackathon", "built-with-ai"],
       title: "LegacyChain", meta: "LegacyChain · from MEMO · Sep 2026",
       cap: L("From a memoir app for older people to a family archive where AI reads but never rewrites the record", "从老年人回忆录 App，到 AI 只能阅读、不能改写记录的家族档案"),
       h1: L("A family archive where AI can read the letters but never rewrite the record", "一个家族档案：AI 可以读信，但永远改写不了记录"),
@@ -699,50 +862,9 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 12 */
-    {
-      id: "let-me-die", orgs: ["stoneleap"], num: "18", year: "2026", when: "Sep 2026", zones: ["games"], tags: ["hackathon", "award", "built-with-ai"],
-      title: "Let Me Die", sub: L("1st place · Stone Leap Build-a-Game", "第一名 · Stone Leap Build-a-Game"),
-      meta: "Let Me Die · Stone Leap Build-a-Game · Sep 2026",
-      cap: L("A first-person game where every death opens a new world: 1st place at Stone Leap", "每死一次就进入一个新世界的第一人称游戏：Stone Leap 第一名"),
-      h1: L("A first-person game where every death opens a new world, and 1st place at Stone Leap's Build-a-Game", "一个每死一次就进入一个新世界的第一人称游戏，获 Stone Leap Build-a-Game 第一名"),
-      lead: L("Find the way out of each world, die, and land in the next one. I built it on Stone Leap in one evening, and it took 1st place at Build-a-Game.", "找到每个世界的出口，死去，然后落进下一个世界。我用一个晚上在 Stone Leap 上把它做出来，获得 Build-a-Game 第一名。"),
-      role: L("Concept and the four worlds", "概念与四个空间的设计"),
-      status: L("1st place", "第一名"),
-      stack: ["Stone Leap", "AI world builder"],
-      links: [{ label: L("Play it on Stone Leap", "在 Stone Leap 上试玩"), url: "https://anna.stoneleap.com/let-me-die-2/" }],
-      shape: "wide",
-      tile: { img: "assets/shots/lmd-tile.jpg", emoji: "\u{1F602}", emojiAt: [70.5, 75.5], emojiRot: -45 },
-      hero: IMG("assets/shots/lmd-waiting.jpg", "Let Me Die, the first world: a vast waiting hall of grey chairs, a NOW SERVING screen, a ticket machine and a wooden door", { tag: "rec", cap: L("The first world: a waiting hall with endless chairs, a ticket machine and a door. Screenshot from the game.", "第一个世界：摆满椅子的候诊大厅、一台取号机和一扇门。游戏截图。") }),
-      sections: [
-        { h: L("Overview — Dying as a way to see more worlds", "概述 — 用死亡去看更多的世界"),
-          p: L(["I built it as a first-person game on Stone Leap. The Build-a-Game event gave teams a single evening to make something playable.", "The concept: a person dies and ends up in another world, and then in another. The point is to experience different worlds. It isn't a gloomy way of living; it comes from how curious I am about the world."], ["我在 Stone Leap 平台上把它做成了一个第一人称视角的游戏。Build-a-Game 活动给每个队伍一个晚上，做出能玩的东西。", "概念是：一个人死去之后去到另一个世界，然后再去到另一个世界。核心是体验不同的世界。这不是一种消极的活法，而是因为我对这个世界充满好奇。"]) },
-        { h: L("The worlds — Four spaces, in order", "四个空间 — 按顺序"),
-          p: L(["In the first three spaces you look for a way out, and every way out is another death. The last room isn't meant to be scary. It feels like you've just had a lot of dreams."], ["前三个空间都要你找到出口，而每一个出口都是又一次死亡。最后一个房间并不吓人，更像是做了很多梦之后的感觉。"]),
-          media: { type: "steps", items: [["01", L("A dreamlike classroom. Find the exit: that's the first death.", "一间非常梦幻的教室。找到出口，就是第一重死亡。")], ["02", L("A field of man-eating flowers. Find the exit to the next space, and die again.", "食人花区。找到通往下一个空间的出口，出去之后再次死亡。")], ["03", L("Flattened into 2D as a pixel figure. Find the escape point, and die once more.", "被二维化，变成像素小人。找到这个二维空间的逃脱点，再次死亡。")], ["04", L("Your own bedroom. Find the spot where you discover you made it out alive.", "回到自己的卧室。找到一个地方，发现自己顺利存活下来。")]] } },
-        { h: L("World 1 — The waiting hall", "第一个世界 — 候诊大厅"),
-          p: L(["A hall of identical chairs under strip lights, with a NOW SERVING screen stuck on 000, a pink ticket machine and a wooden door. It feels like a school hall or a government office in a dream."], ["一个摆满相同椅子、头顶是条形灯的大厅，「NOW SERVING」屏幕停在 000，旁边是一台粉色的取号机和一扇木门。像梦里的学校礼堂，或者政府办事大厅。"]),
-          media: IMG("assets/shots/lmd-waiting.jpg", "The waiting hall") },
-        { h: L("World 2 — The bloom", "第二个世界 — 花") ,
-          p: L(["A night field of tall reeds and sharp green shards, with a giant pink flower opening over a pink ramp. A small figure stands in front of it. The way out is into the flower."], ["夜里的原野，高高的芦苇和尖锐的绿色碎片，一朵巨大的粉色花在粉色斜坡上方绽开。一个小人站在它面前。出口就在花里。"]),
-          media: IMG("assets/shots/lmd-pink.jpg", "The field with the giant pink flower") },
-        { h: L("World 3 — Flattened", "第三个世界 — 被压扁"),
-          p: L(["Everything turns black and white and two-dimensional: a hexagon grid, a huge black disc and long black arms sweeping across the floor, and a tiny pixel figure trying to find the way out."], ["一切变成黑白和二维：六边形网格、巨大的黑色圆盘、在地面上扫过的长长黑色手臂，还有一个小小的像素小人，在找出口。"]),
-          media: IMG("assets/shots/lmd-hex.jpg", "The flat black-and-white world") },
-        { h: L("World 4 — Home", "第四个世界 — 家"),
-          p: L(["The last room is a plain bedroom in morning light: a bed, a desk, a chair and a cup on the windowsill. It is meant to feel like waking up after a lot of dreams."], ["最后一个房间是晨光里一间普通的卧室：床、书桌、椅子和窗台上的一只杯子。它要给人的感觉，是做了很多梦之后醒来。"]),
-          media: IMG("assets/shots/lmd-bedroom.jpg", "The bedroom") },
-        { h: L("The ways out — Three deaths and a home", "出口 — 三次死亡和一个家"),
-          p: L(["The game ends with a list of the ways out: Called Forward, Swallowed by the Bloom, Pillar of Salt, and finally Home, which is called Lived."], ["游戏结尾会列出这些出口：Called Forward（被召唤向前）、Swallowed by the Bloom（被花吞没）、Pillar of Salt（盐柱），最后是「家」，名字叫 Lived（活了下来）。"]),
-          media: IMG("assets/shots/lmd-ways.jpg", "The ways out screen: Called Forward, Swallowed by the Bloom, Pillar of Salt, and Home: Lived") },
-        { h: L("The name — Why 'Let Me Die'", "名字 — 为什么叫 Let Me Die"),
-          p: L(["Because it's fun. It has a gloomy-but-funny, absurd ring to it."], ["因为好玩。它有一种丧丧的、但很搞笑的荒谬感。"]) }
-      ]
-    },
-
     /* ------------------------------------------------------------ 13 */
     {
-      id: "kikaren", hidden: true, orgs: ["pwc"], num: "19", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
+      id: "kikaren", hidden: true, orgs: ["pwc"], num: "22", year: "2026", when: "Hackathon · 2026", zones: ["ux", "service"], tags: ["hackathon", "built-with-ai"],
       title: "Kikaren", meta: "Kikaren · 2026",
       cap: L("A telescope for seeing each party's vision for Järva", "用望远镜看每个政党对 Järva 的愿景"),
       h1: L("Letting first-time voters in Järva look through a telescope at the future each party imagines", "让 Järva 的首投族透过望远镜，看每个政党想象中的未来"),
@@ -767,45 +889,9 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 14 */
-    {
-      id: "sap-career-ignite", orgs: ["sap", "capgemini", "google", "ericsson"], num: "20", year: "2026", when: "Apr 2026", zones: ["ai", "ux"], tags: ["award", "built-with-ai"],
-      title: "SAP Career Ignite", meta: "SAP × Capgemini × Google · Apr 2026",
-      cap: L("Winning a consulting case with a clickable prototype", "用可点击的原型赢下咨询案例赛"),
-      h1: L("Winning a consulting case by letting the judges click the future instead of reading about it", "让评委亲手点一点未来，而不是读一份 PPT，赢下咨询案例赛"),
-      lead: L("A timed case for a fictional furniture retailer. While most teams reached for slides, we brought a live control-tower dashboard.", "一场限时案例：虚构的家居零售商。大多数队伍做 PPT，我们带来了一个现场可点击的控制塔 dashboard。"),
-      role: L("Prototype lead and presenter of the solution page", "原型负责人，方案页演示者"),
-      status: L("1st place, case competition round two", "案例赛第二轮第一名"),
-      stack: ["Claude", "Interactive prototype", "Case consulting"],
-      links: [{ label: L("Open the dashboard I presented", "打开当晚演示的 dashboard"), url: "demos/sap-control-tower/index.html" }],
-      shape: "wide",
-      tile: { video: "sap-tower", poster: "sap-tower-poster" },
-      hero: { type: "embed", src: "demos/sap-control-tower/index.html", frame: "browser", ratio: "16/10", open: "demos/sap-control-tower/index.html", cap: L("The dashboard I presented, running live. Try DACH, then the BILLY bookcase row, then Approve all. Every number is demo data for a fictional retailer.", "当晚演示的 dashboard，现场可点。试试 DACH，再点 BILLY bookcase 那一行，最后点 Approve all。所有数字都是虚构零售商的演示数据。") },
-      sections: [
-        { h: L("Overview — Three evenings, two cases", "概述 — 三个晚上，两次案例赛")  ,
-          p: L(["Career Ignite is a selective programme run by SAP with Capgemini, Google and Ericsson: three evening workshops in Stockholm, a business simulation and two team cases.", "The second case: a fictional global furniture retailer needs a digital-transformation roadmap, and our five-person team plays the consultants."], ["Career Ignite 是 SAP 联合 Capgemini、Google、Ericsson 举办的选拔制项目：斯德哥尔摩三场晚间工作坊、一次商业模拟、两次小组案例。", "第二次案例：一家虚构的全球家居零售商需要数字化转型路线图，我们五人小组扮演顾问。"]),
-          media: { type: "steps", items: [["14 Apr", L("Evening 1 at SAP: business simulation", "第一晚 @SAP：商业模拟")], ["21 Apr", L("Evening 2 at Google: roadmap case, 1st place", "第二晚 @Google：路线图案例，第一名")], ["28 Apr", L("Evening 3 at SAP with Ericsson: budget case", "第三晚 @SAP 联合 Ericsson：预算案例")]] } },
-        { h: L("The bet — A prototype instead of slides", "这次押注 — 用原型代替 PPT")  ,
-          p: L(["I proposed building a clickable supply-chain control tower with AI, and iterated on it for about two hours: region filters, SKU-level AI explanations, alert handling and a one-click 'approve all'.", "The judges clicked it themselves. Seeing the future state beat hearing about it."], ["我提议用 AI 做一个可点击的供应链控制塔，并在约两小时内迭代出来：区域筛选、SKU 级 AI 解释、告警处理、一键「全部批准」。", "评委亲手点了它。「看见」未来的样子，比「听说」更有说服力。"]),
-          media: { type: "stats", items: [["1st", L("place, round two", "第二轮第一名")], ["~2h", L("to a clickable prototype", "做出可点击原型")], ["5", L("people on the team", "人的小组")], ["24", L("month roadmap (a teammate presented)", "个月路线图（队友讲解）")]] } },
-        { h: L("The case — Consultants answering an RFP", "案例 — 扮演顾问，回应一份招标书")  ,
-          p: L(["The client was Global Furnishing Group, a fictional home-furnishing retailer with 470 stores in 63 countries and 35 e-commerce markets. Our team played Capgemini consultants responding to its RFP.", "The problem, in the client's own words: a reactive supply chain, external signals that never reach the ERP, and the result: stockouts in stores and capital tied up in stock. The brief also asked us to name the team we would staff."], ["客户是 Global Furnishing Group，一家虚构的家居零售商，在 63 个国家有 470 家门店、35 个电商市场。我们小组扮演 Capgemini 的顾问，回应它的招标书。", "问题用客户自己的话说：供应链是被动反应式的，外部信号进不了 ERP，结果是门店缺货、资金压在库存里。任务书还要求我们写明会配置怎样的团队。"]),
-          media: { type: "steps", items: [["01", L("Modernise the core: S/4HANA, clean core, pilot markets first", "现代化核心：S/4HANA、Clean Core、先试点市场")], ["02", L("Unify the data: BigQuery and external signals", "打通数据：BigQuery 和外部信号")], ["03", L("Activate AI: Joule and Gemini for proactive decisions", "启用 AI：Joule 与 Gemini 做主动决策")]] } },
-        { h: L("Preparing — Turning a bad first evening into a plan", "准备 — 把糟糕的第一晚变成一个计划")  ,
-          p: L(["After the first evening I used Claude as a coach. It helped me lay out a structure for case answers (situation, complication, question, answer), a one-hour plan for the day of the case, and a fill-in brief: a short form I could type the case facts into while the team talked, so that the visuals could be generated from it in minutes.", "When the case arrived I fed it in and got three visuals to choose from: a roadmap, an architecture diagram and a dashboard. I took the solution page, the dashboard."], ["第一晚之后，我把 Claude 当教练。它帮我搭了案例回答的结构（背景、冲突、问题、答案）、案例当天的一小时计划，以及一份填空式简报：小组讨论的时候，我把案例信息填进去，几分钟就能据此生成视觉稿。", "案例发下来之后，我把信息填进去，得到三张视觉稿可选：路线图、架构图和 dashboard。我认领了方案页，也就是 dashboard。"]) },
-        { h: L("The dashboard — Region, insight, execute", "Dashboard — 区域、洞察、执行")  ,
-          p: L(["The page I presented is a control tower in SAP blue. Switch the region to DACH and the numbers change. Click the BILLY bookcase row and a Gemini insight explains why it is at risk and what to do about it. Then a Joule recommendation offers to approve the pending transfer orders in one click, and the open alerts clear.", "I kept the script to three words so I could not lose my place: region, insight, execute. In the demo, stockout risk goes from 12 to 2 after the last click."], ["我演示的这一页，是一个 SAP 蓝的控制塔。把区域切到 DACH，数字会变。点 BILLY bookcase 那一行，Gemini 的洞察会解释它为什么有风险、该怎么办。然后 Joule 的建议可以一键批准待处理的调拨单，未处理的告警随之清空。", "我把讲稿收成三个词，免得讲到一半找不到位置：区域、洞察、执行。在演示里，最后一次点击之后，缺货风险从 12 降到 2。"]),
-          media: V("sap-tower", { frame: "browser", tag: "rec", cap: L("A recorded walk-through of the same dashboard: DACH, the BILLY insight, one alert rerouted, then Approve all.", "同一个 dashboard 的录屏：DACH、BILLY 的洞察、处理一条告警，然后 Approve all。") }) },
-        { h: L("Reflection — The first evening went badly", "反思 — 第一晚并不顺利")  ,
-          p: L(["I was under-prepared, got flustered, and my weak spot was teamwork and speaking, not knowledge. Before the second evening I built a framework first, prepared templates, and fixed my role: structure and prototype.", "That loop, from a bad first evening to a result, is the part of this project I trust most."], ["我准备不足，慌了，弱项是协作和表达，而不是知识。第二晚之前，我先搭好框架、备好模板、定好自己的角色：结构和原型。", "从糟糕的第一晚到拿到结果，这个循环是这个项目里我最信任的部分。"]) },
-        { h: L("What's real — Fictional client, AI-generated code", "什么是真的 — 虚构的客户，AI 生成的代码")  ,
-          p: L(["The client was fictional and every number on the dashboard was demo data. The code was generated by AI under my direction; my part was the workflow, the requirements and the iteration.", "There was no real deployment, and I don't present it as one."], ["客户是虚构的，dashboard 上的每个数字都是演示数据。代码由 AI 在我的指挥下生成；我的部分是工作流、需求拆解和迭代。", "没有真实落地，我也不会把它说成落地。"]) }
-      ]
-    },
-
     /* ------------------------------------------------------------ 15 */
     {
-      id: "beside", num: "21", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
+      id: "beside", num: "23", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["built-with-ai"],
       title: "Beside", meta: "Beside · Sep 2026",
       cap: L("Two squares for two friends, now with a line of verse and no obligation to reply", "两个朋友的两个方格，现在多了一句诗，依然没有回复的义务"),
       h1: L("Two friends, two squares, and a question instead of a demand", "两个朋友，两个方格，用一个问题，而不是一个要求"),
@@ -833,7 +919,7 @@
 
     /* ------------------------------------------------------------ 16 */
     {
-      id: "chroma-reader", num: "22", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
+      id: "chroma-reader", num: "24", year: "2026", when: "Sep 2026", zones: ["ux"], tags: ["hackathon", "built-with-ai"],
       title: "Chroma Reader", meta: "Chroma Reader · Sep 2026",
       cap: L("A study reader that colours sentences by mastery", "按掌握程度给句子上色的学习阅读器"),
       h1: L("A study reader that colours every sentence by how well you know it, at the speed of a keypress", "一个按掌握程度给每个句子上色的阅读器，快到只需一次按键"),
@@ -861,7 +947,7 @@
 
     /* ------------------------------------------------------------ 17 */
     {
-      id: "notchbreak", num: "23", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "notchbreak", num: "25", year: "2026", when: "25 Sep 2026 · one day", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "NotchBreak", meta: "NotchBreak · macOS · Sep 2026",
       cap: L("A break reminder that grows out of the MacBook notch", "从 MacBook 刘海里长出来的休息提醒"),
       h1: L("A macOS break reminder that grows out of the notch, built in one day", "一个从刘海里长出来的 macOS 休息提醒，一天做完"),
@@ -903,7 +989,7 @@
 
     /* ------------------------------------------------------------ quickshot */
     {
-      id: "quickshot", orgs: [], num: "24", year: "2026", when: "21 Oct 2026", zones: ["build", "ux"], tags: ["built-with-ai"],
+      id: "quickshot", orgs: [], num: "26", year: "2026", when: "21 Oct 2026", zones: ["build", "ux"], tags: ["built-with-ai"],
       title: "QuickShot", meta: "QuickShot · a small Mac tool · Oct 2026",
       cap: L("A screenshot that hangs on your cursor until you click where it goes", "截图挂在光标上，点哪里就放进哪里"),
       h1: L("Press one button, drag a box, and the screenshot rides on your cursor until you click the box it belongs in", "按一个键、拖一个框，截图就挂在光标上，直到你点中它该去的输入框"),
@@ -937,7 +1023,7 @@
 
     /* ------------------------------------------------------------ 18 */
     {
-      id: "microhack", orgs: ["microsoft"], num: "25", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
+      id: "microhack", orgs: ["microsoft"], num: "27", year: "2026", when: "Sep 2026", zones: ["build", "ai"], tags: ["automation"],
       title: "MicroHack", meta: "Microsoft MicroHack · Sep 2026",
       cap: L("Learning Microsoft Foundry, Fabric and Azure by wiring three agents into one workflow", "把三个 agent 串成一个工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
       h1: L("Learning Microsoft Foundry, Fabric and Azure by building a multi-agent workflow", "通过搭一个多 agent 工作流，学习 Microsoft Foundry、Fabric 和 Azure"),
@@ -969,46 +1055,9 @@
       ]
     },
 
-    /* ------------------------------------------------------------ 19 */
-    {
-      id: "planet-maps", orgs: ["deloitte"], num: "26", year: "2026", when: "Sep 2026", zones: ["ux", "ai", "build"], tags: ["hackathon", "award", "built-with-ai"],
-      title: "Planet Intelligence Maps", meta: "Deloitte Spark Hackathon · 2026",
-      cap: L("A maps app that shows which forests your route crosses: 3rd place at Deloitte Spark", "告诉你路线穿过哪些森林的地图应用：Deloitte Spark 第三名"),
-      h1: L("A navigation app that makes the planet-friendlier route the easy choice", "一个让「对地球更友好的路线」成为轻松选择的导航应用"),
-      lead: L("Enter a destination as in any maps app, and Planet Intelligence Maps adds what your route does to the places it crosses: forests at risk, biodiversity hotspots, and the emissions of each way of getting there. It took 3rd place at the Deloitte Spark Hackathon.", "像用任何地图应用一样输入目的地，Planet Intelligence Maps 会补上你的路线对沿途地方的影响：处于风险中的森林、生物多样性热点，以及每种走法的排放。它在 Deloitte Spark 黑客松上获得第三名。"),
-      role: L("Product design and prototype, built in Figma Make with AI", "产品设计与原型，用 AI 在 Figma Make 里搭建"),
-      status: L("3rd place. A hackathon prototype using mock and open data.", "第三名。黑客松原型，使用模拟数据和开放数据。"),
-      stack: ["Figma Make", "Claude", "Google Maps", "Open data: WWF, Global Forest Watch, OpenAQ, HBEFA"],
-      links: [],
-      verify: L("Team and your exact role, the challenge brief, and the judging criteria are not confirmed. I could not open the Figma Make file (no access), so this page is built from your screenshots only: add a recording if you can run it. The map shows Stockholm to Kiruna with four eco-zones; confirm every figure is demo data.", "团队、你的具体角色、赛题和评审标准都未确认。Figma Make 文件我没有权限打开，所以这一页只根据你给的截图：如果你能运行它，请补一段录屏。地图演示的是斯德哥尔摩到 Kiruna、四个生态区；确认所有数字都是演示数据。"),
-      shape: "wide",
-      tile: { img: "assets/shots/dl-route.jpg" },
-      hero: IMG("assets/shots/dl-route.jpg", "Planet Intelligence Maps: a Stockholm to Kiruna route on a map with risk circles, and a panel listing four eco-zones along the route", { frame: "browser", cap: L("Stockholm to Kiruna: the route, four eco-zones along it, and an eco score. Screenshot of the prototype.", "斯德哥尔摩到 Kiruna：路线、沿途四个生态区，和一个生态评分。原型截图。") }),
-      sections: [
-        { h: L("Overview — Making the good choice the easy one", "概述 — 让好的选择变得轻松")  ,
-          p: L(["The premise is simple: people already pick routes in a maps app, so that is where environmental information can change a decision. The app opens with four ideas: plan your route as usual, see hidden impact, take micro-actions, and build your legacy.", "It says plainly that it \u201cintegrates environmental data into your everyday routes, making the planet-positive choice the easy choice\u201d, and that the data behind the demo is mock data based on WWF layers."], ["前提很简单：人们本来就在地图应用里选路线，所以环境信息正好可以在这里影响决定。应用一开始讲四件事：像往常一样规划路线、看见隐藏的影响、做一些小行动、建立你的遗产。", "它明说自己「把环境数据放进你每天的路线，让对地球有利的选择变成轻松的选择」，也明说演示背后的数据是基于 WWF 图层的模拟数据。"]),
-          media: IMG("assets/shots/dl-intro.jpg", "Intro screen: Turn Every Journey into Environmental Action, with four cards", { frame: "browser" }) },
-        { h: L("Route choices — Speed against impact", "路线选择 — 速度对比影响")  ,
-          p: L(["A Route Optimizer lets you choose how to balance travel time against environmental impact. Fastest Route shows an eco impact of 40% and says no major zones were crossed. Eco-Balanced, marked Recommended, scores 80%. A third option, Planet Hero, goes further. It is honest about what it does not know: \u201cRoute time is an estimate, no live alt-route calculated\u201d."], ["路线优化器让你在出行时间和环境影响之间做权衡。「最快路线」的生态影响是 40%，并提示没有经过主要的生态区。标着「推荐」的「生态平衡」得分 80%。第三个选项「Planet Hero」走得更远。它对自己不知道的事也很诚实：「路线时间是估算，没有实时计算替代路线」。"]),
-          media: IMG("assets/shots/dl-options.jpg", "Route optimizer with Fastest Route, Eco-Balanced (recommended) and Planet Hero", { frame: "browser" }) },
-        { h: L("Zones — What the route crosses", "生态区 — 路线穿过了什么")  ,
-          p: L(["Stockholm to Kiruna is 1,234 km and crosses four eco-zones: the Tyresta ancient forest (medium risk, 14% tree loss), the Dalarna wolf and bear corridor (high risk, 11%), the Norrland boreal forest belt (high risk, 21%), and the Kiruna iron-ore mining frontier (high risk, 26%). Each has a colour, an icon and a number, so a driver can read them at a glance. The map draws them as circles along the route."], ["斯德哥尔摩到 Kiruna 全程 1,234 公里，穿过四个生态区：Tyresta 古森林（中等风险，树木损失 14%）、Dalarna 狼与熊的廊道（高风险，11%）、Norrland 北方针叶林带（高风险，21%）、Kiruna 铁矿开采前沿（高风险，26%）。每个区都有颜色、图标和数字，让司机一眼就能读懂。地图把它们画成沿路线的圆圈。"]),
-          media: IMG("assets/shots/dl-zones.jpg", "Panel listing four eco-zones along the route with risk levels", { narrow: true }) },
-        { h: L("Trust — Saying how sure it is", "信任 — 说明自己有多确定")  ,
-          p: L(["The panel that matters most for trust is Data Accuracy and Sources. It tags every data source as Live, Verified, Estimated or Illustrative, names it (vehicle emissions from the HBEFA 4.2 tables, air quality from OpenAQ live sensors, ecoregions from WWF, forest loss from Global Forest Watch), and links to the dataset. An environmental app that asks to be believed has to show its work."], ["对信任最关键的是「数据准确度与来源」面板。它给每个数据来源标上「实时」「已验证」「估算」或「示意」，写明来源（车辆排放来自 HBEFA 4.2 表、空气质量来自 OpenAQ 的实时传感器、生态区来自 WWF、森林损失来自 Global Forest Watch），并链接到数据集。一个要别人相信它的环境应用，必须把依据摆出来。"]),
-          media: IMG("assets/shots/dl-sources.jpg", "Data Accuracy and Sources panel with Live, Verified, Estimated and Illustrative tags, and a My Impact card", { frame: "browser" }) },
-        { h: L("Legacy — A reason to care", "遗产 — 一个在乎的理由")  ,
-          p: L(["The app ends a trip with a summary: trees planted, forest restored, eco-actions taken, and a message addressed to a child: \u201cYour legacy for Noah. You helped protect these forests and animals for future generations.\u201d The numbers here are zeros, because nothing was planted in the demo, and I left them honest."], ["一次出行结束时，应用会给出总结：种了多少树、恢复了多少森林、做了多少环保行动，再加一句写给一个孩子的话：「你为 Noah 留下的遗产。你帮助保护了这些森林和动物，留给后代。」这里的数字都是 0，因为演示里什么都没种，我让它保持诚实。"]),
-          media: IMG("assets/shots/dl-legacy.jpg", "Trip Complete screen: 0 trees planted, 0 m2 forest restored, 0 eco-actions, and a message about a legacy for Noah", { frame: "browser" }) },
-        { h: L("How it was built — Prompting in Figma Make", "怎么做的 — 在 Figma Make 里提示")  ,
-          p: L(["I built it in Figma Make by prompting, and the file is at version 65. One example of what that looked like: when the forest-loss service kept failing, I had it fall back to a realistic estimate based on regional rates, never throw, and mark estimated data with a teal badge, so the demo could not crash and could not pretend the estimate was live."], ["我在 Figma Make 里靠提示来做，文件已经迭代到第 65 版。举一个例子：当森林损失的数据服务一直出错时，我让它退回到基于区域速率的合理估算、永不抛错，并给估算数据加一个青绿色标记，这样演示既不会崩，也不会假装估算是实时数据。"]),
-          media: IMG("assets/shots/dl-editor.jpg", "Figma Make editor: a chat describing a fix to the estimated-data badge next to the app preview", { frame: "browser" }) }
-      ]
-    },
-
     /* ------------------------------------------------------------ 20 */
     {
-      id: "longevity-3d", num: "27", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
+      id: "longevity-3d", num: "28", year: "2026", when: "Sep 2026", zones: ["games", "ux"], tags: ["hackathon", "data-viz"],
       title: "Longevity: Hibernal", meta: "Stockholm Longevity × AI Hackathon · Sep 2026",
       cap: L("The pitch deck and a 3D body that cools, rests and rewarms, for a team exploring reversible biostasis", "可逆生物休眠团队的路演 deck，和一个会降温、储存、复温的 3D 人体"),
       h1: L("A pitch deck and a 3D body for a question nobody has simulated yet: can a whole body be cooled and brought back?", "一份路演 deck 和一个 3D 人体，回答一个还没人模拟过的问题：整个人体能否被冷冻再复苏？"),
@@ -1056,7 +1105,7 @@
 
     /* ------------------------------------------------------------ 21 */
     {
-      id: "dove-bottle", orgs: ["unilever"], num: "28", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
+      id: "dove-bottle", orgs: ["unilever"], num: "29", year: "2024", when: "Nov 2023 – Apr 2024", zones: ["build", "ux"], tags: [],
       title: "Dove serum bottle", meta: "Unilever Global R&D Center, Shanghai · 2023–24",
       cap: L("A bottle I helped take from sketches to a shelf in China", "我参与的一个瓶子：从草图到中国货架"),
       h1: L("Taking a hair-serum bottle from sketches to a shelf in China, in about five months", "用大约五个月，把一支护发精华瓶从草图做到中国货架"),
@@ -1100,7 +1149,7 @@
 
     /* ------------------------------------------------------------ 22 */
     {
-      id: "hardware-prototyping", num: "29", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
+      id: "hardware-prototyping", num: "30", year: "2022", when: "2022–23 · university projects", zones: ["build", "ux"], tags: [],
       title: "Hardware & 3D prototyping", meta: "Industrial design projects · 2022–23",
       cap: L("Before AI coding: physical prototypes, electronics and 3D-modelled devices", "在 AI 编程之前：实物原型、电子电路和 3D 建模的设备"),
       h1: L("Before I directed AI to write software, I built things you could hold", "在指挥 AI 写软件之前，我做的是能拿在手里的东西"),
@@ -1130,55 +1179,7 @@
           p: L(["The viewfinder went from a render to a full-size object: cut, polished, assembled, tested on a riverside walkway, and fixed. The full story is in its own case study."], ["取景框从效果图变成了一个真实尺寸的物体：切割、打磨、组装，在河边步道上测试，再修改。完整的故事在它自己的案例里。"]),
           media: IMG("assets/shots/hw-viewfinder-build.jpg", "Building and testing the Community Viewfinder prototype") }
       ]
-    },
-
-    /* ------------------------------------------------------------ 23 */
-    {
-      id: "ewb-redesign", num: "30", year: "2026", when: "Dec 2026", zones: ["ux"], tags: ["built-with-ai"],
-      title: "Entrepreneurs Without Borders", meta: "EWB website redesign · Dec 2026",
-      cap: L("A website redesign: four tabs, one map, one network", "官网改版：四个 tab、一张地图、一个网络"),
-      h1: L("Redesigning the EWB website", "重做 EWB 官网"),
-      lead: L("EWB is a nonprofit that builds locally led Impact Chapters: one running in Stockholm and eleven being built. The brief was that the whole site needed a UI/UX overhaul. This is a working redesign concept with a new structure, a real map of the network as the first screen, and a calmer visual system.", "EWB 是一家非营利组织，在各个城市建立本地的 Impact Chapter：斯德哥尔摩一个在运行，另外十一个在筹建。需求是整个网站的 UI/UX 都要重做。这是一个可运行的改版概念：新的信息架构、用真实的网络地图做首屏、更安静的视觉系统。"),
-      role: L("UX, information architecture, visual design, front-end build with Claude Code", "UX、信息架构、视觉设计、用 Claude Code 完成前端实现"),
-      status: L("Redesign concept, Dec 2026. Not live.", "改版概念，2026 年 12 月。未上线。"),
-      stack: ["Information architecture", "Visual design", "HTML / CSS / JS", "SVG maps", "Claude Code"],
-      links: [{ label: L("Open the live concept", "打开可运行的概念稿"), url: "demos/ewb-redesign/index.html" }],
-      verify: L("Confirm who asked for the redesign and that EWB is happy for it to be shown publicly. The photos are Unsplash placeholders, and the logo is EWB's own mark with the outer circle removed.", "确认这次改版是谁提出的，以及 EWB 是否同意公开展示。照片是 Unsplash 占位图，logo 是 EWB 自己的标志，只去掉了外圈。"),
-      shape: "wide",
-      tile: { img: "assets/shots/ewb-tile.jpg" },
-      hero: { type: "embed", src: "demos/ewb-before-after/index.html?s=home", frame: "browser", ratio: "1440/1085", open: "demos/ewb-before-after/index.html?s=home", cap: L("Drag the line to compare. Left: the current home page. Right: the redesign.", "左右拖动中间的线来对比。左边是现在的首页，右边是改版后的首页。") },
-      sections: [
-        { h: L("Structure — Four tabs instead of eight items and a More menu", "结构 — 四个 tab，代替八个菜单项加一个 More"),
-          p: L(["Every page now does one job, and each action appears once."], ["每一页只做一件事，每个操作只出现一次。"]),
-          media: IMG("assets/shots/ewb-sitemap.jpg", "Site map page of the concept: the old structure on the left, the new four-tab structure on the right", { frame: "browser" }) },
-        { h: L("How it works — One sentence instead of three cards", "怎么运作 — 一句话代替三张卡片"),
-          p: L(["The three ideas became one line with small photos in it, and the cards became columns."], ["三个理念变成一句带小照片的话，卡片变成了分栏。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=how", frame: "browser", ratio: "1440/712", open: "demos/ewb-before-after/index.html?s=how" } },
-        { h: L("Events — Dates you can scan", "活动 — 一眼能扫到的日期"),
-          p: L(["Large dates and a countdown, and Sustainable Entrepreneurship Day is no longer hidden."], ["大号日期加倒计时，Sustainable Entrepreneurship Day 也不再藏起来。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=events", frame: "browser", ratio: "1440/487", open: "demos/ewb-before-after/index.html?s=events" } },
-        { h: L("Chapters — A list you can filter", "Chapter — 能筛选的列表"),
-          p: L(["Eleven identical cards became rows filtered by region."], ["十一张一样的卡片变成按地区筛选的列表。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=chapters", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=chapters" } },
-        { h: L("Start a chapter — Steps and support on one screen", "开一个 Chapter — 步骤和支持放在同一屏"),
-          p: L(["The four steps sit beside what EWB provides, with one button to apply."], ["四个步骤和 EWB 提供的支持并排，只有一个申请按钮。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=start", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=start" } },
-        { h: L("Award — Recipients first", "Award — 先看获奖人"),
-          p: L(["This year's recipients lead, and earlier ones sit on a timeline."], ["今年的获奖人放在最前，往年的放在时间轴上。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=award", frame: "browser", ratio: "1440/1150", open: "demos/ewb-before-after/index.html?s=award" } },
-        { h: L("Footer — Shorter and readable", "页脚 — 更短、更好读"),
-          p: L(["Pale text on light green became white on deep green, with links matching the four tabs."], ["浅绿底上的淡色字改成深绿底白字，链接和四个 tab 对应。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=footer", frame: "browser", ratio: "1440/638", open: "demos/ewb-before-after/index.html?s=footer" } },
-        { h: L("Mobile — The map stays on the first screen", "手机 — 地图留在第一屏"),
-          p: L(["The long opening paragraph became one sentence."], ["开头的长段落删成了一句话。"]),
-          media: { type: "embed", src: "demos/ewb-before-after/index.html?s=mobile", frame: "phone", ratio: "390/844", open: "demos/ewb-before-after/index.html?s=mobile" } },
-        { h: L("Try it — The concept is live", "试一试 — 概念稿可以直接操作"),
-          p: L(["Tap a city on the map to jump to it in the chapter list."], ["点地图上的城市，会跳到 Chapter 列表里的那一行。"]),
-          media: { type: "embed", src: "demos/ewb-redesign/index.html", frame: "browser", ratio: "16/10", open: "demos/ewb-redesign/index.html" } },
-        { h: L("Visual system — Editorial calm, colour blocks, the original mark", "视觉系统 — 报刊式版式、大色块、原来的标志"),
-          p: L(["Layout after obama.org, colour blocks after WaterAid, token names from Meta's Astryx. Plus Jakarta Sans, Phosphor icons, and EWB's own hexagon tree without its outer circle."], ["版式参考 obama.org，色块参考 WaterAid，token 命名沿用 Meta 的 Astryx。字体 Plus Jakarta Sans，图标 Phosphor，logo 是 EWB 自己的六边形树，去掉了外圈。"]),
-          media: IMG("assets/shots/ewb-logo.jpg", "The logo on white, green, deep green and as a small icon", { frame: "browser" }) }
-      ]
     }
+
   ];
 })();
